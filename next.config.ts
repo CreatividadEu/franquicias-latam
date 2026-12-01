@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       },
       // Microsite estático Totto Journey: URL limpia para el HTML de public/.
       { source: "/totto/journey", destination: "/totto/journey/index.html" },
+      // Postal de Navidad Totto: HTML estático de public/totto_navidad.
+      { source: "/totto_navidad", destination: "/totto_navidad/index.html" },
     ];
   },
   // The SAJÚ command center is an internal panel: never index it, whatever the
@@ -44,6 +46,22 @@ const nextConfig: NextConfig = {
       // nunca se indexa, pase lo que pase con la metadata de la página.
       {
         source: "/totto/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      // La postal de Navidad circula por enlace directo y lleva a SharePoint
+      // de Totto: no se indexa y no filtra el referrer.
+      {
+        source: "/totto_navidad/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/totto_navidad",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },
