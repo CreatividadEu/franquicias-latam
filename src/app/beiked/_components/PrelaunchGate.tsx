@@ -24,10 +24,6 @@ export function PrelaunchGate() {
             className="bk-gate__logo"
             priority
           />
-          <p className="bk-gate__pill">
-            <span className="bk-gate__dot" aria-hidden />
-            Prelanzamiento abierto
-          </p>
           <h1 className="bk-gate__title" id="bk-gate-title">
             La franquicia Beiked se está horneando.
           </h1>
