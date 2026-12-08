@@ -99,6 +99,7 @@ export default async function FormLeadsPage({
 
   const SOURCE_TYPE_LABELS: Record<string, string> = {
     franchise_application: "Aplicación",
+    franchise_prelaunch: "Prelanzamiento",
     external_franchise_interest: "Interés externo",
     identified_brand_interest: "Interés marca",
     listing_interest: "Interés listing",
