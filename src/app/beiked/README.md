@@ -26,8 +26,10 @@ antes del drop no deben estar en `data.ts`.
 - `page.tsx` renderiza `<Landing gated />` dentro de `.bk-stage` (`position: fixed`, `inert`,
   `aria-hidden`) y encima `<PrelaunchGate />`. Todo lo de atrás queda fuera del foco del
   teclado y de los lectores de pantalla.
-- El desenfoque es `backdrop-filter` sobre `.bk-gate`. Sin soporte, el fondo queda en
-  Rubine opaco: la landing nunca se lee detrás.
+- El desenfoque es `backdrop-filter` sobre `.bk-gate`, con un velo neutro casi negro
+  (`--smoke`) y el fondo desaturado, para que no se lea rosado. Sin soporte, el velo
+  queda opaco: la landing nunca se lee detrás.
+- Los velos sobre fotos (hero) usan el mismo `--smoke`, nunca Rubine ni rosados.
 - Los videos son fachadas que solo cargan TikTok al hacer clic, así que detrás de la
   compuerta no se carga nada de terceros.
 - El widget de WhatsApp del layout raíz se oculta mientras la compuerta está activa.

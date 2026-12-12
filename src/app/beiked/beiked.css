@@ -19,6 +19,9 @@
   --paper: #fff7fb;
   --card: #fffdfe;
   --line: rgba(43, 10, 24, 0.14);
+  /* Neutral smoke for overlays on photos and the pre-launch gate: near-black,
+     no pink cast, used at partial opacity so what's underneath stays visible. */
+  --smoke: 19 17 18;
 
   /* — Franquicias LATAM seam (parent platform language) — */
   --fl-blue: #2563eb;
@@ -338,10 +341,10 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    var(--rubine) 0%,
-    rgba(223, 3, 81, 0.96) 34%,
-    rgba(223, 3, 81, 0.62) 58%,
-    rgba(223, 3, 81, 0.12) 100%
+    rgb(var(--smoke) / 0.8) 0%,
+    rgb(var(--smoke) / 0.72) 40%,
+    rgb(var(--smoke) / 0.48) 62%,
+    rgb(var(--smoke) / 0.1) 100%
   );
 }
 .bk-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; }
@@ -1107,7 +1110,7 @@
    PRE-LAUNCH GATE
    The landing sits fixed behind, inert. The gate scrolls over it and blurs
    whatever is underneath (backdrop-filter costs one viewport, not the whole
-   page). No backdrop-filter → an opaque Rubine wash instead, so the landing
+   page). No backdrop-filter → an opaque neutral smoke instead, so the landing
    is never readable through the gate.
    ============================================================================ */
 .bk-stage {
@@ -1139,7 +1142,7 @@
   gap: 2rem;
   padding: clamp(1.6rem, 4vw, 3.2rem) clamp(1.25rem, 4vw, 2.5rem) 1.6rem;
   color: var(--card);
-  background: rgba(223, 3, 81, 0.97);
+  background: rgb(var(--smoke) / 0.96);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bk-gate {
@@ -1147,12 +1150,14 @@
        where the blurred landing shows around the form card. */
     background: linear-gradient(
       100deg,
-      rgba(184, 0, 66, 0.86) 0%,
-      rgba(223, 3, 81, 0.72) 42%,
-      rgba(223, 3, 81, 0.3) 100%
+      rgb(var(--smoke) / 0.68) 0%,
+      rgb(var(--smoke) / 0.6) 48%,
+      rgb(var(--smoke) / 0.3) 100%
     );
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-    backdrop-filter: blur(18px) saturate(1.15);
+    /* Desaturate what shows through so the page's pinks read as a muted
+       backdrop, not as a pink overlay. */
+    -webkit-backdrop-filter: blur(22px) saturate(0.25);
+    backdrop-filter: blur(22px) saturate(0.25);
   }
 }
 .bk-gate__inner {
@@ -1242,7 +1247,7 @@
   max-width: 74ch;
   font-size: 0.7rem;
   line-height: 1.5;
-  color: rgba(255, 253, 254, 0.85);
+  color: rgba(255, 253, 254, 0.94);
 }
 
 /* The platform's floating WhatsApp button would compete with the one thing
@@ -1268,10 +1273,10 @@ body:has(.bk-gate) .wa-widget { display: none !important; }
     grid-template-areas: "pitch" "card" "lockup";
   }
   .bk-gate {
-    background: rgba(223, 3, 81, 0.97);
+    background: rgb(var(--smoke) / 0.96);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .bk-gate { background: linear-gradient(180deg, rgba(184, 0, 66, 0.84), rgba(223, 3, 81, 0.58)); }
+    .bk-gate { background: linear-gradient(180deg, rgb(var(--smoke) / 0.66), rgb(var(--smoke) / 0.6)); }
   }
   .bk-gate__sub { display: none; }
   .bk-root .bk-gate__title { margin-top: 1.2rem; font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
@@ -1284,7 +1289,7 @@ body:has(.bk-gate) .wa-widget { display: none !important; }
   .bk-hero__grid { grid-template-columns: 1fr; }
   .bk-hero__sticker { display: none; }
   .bk-hero__shade {
-    background: linear-gradient(180deg, rgba(223, 3, 81, 0.9) 0%, rgba(223, 3, 81, 0.82) 60%, rgba(223, 3, 81, 0.94) 100%);
+    background: linear-gradient(180deg, rgb(var(--smoke) / 0.68) 0%, rgb(var(--smoke) / 0.6) 60%, rgb(var(--smoke) / 0.72) 100%);
   }
   .bk-steps { grid-template-columns: 1fr; }
   .bk-deco--baker { opacity: 0.12; }
