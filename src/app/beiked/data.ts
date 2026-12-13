@@ -94,7 +94,7 @@ export const BEIKED = {
     role: "Fundadora y CEO de Beiked",
     title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
     bio: [
-      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Clinique (Black Honey) y Franuí.",
+      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Alpina, Clinique (Black Honey) y Franuí.",
       "En 2020, en plena pandemia, empezó a hornear en la terraza de la casa de su mamá con los dos millones de pesos de su liquidación. La marca creció en redes, sobre todo en TikTok, donde ella misma prueba cada sabor y responde a la comunidad en cámara.",
       "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores. Hornea más de 1.000 galletas al día y Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
     ],
@@ -114,6 +114,14 @@ export const BEIKED = {
       kicker: "Entrevista · Skandia Colombia",
       title: "Money Mornings, T2 · Ep. 3: la historia de Beiked contada por Estefanía",
       source: "Money Mornings",
+    },
+    /** Shown above the Money Mornings interview; opens the post on Instagram. */
+    reel: {
+      url: "https://www.instagram.com/p/DdXal8ihwcb/",
+      thumb: "/beiked/ig-bosstank.jpg",
+      kicker: "Podcast · BossTank",
+      title: "Lo que no le contaron de ser su propia jefe",
+      source: "Con @alvarorodriguezf · Instagram",
     },
   },
 
@@ -158,7 +166,35 @@ export const BEIKED = {
     whatsappCta: "Prefiero escribir por WhatsApp",
   },
 
-  collabs: ["Clinique · Black Honey", "Franuí"],
+  collabs: ["Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
+
+  /** The collabs as posted on Instagram (@_beiked), embedded under the founder block. */
+  collabPosts: [
+    {
+      code: "Ddt9lx7xSR5",
+      label: "Collab · Alpina",
+      thumb: "/beiked/ig-collab-alpina.jpg",
+      alt: "Galletas Tarta Vasca × Parmesano Alpina con la caja de la edición especial",
+      width: 640,
+      height: 853,
+    },
+    {
+      code: "DbWRjZ0x46V",
+      label: "Collab · Clinique",
+      thumb: "/beiked/ig-collab-clinique.jpg",
+      alt: "Masa de doble chocolate de la galleta Black Honey, collab de Clinique y Beiked",
+      width: 640,
+      height: 1136,
+    },
+    {
+      code: "DayN53alN45",
+      label: "Collab · Franuí",
+      thumb: "/beiked/ig-collab-franui.jpg",
+      alt: "Kit de la collab Franuí × Beiked: lonchera, termo, galleta, llavero y potes Franuí",
+      width: 640,
+      height: 853,
+    },
+  ],
 
   /** Beiked's own TikToks (@_beiked). Click-to-play: nothing loads until tapped. */
   videos: {

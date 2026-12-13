@@ -1371,6 +1371,96 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 .bk-yt__poster:focus-visible { outline: 4px solid var(--ink); outline-offset: -6px; }
 .bk-yt__meta { padding: 1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; border-top: var(--edge); }
 
+/* ── instagram: collabs embebidos + reel de prensa ──────────────────────── */
+.bk-founder__collabsrow { margin-top: clamp(2.8rem, 5.5vw, 4rem); }
+.bk-igrow {
+  margin-top: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.bk-ig { margin: 0; min-width: 0; }
+.bk-ig__label {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bk-ig__frame {
+  background: var(--card);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.bk-ig__frame blockquote.instagram-media { margin: 0; padding: 0; border: 0; }
+.bk-ig__frame iframe.instagram-media {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.bk-ig__fallback { position: relative; display: block; color: var(--ink) !important; text-decoration: none; }
+.bk-ig__fallback img { display: block; width: 100%; height: auto; }
+.bk-ig__fallback span {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.74rem;
+}
+.bk-founder__watch { display: grid; gap: clamp(1.4rem, 3vw, 2rem); }
+.bk-igc {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  background: var(--card);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  color: var(--ink) !important;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bk-igc:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+.bk-igc:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.bk-igc__media { position: relative; display: block; aspect-ratio: 9 / 16; background: var(--ink); border-right: var(--edge); }
+.bk-igc__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bk-igc__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.bk-igc__meta { padding: 1.2rem 1.2rem 1.3rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.45rem; }
+.bk-root .bk-igc__title { font-size: 1.15rem; }
+.bk-igc__src { font-size: 0.82rem; font-weight: 600; }
+@media (max-width: 1160px) {
+  .bk-igrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .bk-igrow {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(340px, 92%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.1rem;
+    padding: 0.4rem 0.6rem 1.4rem;
+    margin-inline: -0.6rem;
+  }
+  .bk-igrow > * { scroll-snap-align: center; }
+  .bk-igc__play { width: 3.2rem; height: 3.2rem; }
+}
+
 /* ── agenda una llamada ─────────────────────────────────────────────────── */
 .bk-booking { align-items: center; }
 .bk-booking__points { margin-top: 1.8rem !important; display: grid; gap: 0.8rem; }

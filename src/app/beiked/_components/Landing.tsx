@@ -10,6 +10,8 @@ import { Reveal } from "./Reveal";
 import { TikTokCard } from "./TikTokCard";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { YouTubeCard } from "./YouTubeCard";
+import { InstagramCard } from "./InstagramCard";
+import { InstagramEmbeds } from "./InstagramEmbeds";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -279,14 +281,32 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             </div>
           </div>
 
+          <div className="bk-founder__collabsrow">
+            <Reveal>
+              <p className="bk-card__k bk-founder__pk">Collabs en Instagram</p>
+            </Reveal>
+            <Reveal delay={60}>
+              <InstagramEmbeds posts={c.collabPosts} />
+            </Reveal>
+          </div>
+
           <div className="bk-grid-2 bk-founder__media">
             <Reveal>
-              <YouTubeCard
-                id={c.founder.video.id}
-                kicker={c.founder.video.kicker}
-                title={c.founder.video.title}
-                source={c.founder.video.source}
-              />
+              <div className="bk-founder__watch">
+                <InstagramCard
+                  url={c.founder.reel.url}
+                  thumb={c.founder.reel.thumb}
+                  kicker={c.founder.reel.kicker}
+                  title={c.founder.reel.title}
+                  source={c.founder.reel.source}
+                />
+                <YouTubeCard
+                  id={c.founder.video.id}
+                  kicker={c.founder.video.kicker}
+                  title={c.founder.video.title}
+                  source={c.founder.video.source}
+                />
+              </div>
             </Reveal>
             <Reveal delay={100}>
               <div>
