@@ -195,7 +195,7 @@ export const BEIKED = {
 
   product: {
     eyebrow: "04 · El producto",
-    title: "105 gramos, rellena y horneada al momento.",
+    title: "120 gramos, rellena y horneada al momento.",
     body: "La planta Beiked produce la masa y los rellenos; el punto hornea en tandas cortas y vende caliente. Cada sabor está costeado al gramo: el franquiciado recibe un producto con costo de materia prima conocido y margen bruto protegido.",
     price: { value: "$14.900", label: "por galleta en carta" },
     priceHealthy: { value: "$18.900", label: "línea Healthy" },
