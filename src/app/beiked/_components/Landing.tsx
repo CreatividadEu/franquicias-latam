@@ -371,10 +371,10 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             <Reveal>
               <div className="bk-photo bk-photo--tilt">
                 <Image
-                  src="/beiked/black-honey.jpg"
-                  alt="Galletas Black Honey de Beiked: doble chocolate rellenas de compota de cereza, apiladas frente a la caja de la marca"
-                  width={1100}
-                  height={1483}
+                  src={c.product.photo.src}
+                  alt={c.product.photo.alt}
+                  width={c.product.photo.width}
+                  height={c.product.photo.height}
                   sizes="(max-width: 900px) 90vw, 440px"
                 />
                 <Image
@@ -428,6 +428,16 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                 <p className="bk-note">{c.product.rotation}</p>
               </Reveal>
             </div>
+          </div>
+          <div className="bk-gallery">
+            {c.product.gallery.map((g, i) => (
+              <Reveal key={g.src} delay={i * 80}>
+                <figure className={`bk-photo bk-gallery__item bk-gallery__item--${i + 1}`}>
+                  <Image src={g.src} alt={g.alt} width={900} height={1125} sizes="(max-width: 640px) 72vw, 360px" />
+                  <figcaption className="bk-gallery__cap">{g.caption}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
           </div>
           <div className="bk-extras">
             {c.product.extras.map((x, i) => (

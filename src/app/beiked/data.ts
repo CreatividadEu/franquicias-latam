@@ -211,6 +211,30 @@ export const BEIKED = {
       "Klim Brigadeiro",
     ],
     seasonalFlavors: ["Franuí", "Red Velvet Bomb", "Tarta Vasca × Parmesano"],
+    /** Photos from Beiked's own product shoots (Drive · FOTOS BEIKED). */
+    photo: {
+      src: "/beiked/reeses.jpg",
+      alt: "Galletas Reese's de Beiked partidas y apiladas sobre la caja roja de la marca, con el relleno de mantequilla de maní a la vista",
+      width: 900,
+      height: 1125,
+    },
+    gallery: [
+      {
+        src: "/beiked/red-velvet.jpg",
+        alt: "Galletas Red Velvet Bomb apiladas, con el relleno cremoso a la vista",
+        caption: "Red Velvet Bomb",
+      },
+      {
+        src: "/beiked/helado-cono.jpg",
+        alt: "Cono de gelato artesanal de frutos rojos frente a la vitrina de helados",
+        caption: "Gelato artesanal",
+      },
+      {
+        src: "/beiked/helado-vitrina.jpg",
+        alt: "Gelato de frutos rojos con crumble servido con cuchara desde la vitrina",
+        caption: "Mantecado en el punto",
+      },
+    ],
     rotation:
       "La carta rota por temporada para sostener la novedad en redes. El franquiciado no desarrolla producto: lo recibe listo.",
     extras: [
