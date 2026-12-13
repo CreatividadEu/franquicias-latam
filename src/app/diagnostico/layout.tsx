@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './diagnostico.css';
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const bricolage = localFont({
+  src: '../../fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2',
+  weight: '200 800',
+  style: 'normal',
   variable: '--font-bricolage',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrains = localFont({
+  src: '../../fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2',
+  weight: '100 800',
+  style: 'normal',
   variable: '--font-jetbrains',
   display: 'swap',
 });

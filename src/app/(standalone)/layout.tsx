@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./standalone.css";
 
 // ── Grupo standalone ────────────────────────────────────────────────────────
@@ -9,19 +9,22 @@ import "./standalone.css";
 // neutraliza lo poco que impone a nivel global — la capa blanca de fondo, el
 // tracking apretado y el WhatsAppWidget flotante.
 
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  // Inter v4 expone el eje óptico: en los tamaños display el trazo se afina.
+  src: "../../fonts/inter/inter-latin-opsz-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-intel-sans",
   display: "swap",
-  // Inter v4 expone el eje óptico: en los tamaños display el trazo se afina.
-  axes: ["opsz"],
 });
 
 // Único punto de intercambio de fuentes: para pasar a un Berkeley Mono
 // licenciado, basta cambiar esta declaración por un localFont() apuntando a
 // /public/fonts y mantener la misma variable CSS.
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "../../fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  style: "normal",
   variable: "--font-intel-mono",
   display: "swap",
 });

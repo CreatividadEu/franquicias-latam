@@ -20,7 +20,7 @@ lifted into any segment of the app with zero rework.
 
 Type and color are taken from the live Sajú store, **not** the 2020 brandbook:
 
-- **Fonts:** Jost (headings) + Poppins 300/400 (body) via `next/font/google` (self-hosted at build).
+- **Fonts:** Jost (headings) + Poppins 300/400 (body) via `next/font/local` (files in `src/fonts/`, no build-time download).
 - **Palette:** ink `#231F20`, white, grays, signature yellow `#F7EB61`, teal `#108474`.
 - **Components:** uppercase pill buttons (`letter-spacing .18em`), offset shadows, the
   “táchalo” yellow strike device.
