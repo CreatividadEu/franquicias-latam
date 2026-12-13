@@ -1298,6 +1298,8 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 }
 .bk-founder__name b { font-weight: 900; }
 .bk-founder__bio { margin-top: 1rem !important; font-size: 1.02rem; line-height: 1.65; max-width: 56ch; }
+.bk-founder__collabs { margin-top: 1.4rem; }
+.bk-founder__collabs .bk-chip { background: var(--card); }
 .bk-founder__facts {
   margin-top: 1.8rem;
   display: grid;

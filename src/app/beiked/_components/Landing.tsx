@@ -107,7 +107,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={120}>
                 <p className="bk-fl-band__sub">
                   Franquicias LATAM construyó el modelo de franquicia de Beiked sobre el estado de
-                  resultados real de cada punto, y lo respalda ante inversionistas de la región.
+                  resultados real de cada punto y lo respalda ante inversionistas de la región.
                 </p>
               </Reveal>
               <div className="bk-fl-points">
@@ -256,6 +256,16 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                   <p className="bk-founder__bio">{p}</p>
                 </Reveal>
               ))}
+              <Reveal delay={260}>
+                <div className="bk-collabs bk-founder__collabs">
+                  <span className="bk-collabs__k">Colaboraciones de marca</span>
+                  {c.collabs.map((x) => (
+                    <span className="bk-chip" key={x}>
+                      {x}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
               <Reveal delay={300}>
                 <div className="bk-founder__facts">
                   {c.founder.facts.map((f) => (
@@ -351,16 +361,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             ))}
           </div>
 
-          <Reveal delay={100}>
-            <div className="bk-collabs">
-              <span className="bk-collabs__k">Colaboraciones de marca</span>
-              {c.collabs.map((x) => (
-                <span className="bk-chip" key={x}>
-                  {x}
-                </span>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -502,10 +502,10 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <div className="bk-why">
                 <div className="bk-photo">
                   <Image
-                    src="/beiked/brownie-gelato.jpg"
-                    alt="Brownie Beiked con una bola de gelato encima, frente a una caja de la marca"
-                    width={892}
-                    height={982}
+                    src="/beiked/galleta-helado.jpg"
+                    alt="Galleta Beiked con una bola de gelato encima, frente a la caja roja de la marca y vasos de helado"
+                    width={900}
+                    height={1000}
                     sizes="(max-width: 900px) 90vw, 420px"
                   />
                 </div>
