@@ -21,7 +21,7 @@ export const BEIKED = {
    * Flip `mode` to "live" and deploy on drop day.
    */
   launch: {
-    mode: "prelaunch" as "prelaunch" | "live",
+    mode: "live" as "prelaunch" | "live",
     /** Public drop — drives the countdown. 5:30 p.m. in Bogotá (UTC−5). */
     dropAt: "2026-12-13T17:30:00-05:00",
     dropLabel: "13.12.26",
@@ -46,10 +46,10 @@ export const BEIKED = {
     /** «más famosas» renders in brand yellow. */
     headline: { before: "Las galletas ", highlight: "más famosas", after: " ahora en tu ciudad." },
     subhead:
-      "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega las galletas congeladas, listas para hornear, y las mezclas de gelato listas.",
-    /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
+      "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega las galletas congeladas listas para hornear y las mezclas de gelato listas.",
+    /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + what the award recognizes. */
     rappi: {
-      text: "Líder en Rappi en la sección Postres",
+      text: "Reconocimiento a los mejores restaurantes a domicilio dentro de la plataforma",
       logo: { src: "/beiked/rappi-bigote-dorado.png", width: 1049, height: 661, alt: "Premios Rappi Bigote Dorado" },
     },
     stats: [
@@ -508,7 +508,7 @@ export const BEIKED = {
   markets: {
     eyebrow: "Dónde abrimos",
     title: "Colombia primero. La región y España, en la mira.",
-    body: "En Colombia priorizamos estas ciudades principales e intermedias: la planta abastece a diario Bogotá y la Sabana, y en las demás entramos con un socio local que conoce su ciudad. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España.",
+    body: "En Colombia priorizamos estas ciudades principales e intermedias: la planta abastece a diario Bogotá y la Sabana; en las demás entramos con un socio local que conoce su ciudad. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España.",
     open: "¿Tienes en mente otra ciudad u otro país? Estamos abiertos a otras propuestas.",
     legend: { home: "Colombia, mercado actual", intl: "Mercado internacional prioritario" },
     countries: [
