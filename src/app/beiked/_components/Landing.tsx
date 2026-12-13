@@ -88,7 +88,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               alt={c.hero.rappi.logo.alt}
               width={c.hero.rappi.logo.width}
               height={c.hero.rappi.logo.height}
-              sizes="120px"
+              sizes="(max-width: 640px) 300px, 360px"
               className="bk-hero__rappi-logo"
             />
             <span>{c.hero.rappi.text}</span>
