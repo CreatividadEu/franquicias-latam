@@ -89,17 +89,25 @@ export default async function FormLeadsPage({
     "1m-5m": "Factura $1M – $5M",
     "5m+": "Factura $5M+",
     reservado: "Facturación reservada",
+    // Quiz Beiked · capital líquido (COP)
+    "bk-lt150": "Beiked · < $150 M",
+    "bk-150-300": "Beiked · $150 M – $300 M",
+    "bk-300plus": "Beiked · > $300 M",
   };
 
   const EXPERIENCE_LABELS: Record<string, string> = {
     yes: "Sí",
     no: "No",
     investor: "Con operador",
+    "bk-operator": "Lo opera él/ella",
+    "bk-partner": "Con socio operador",
+    "bk-investor": "Invierte, pone administrador",
   };
 
   const SOURCE_TYPE_LABELS: Record<string, string> = {
     franchise_application: "Aplicación",
     franchise_prelaunch: "Prelanzamiento",
+    beiked_quiz: "Quiz Beiked",
     external_franchise_interest: "Interés externo",
     identified_brand_interest: "Interés marca",
     listing_interest: "Interés listing",

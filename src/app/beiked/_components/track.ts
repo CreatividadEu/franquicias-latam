@@ -10,7 +10,12 @@ export type BeikedEvent =
   | "form_submit_error"
   | "prelaunch_start"
   | "prelaunch_signup"
-  | "prelaunch_error";
+  | "prelaunch_error"
+  | "quiz_start"
+  | "quiz_answer"
+  | "quiz_code_sent"
+  | "quiz_verified"
+  | "quiz_error";
 
 type Win = Window & {
   dataLayer?: unknown[];
