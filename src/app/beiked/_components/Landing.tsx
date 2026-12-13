@@ -9,9 +9,8 @@ import { HeroLoop } from "./HeroLoop";
 import { Reveal } from "./Reveal";
 import { TikTokCard } from "./TikTokCard";
 import { VerifiedBadge } from "./VerifiedBadge";
-import { YouTubeCard } from "./YouTubeCard";
-import { InstagramCard } from "./InstagramCard";
 import { InstagramEmbeds } from "./InstagramEmbeds";
+import { MarketsMap } from "./MarketsMap";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -283,53 +282,61 @@ export function Landing({ gated = false }: { gated?: boolean }) {
 
           <div className="bk-founder__collabsrow">
             <Reveal>
-              <p className="bk-card__k bk-founder__pk">Collabs en Instagram</p>
-            </Reveal>
-            <Reveal delay={60}>
-              <InstagramEmbeds posts={c.collabPosts} />
+              <InstagramEmbeds
+                posts={c.collabPosts}
+                title="Collabs en Instagram"
+                titleClassName="bk-card__k bk-founder__pk"
+              />
             </Reveal>
           </div>
 
-          <div className="bk-grid-2 bk-founder__media">
-            <Reveal>
-              <div className="bk-founder__watch">
-                <InstagramCard
-                  url={c.founder.reel.url}
-                  thumb={c.founder.reel.thumb}
-                  kicker={c.founder.reel.kicker}
-                  title={c.founder.reel.title}
-                  source={c.founder.reel.source}
-                />
-                <YouTubeCard
-                  id={c.founder.video.id}
-                  kicker={c.founder.video.kicker}
-                  title={c.founder.video.title}
-                  source={c.founder.video.source}
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={100}>
-              <div>
-                <p className="bk-card__k bk-founder__pk">En prensa</p>
-                <div className="bk-press bk-press--stack">
-                  {c.press.map((p) => (
-                    <a
-                      className="bk-press__item"
-                      key={p.outlet}
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="bk-press__q">«{p.quote}»</span>
-                      <span className="bk-press__o">
-                        {p.outlet}
-                        {p.date ? ` · ${p.date}` : ""} ↗
+        </div>
+      </section>
+
+      {/* ── PRENSA ───────────────────────────────────────────────────────── */}
+      <section id="prensa" className="bk-section bk-bg-paper">
+        <div className="bk-container">
+          <div className="bk-sec-head">
+            <div>
+              <Reveal>
+                <Eyebrow>{c.press.eyebrow}</Eyebrow>
+              </Reveal>
+              <Reveal delay={60}>
+                <h2 className="bk-h-sec">{c.press.title}</h2>
+              </Reveal>
+            </div>
+          </div>
+          <div className="bk-news">
+            {c.press.items.map((n, i) => (
+              <Reveal key={n.url} delay={Math.min(i, 3) * 70} className={i === 0 ? "bk-news__lead" : undefined}>
+                <a className="bk-news__card" href={n.url} target="_blank" rel="noopener noreferrer">
+                  <span className="bk-news__media">
+                    <Image
+                      src={n.thumb.src}
+                      alt=""
+                      width={n.thumb.width}
+                      height={n.thumb.height}
+                      sizes={i === 0 ? "(max-width: 760px) 92vw, 640px" : "(max-width: 760px) 40vw, 360px"}
+                    />
+                    {n.video ? (
+                      <span className="bk-yt__play bk-news__play" aria-hidden>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5.5v13l11-6.5z" />
+                        </svg>
                       </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
+                    ) : null}
+                  </span>
+                  <span className="bk-news__body">
+                    <span className="bk-news__outlet">
+                      {n.outlet}
+                      {n.date ? <span className="bk-news__date"> · {n.date}</span> : null}
+                    </span>
+                    <h3 className="bk-news__h">{n.headline}</h3>
+                    <span className="bk-news__cta">{n.cta} ↗</span>
+                  </span>
+                </a>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -595,7 +602,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
       {/* ── MERCADOS ─────────────────────────────────────────────────────── */}
       <section id="mercados" className="bk-section bk-bg-yellow">
         <div className="bk-container">
-          <div className="bk-grid-2">
+          <div className="bk-grid-2 bk-markets__head">
             <div>
               <Reveal>
                 <Eyebrow>{c.markets.eyebrow}</Eyebrow>
@@ -603,26 +610,38 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={60}>
                 <h2 className="bk-h-sec">{c.markets.title}</h2>
               </Reveal>
-              <Reveal delay={120}>
-                <p className="bk-lead">{c.markets.body}</p>
-              </Reveal>
             </div>
-            <div className="bk-markets">
-              {c.markets.groups.map((g, i) => (
-                <Reveal key={g.tag} delay={i * 90}>
-                  <div className="bk-card bk-market">
-                    <p className="bk-card__k">{g.tag}</p>
-                    <div className="bk-market__cities">
-                      {g.cities.map((city) => (
-                        <span key={city}>{city}</span>
-                      ))}
-                    </div>
-                    <p>{g.note}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={120}>
+              <p className="bk-lead">{c.markets.body}</p>
+              <p className="bk-markets__open">{c.markets.open}</p>
+            </Reveal>
           </div>
+          <Reveal delay={80}>
+            <MarketsMap countries={c.markets.countries} />
+            <div className="bk-map__legend" aria-hidden>
+              <span>
+                <i className="bk-map__sw bk-map__sw--home" />
+                {c.markets.legend.home}
+              </span>
+              <span>
+                <i className="bk-map__sw bk-map__sw--intl" />
+                {c.markets.legend.intl}
+              </span>
+            </div>
+          </Reveal>
+          <ul className="bk-mklist">
+            {c.markets.countries.map((m) => (
+              <li key={m.key} className={"home" in m && m.home ? "is-home" : undefined}>
+                <p className="bk-mklist__name">{m.name}</p>
+                {m.groups.map((g) => (
+                  <p key={g.cities.join()}>
+                    {"label" in g && g.label ? <b>{g.label}: </b> : null}
+                    {g.cities.join(", ")}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

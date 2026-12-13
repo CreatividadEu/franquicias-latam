@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type InstagramPost = {
   /** Shortcode from instagram.com/p/<code>/ */
@@ -57,9 +57,49 @@ function blockquote(p: InstagramPost) {
   );
 }
 
-/** Row of embedded Instagram posts; embed.js loads only when the row nears the viewport. */
-export function InstagramEmbeds({ posts }: { posts: readonly InstagramPost[] }) {
+/**
+ * Horizontal row of embedded Instagram posts with prev/next buttons.
+ * embed.js loads only when the row nears the viewport.
+ */
+export function InstagramEmbeds({
+  posts,
+  title,
+  titleClassName,
+}: {
+  posts: readonly InstagramPost[];
+  title: string;
+  titleClassName?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    setEdge({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    measure();
+    el.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      el.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
+
+  const step = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 340) + 32), behavior: "smooth" });
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -92,13 +132,26 @@ export function InstagramEmbeds({ posts }: { posts: readonly InstagramPost[] }) 
   }, []);
 
   return (
-    <div className="bk-igrow" ref={ref}>
+    <>
+      <div className="bk-igrow__head">
+        <p className={titleClassName}>{title}</p>
+        <div className="bk-igrow__nav">
+          <button type="button" className="bk-igrow__btn" onClick={() => step(-1)} disabled={edge.start} aria-label="Collab anterior">
+            ←
+          </button>
+          <button type="button" className="bk-igrow__btn" onClick={() => step(1)} disabled={edge.end} aria-label="Siguiente collab">
+            →
+          </button>
+        </div>
+      </div>
+      <div className="bk-igrow" ref={ref}>
       {posts.map((p) => (
         <figure className="bk-ig" key={p.code}>
           <figcaption className="bk-ig__label">{p.label}</figcaption>
           <div className="bk-ig__frame" dangerouslySetInnerHTML={{ __html: blockquote(p) }} />
         </figure>
       ))}
-    </div>
+      </div>
+    </>
   );
 }

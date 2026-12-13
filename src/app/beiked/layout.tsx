@@ -20,7 +20,7 @@ const TITLE = PRELAUNCH
   : "Franquicia Beiked · Las galletas rellenas de Bogotá — Franquicias LATAM";
 const DESCRIPTION = PRELAUNCH
   ? `Las galletas rellenas de Bogotá abren su franquicia. Drop público el ${BEIKED.launch.dropLabel}: déjanos tus datos y entérate antes que nadie.`
-  : "Un local de 40 m² que hornea en punto, vende helado artesanal y recibe la materia prima lista desde la planta Beiked. Conoce el modelo, la inversión y aplica a la franquicia presentada por Franquicias LATAM.";
+  : "Un local de 40 m² que hornea en punto, vende gelato artesanal y recibe de la planta Beiked la galleta congelada lista para hornear y las mezclas de gelato. Conoce el modelo, la inversión y aplica a la franquicia presentada por Franquicias LATAM.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://franquiciaslatam.com"),
