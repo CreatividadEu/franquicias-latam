@@ -46,7 +46,7 @@ export const BEIKED = {
     /** «más famosas» renders in brand yellow. */
     headline: { before: "Las galletas ", highlight: "más famosas", after: " ahora en tu ciudad." },
     subhead:
-      "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
+      "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega las galletas congeladas, listas para hornear, y las mezclas de gelato listas.",
     /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
     rappi: {
       text: "Líder en Rappi en la sección Postres",
@@ -326,9 +326,7 @@ export const BEIKED = {
   product: {
     eyebrow: "El producto",
     title: "Rellena y horneada al momento.",
-    body: "Beiked hace la parte compleja de la producción: masas, rellenos y mezclas de gelato. El punto recibe la galleta congelada, lista para hornear, la hornea en tandas cortas y la vende caliente. Cada sabor está costeado al gramo: el franquiciado conoce su costo por unidad y su margen bruto está protegido.",
-    price: { value: "$14.900", label: "por galleta en carta" },
-    priceHealthy: { value: "$18.900", label: "línea Healthy" },
+    body: "Beiked hace la parte compleja de la producción: masas, rellenos y mezclas de gelato. El punto recibe las galletas congeladas, listas para hornear, las hornea en tandas cortas y las vende calientes. Cada sabor está costeado al gramo: el franquiciado conoce su costo por unidad y su margen bruto está protegido.",
     lineFlavors: [
       "Classic Chocolate Chip",
       "Nutella",
@@ -340,7 +338,8 @@ export const BEIKED = {
       "Key Lime Pie",
       "Brigadeiro de Leche en Polvo",
     ],
-    seasonalFlavors: ["Franuí", "Red Velvet Bomb", "Tarta Vasca × Parmesano"],
+    /** Beiked's current "Sabores de temporada" (beiked.co, Dec 2026). */
+    seasonalFlavors: ["Tiramisú", "Matcha Caramelo de Maracuyá", "Hershey's S'mores"],
     /** Photos from Beiked's own product shoots (Drive · FOTOS BEIKED). */
     photo: {
       src: "/beiked/reeses-stack.jpg",
@@ -394,7 +393,7 @@ export const BEIKED = {
       {
         n: "1",
         title: "Planta Beiked",
-        body: "Galleta congelada lista para hornear, mezclas de gelato y empaque de marca: el 95% de lo que vende el punto, con precio de transferencia cost-plus auditable.",
+        body: "Galletas congeladas listas para hornear, mezclas de gelato y empaque de marca: el 95% de lo que vende el punto, con precio de transferencia cost-plus auditable.",
       },
       {
         n: "2",
@@ -518,7 +517,7 @@ export const BEIKED = {
         name: "Colombia",
         home: true,
         groups: [
-          { label: "Principales", cities: ["Bogotá", "Medellín", "Barranquilla"] },
+          { label: "Principales", cities: ["Bogotá", "Medellín", "Barranquilla", "Bucaramanga", "Cartagena"] },
           { label: "Intermedias", cities: ["Ibagué", "Montería", "Chía", "Cajicá"] },
         ],
       },
@@ -536,7 +535,7 @@ export const BEIKED = {
     items: [
       {
         title: "Producto listo desde planta",
-        body: "Galleta congelada lista para hornear, mezclas de gelato listas y empaque de marca para toda la carta, con precio de transferencia cost-plus auditable y entrega programada.",
+        body: "Galletas congeladas listas para hornear, mezclas de gelato listas y empaque de marca para toda la carta, con precio de transferencia cost-plus auditable y entrega programada.",
       },
       {
         title: "Marca y contenido",
@@ -568,7 +567,7 @@ export const BEIKED = {
     },
     {
       q: "¿Tengo que saber de repostería?",
-      a: "No. La planta Beiked hace la producción compleja y te entrega la galleta congelada lista para hornear, las mezclas de gelato y el empaque. Tu equipo hornea en tandas cortas, manteca el gelato y vende. La central capacita en horneado, mantecado y servicio.",
+      a: "No. La planta Beiked hace la producción compleja y te entrega las galletas congeladas listas para hornear, las mezclas de gelato y el empaque. Tu equipo hornea en tandas cortas, manteca el gelato y vende. La central capacita en horneado, mantecado y servicio.",
     },
     {
       q: "¿Qué pagos recurrentes hay?",
@@ -580,7 +579,7 @@ export const BEIKED = {
     },
     {
       q: "¿Dónde puedo abrir?",
-      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá). También Medellín, Barranquilla, Ibagué y Montería, con socios locales. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España. Estamos abiertos a otras propuestas; la central aprueba cada ubicación.",
+      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá). También Medellín, Barranquilla, Bucaramanga, Cartagena, Ibagué y Montería, con socios locales. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España. Estamos abiertos a otras propuestas; la central aprueba cada ubicación.",
     },
     {
       q: "¿Qué apoyo recibo de la central?",
@@ -592,7 +591,7 @@ export const BEIKED = {
     "Cifras en pesos colombianos, sin IVA, del modelo de viabilidad financiera v2.0 (octubre de 2026), construido sobre el estado de resultados real por punto de abril a septiembre de 2026 y el costeo de producto de septiembre de 2026. Son proyecciones y no constituyen garantía de resultados; la venta de cada local depende de su ubicación, operación y mix de canales. Esta página es informativa y no reemplaza la Circular de Oferta de Franquicia ni el contrato.",
 
   /* ── application form (live mode) ─────────────────────────────────────── */
-  cities: ["Bogotá", "Chía", "Cajicá", "Medellín", "Barranquilla", "Ibagué", "Montería", "Otra ciudad"],
+  cities: ["Bogotá", "Chía", "Cajicá", "Medellín", "Barranquilla", "Bucaramanga", "Cartagena", "Ibagué", "Montería", "Otra ciudad"],
   investmentRanges: [
     "Menos de $150 M",
     "$150 M – $280 M",
