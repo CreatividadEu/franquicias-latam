@@ -97,3 +97,26 @@ _components/
 `/beiked/v-z9soo41zmoad` muestra la landing completa, sin compuerta, para aprobaciones
 antes del drop. No está enlazada, no está en el sitemap y lleva `noindex, nofollow`.
 Borrar la carpeta `src/app/beiked/v-z9soo41zmoad` cuando `/beiked` esté en `live`.
+
+## Quiz de entrada (modo `live`)
+
+Con `launch.mode = "live"`, `/beiked` abre con un quiz antes de mostrar la landing
+(`_components/QuizGate.tsx`, decidido en `_components/BeikedEntry.tsx`):
+
+1. Capital líquido demostrable (3 rangos en COP)
+2. Ciudad (respuesta abierta)
+3. Edad (respuesta abierta, 18–99)
+4. Cuándo quiere abrir (4 rangos)
+5. Rol en el negocio (lo opera / con socio / invierte y pone administrador)
+
+Después pide nombre y celular, envía el código con `/api/sms/send` y lo verifica con
+`/api/sms/verify` (el mismo flujo Twilio Verify del quiz del home). Con el código bien,
+`POST /api/leads/beiked-quiz` guarda el lead (exige el sello de verificación SMS) con
+`sourceType: "beiked_quiz"`, pone la cookie `bk_quiz_ok` (60 días, `path=/beiked`) y la
+página se vuelve a renderizar abierta.
+
+- Admin: **Quiz Beiked** en el menú (`/admin/quiz-beiked`), con perfil A/B/C interno
+  (capital + plazo + rol; A ≥ 8 de 9). También aparece en Form Leads como «Quiz Beiked».
+- Opciones, puntajes y formato del resumen: `src/lib/beiked-quiz.ts`.
+- La copia de revisión sin listar muestra el quiz siempre, aunque `/beiked` siga en prelanzamiento.
+- `?preview=<clave>` sigue saltándose todo.
