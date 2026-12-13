@@ -10,7 +10,7 @@ aislados, contenido en un solo archivo y leads al endpoint que ya existe.
 
 | Campo | Hoy | Qué hace |
 | --- | --- | --- |
-| `mode` | `"prelaunch"` | `"prelaunch"` muestra la compuerta con la lista de espera sobre la landing desenfocada. `"live"` muestra la landing completa con el formulario de aplicación, sin quiz. |
+| `mode` | `"live"` | `"prelaunch"` muestra la compuerta con la lista de espera sobre la landing desenfocada. `"live"` muestra la landing completa con el formulario de aplicación, sin quiz. |
 | `dropAt` | `2026-12-13T17:30:00-05:00` | Fecha del conteo regresivo (hora de Bogotá). |
 | `dropLabel` | `13.12.26` | Texto de la fecha en la compuerta y en el mensaje de éxito. |
 | `previewKey` | `horno` | `/beiked?preview=horno` abre la landing completa durante el prelanzamiento, para aprobaciones. Se puede reemplazar con la variable `BEIKED_PREVIEW_KEY`. |
