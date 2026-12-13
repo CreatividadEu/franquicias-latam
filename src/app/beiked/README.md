@@ -91,3 +91,9 @@ _components/
   TikTokCard.tsx    video con carga al clic
   BeikedNav.tsx · Faqs.tsx · Reveal.tsx · CtaLink.tsx · VerifiedBadge.tsx · track.ts
 ```
+
+## Copia de revisión (sin listar)
+
+`/beiked/v-z9soo41zmoad` muestra la landing completa, sin compuerta, para aprobaciones
+antes del drop. No está enlazada, no está en el sitemap y lleva `noindex, nofollow`.
+Borrar la carpeta `src/app/beiked/v-z9soo41zmoad` cuando `/beiked` esté en `live`.
