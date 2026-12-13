@@ -47,8 +47,11 @@ export const BEIKED = {
       "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
     primaryCta: "Aplica a la franquicia",
     secondaryCta: "Ver el modelo",
-    /** Discreet proof line under the hero. Add `logo` (path in /public/beiked) when Beiked sends it. */
-    rappi: { text: "Líder en Rappi en la sección Postres", logo: null as null | { src: string; width: number; height: number } },
+    /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
+    rappi: {
+      text: "Líder en Rappi en la sección Postres",
+      logo: { src: "/beiked/rappi-bigote-dorado.png", width: 520, height: 328, alt: "Premios Rappi Bigote Dorado" },
+    },
     stats: [
       { value: "10", label: "puntos propios en Bogotá" },
       { value: "24", label: "sabores, 12 en carta" },

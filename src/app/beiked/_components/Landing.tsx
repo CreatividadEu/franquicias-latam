@@ -83,15 +83,14 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             </ul>
           </Reveal>
           <p className="bk-hero__rappi">
-            {c.hero.rappi.logo ? (
-              <Image
-                src={c.hero.rappi.logo.src}
-                alt="Rappi"
-                width={c.hero.rappi.logo.width}
-                height={c.hero.rappi.logo.height}
-                className="bk-hero__rappi-logo"
-              />
-            ) : null}
+            <Image
+              src={c.hero.rappi.logo.src}
+              alt={c.hero.rappi.logo.alt}
+              width={c.hero.rappi.logo.width}
+              height={c.hero.rappi.logo.height}
+              sizes="120px"
+              className="bk-hero__rappi-logo"
+            />
             <span>{c.hero.rappi.text}</span>
           </p>
         </div>
