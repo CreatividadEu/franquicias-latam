@@ -46,22 +46,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             <Reveal delay={160}>
               <p className="bk-hero__sub">{c.hero.subhead}</p>
             </Reveal>
-            <Reveal delay={220}>
-              <div className="bk-hero__actions">
-                <CtaLink href="#aplica" className="bk-btn bk-btn--yellow" label="hero_primary">
-                  {c.hero.primaryCta} →
-                </CtaLink>
-                <CtaLink href="#formato" className="bk-btn bk-btn--ghost" label="hero_secondary">
-                  {c.hero.secondaryCta} ↓
-                </CtaLink>
-              </div>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="bk-hero__trust">
-                <VerifiedBadge />
-                <span>Una oportunidad de franquicia presentada por Franquicias&nbsp;LATAM</span>
-              </div>
-            </Reveal>
           </div>
           <Image
             src="/beiked/stk-good-vibes.png"
