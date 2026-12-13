@@ -227,8 +227,8 @@ export const BEIKED = {
       },
       {
         src: "/beiked/gal-losh-kinder.jpg",
-        alt: "Vaso de gelato Lösh by Beiked de Kinder Bueno con trozos de chocolate",
-        caption: "Lösh · Kinder Bueno",
+        alt: "Vaso de helado de Kinder Bueno con trozos de chocolate",
+        caption: "Helados · Kinder Bueno",
       },
       {
         src: "/beiked/gal-smores.jpg",
@@ -237,8 +237,8 @@ export const BEIKED = {
       },
       {
         src: "/beiked/gal-losh-pistacho.jpg",
-        alt: "Vaso de gelato Lösh by Beiked de pistacho con pistachos tostados alrededor",
-        caption: "Lösh · Pistacho",
+        alt: "Vaso de helado de pistacho con pistachos tostados alrededor",
+        caption: "Helados · Pistacho",
       },
     ],
     rotation:
