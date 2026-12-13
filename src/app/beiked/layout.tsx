@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { BEIKED } from "./data";
 import "./beiked.css";
+import { CookieCrunch } from "./_components/CookieCrunch";
 
 // Lexend Deca is Beiked's brand text face (brand manual): paragraphs and UI. Self-hosted variable
 // font: one 40 KB file covers every weight, with no build-time network call.
@@ -65,6 +66,7 @@ export default function BeikedLayout({ children }: { children: React.ReactNode }
         <style>{`.bk-reveal{opacity:1 !important;transform:none !important}`}</style>
       </noscript>
       {children}
+      <CookieCrunch />
     </div>
   );
 }

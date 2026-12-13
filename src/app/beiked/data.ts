@@ -43,7 +43,8 @@ export const BEIKED = {
   },
 
   hero: {
-    headline: "Las galletas más famosas, ahora en tu ciudad.",
+    /** «más famosas» renders in brand yellow. */
+    headline: { before: "Las galletas ", highlight: "más famosas", after: ", ahora en tu ciudad." },
     subhead:
       "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
     /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
@@ -208,12 +209,6 @@ export const BEIKED = {
   clinique: { name: "Clinique", src: "/beiked/logos/clinique.png", width: 600, height: 122 },
   franui: { name: "Franuí", src: "/beiked/logos/franui.png", width: 1084, height: 318 },
   },
-  collabs: [
-    { brand: "adidas", note: "Mundial" as string | null },
-    { brand: "alpina", note: "Parmesano" },
-    { brand: "clinique", note: "Black Honey" },
-    { brand: "franui", note: null },
-  ],
 
   collabsTitle: "Collabs con marcas que amamos",
   /**

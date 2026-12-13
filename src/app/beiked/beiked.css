@@ -1363,8 +1363,6 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 }
 .bk-founder__name b { font-weight: 900; }
 .bk-founder__bio { margin-top: 1rem !important; font-size: 1.02rem; line-height: 1.65; max-width: 56ch; }
-.bk-founder__collabs { margin-top: 1.4rem; }
-.bk-founder__collabs .bk-chip { background: var(--card); }
 .bk-founder__facts {
   margin-top: 1.8rem;
   display: grid;
@@ -1967,4 +1965,103 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
   .bk-photo,
   .bk-form { box-shadow: 5px 5px 0 var(--ink); }
   .bk-gate__card { box-shadow: 6px 6px 0 var(--ink); }
+}
+
+
+/* ── hero: «más famosas» en amarillo de marca ──────────────────────────── */
+.bk-h-hero__hl { color: var(--yellow); }
+
+/* ── WhatsApp con personaje de marca (WhatsAppWidget, skin beiked) ─────── */
+/* el widget vive fuera de .bk-root: trae su propia paleta */
+.wa-widget--beiked { --yellow: #fff872; --ink: #2b0a18; --card: #fffdfe; }
+.wa-widget--beiked .wa-btn { width: 74px; height: 74px; color: var(--ink); }
+.wa-widget--beiked .wa-btn-pulse { display: none; }
+.wa-widget--beiked .wa-btn-dot { display: none; }
+.wa-widget--beiked .wa-btn-face {
+  background: var(--yellow) !important;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink) !important;
+  overflow: hidden;
+  animation: bk-wa-wobble 4.5s ease-in-out 2s infinite;
+}
+.wa-widget--beiked .wa-btn-sheen { display: none; }
+.wa-widget--beiked .wa-btn-avatar { width: 118%; height: 118%; object-fit: cover; object-position: 50% 30%; margin-top: 10%; }
+.wa-widget--beiked .wa-bubble {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 4px 4px 0 var(--ink) !important;
+  padding: 0.55rem 2.3rem 0.55rem 1.1rem !important;
+  max-width: none !important;
+}
+.wa-widget--beiked .wa-bubble-body { color: var(--ink) !important; }
+.wa-widget--beiked .wa-bubble-body strong {
+  display: block;
+  font-family: blogh, lexend, system-ui, sans-serif;
+  font-weight: 800;
+  font-synthesis: none;
+  font-size: 1.05rem;
+  color: var(--ink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 !important;
+}
+.wa-widget--beiked .wa-bubble-tail { display: none; }
+.wa-widget--beiked .wa-bubble-close { color: var(--ink) !important; }
+@keyframes bk-wa-wobble {
+  0%, 86%, 100% { transform: rotate(0); }
+  90% { transform: rotate(-8deg); }
+  94% { transform: rotate(7deg); }
+}
+@media (max-width: 639px) {
+  .wa-widget--beiked .wa-btn { width: 64px; height: 64px; }
+}
+
+/* ── mordisco en cada clic (CookieCrunch) ───────────────────────────────── */
+@property --bite { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.bk-crunch-layer { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
+.bk-crunch { position: absolute; width: 0; height: 0; }
+.bk-crunch__cookie {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: url(/beiked/il-cookie-rubine.png) center / 78% no-repeat, var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  -webkit-mask-image: radial-gradient(circle at 92% 18%, transparent var(--bite), #000 calc(var(--bite) + 0.5px));
+  mask-image: radial-gradient(circle at 92% 18%, transparent var(--bite), #000 calc(var(--bite) + 0.5px));
+  animation: bk-crunch-cookie 0.72s cubic-bezier(0.2, 1.2, 0.3, 1) forwards;
+}
+.bk-crunch__crumb {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 40% 60% 55% 45%;
+  background: var(--rubine);
+  border: 1.5px solid var(--ink);
+  transform: translate(0, 0) scale(var(--s));
+  opacity: 0;
+  animation: bk-crunch-crumb 0.62s cubic-bezier(0.15, 0.7, 0.3, 1) 0.12s forwards;
+}
+.bk-crunch__crumb.is-y { background: var(--yellow); }
+@keyframes bk-crunch-cookie {
+  0% { transform: scale(0.35) rotate(var(--r)); opacity: 0; --bite: 0px; }
+  22% { transform: scale(1.12) rotate(var(--r)); opacity: 1; --bite: 0px; }
+  38% { transform: scale(0.96) rotate(var(--r)); --bite: 19px; }
+  70% { transform: scale(1) rotate(var(--r)); opacity: 1; --bite: 20px; }
+  100% { transform: scale(0.9) translateY(10px) rotate(var(--r)); opacity: 0; --bite: 20px; }
+}
+@keyframes bk-crunch-crumb {
+  0% { opacity: 1; transform: translate(0, 0) scale(var(--s)); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(calc(var(--s) * 0.6)) rotate(120deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-crunch-layer { display: none; }
+  .wa-widget--beiked .wa-btn-face { animation: none; }
 }

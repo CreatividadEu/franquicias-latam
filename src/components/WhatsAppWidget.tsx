@@ -22,6 +22,29 @@ const ROUTE_MESSAGES: ReadonlyArray<readonly [string, string]> = [
   ["/beiked", "Hola, quiero información sobre la franquicia Beiked."],
 ];
 
+// Landings de marca con su propio botón: personaje de la marca en lugar del
+// ícono de WhatsApp y un solo llamado corto en la burbuja.
+const ROUTE_SKINS: ReadonlyArray<
+  readonly [string, { key: string; avatar: string; avatarAlt: string; bubble: string }]
+> = [
+  [
+    "/beiked",
+    {
+      key: "beiked",
+      avatar: "/beiked/il-smile-rubine.png",
+      avatarAlt: "",
+      bubble: "Escríbenos",
+    },
+  ],
+];
+
+function skinFor(pathname: string | null) {
+  const match = ROUTE_SKINS.find(
+    ([prefix]) => pathname === prefix || pathname?.startsWith(`${prefix}/`),
+  );
+  return match ? match[1] : null;
+}
+
 function waHref(pathname: string | null) {
   const match = ROUTE_MESSAGES.find(
     ([prefix]) => pathname === prefix || pathname?.startsWith(`${prefix}/`),
@@ -115,11 +138,12 @@ export default function WhatsAppWidget() {
 
   const teaserVisible = teaser === "typing" || teaser === "shown";
   const href = waHref(pathname);
+  const skin = skinFor(pathname);
 
   if (standalone) return null;
 
   return (
-    <div className="wa-widget">
+    <div className={`wa-widget${skin ? ` wa-widget--${skin.key}` : ""}`}>
       {teaserVisible && (
         <div className="wa-bubble" role="status">
           <button
@@ -144,8 +168,14 @@ export default function WhatsAppWidget() {
               className="wa-bubble-body"
               onClick={dismissTeaser}
             >
-              <strong>👋 ¿Hablamos?</strong>
-              Cuéntanos tu caso por WhatsApp — te respondemos en minutos.
+              {skin ? (
+                <strong>{skin.bubble}</strong>
+              ) : (
+                <>
+                  <strong>👋 ¿Hablamos?</strong>
+                  Cuéntanos tu caso por WhatsApp — te respondemos en minutos.
+                </>
+              )}
             </a>
           )}
           <span className="wa-bubble-tail" aria-hidden />
@@ -163,9 +193,14 @@ export default function WhatsAppWidget() {
         <span className="wa-btn-pulse" aria-hidden />
         <span className="wa-btn-face">
           <span className="wa-btn-sheen" aria-hidden />
-          <WhatsAppIcon />
+          {skin ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="wa-btn-avatar" src={skin.avatar} alt={skin.avatarAlt} width={64} height={64} />
+          ) : (
+            <WhatsAppIcon />
+          )}
         </span>
-        {teaser !== "dismissed" && (
+        {teaser !== "dismissed" && !skin && (
           <span className="wa-btn-badge" aria-hidden>
             1
           </span>
