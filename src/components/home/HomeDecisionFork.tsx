@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import {
   homeClientLogos,
   programInstitutionalLogos,
@@ -13,17 +13,19 @@ import { OfficesSection } from "@/components/home/OfficesSection";
 import { CasesShowcase } from "@/components/home/CasesShowcase";
 import { HomeForkFooter } from "@/components/home/HomeForkFooter";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const spaceGrotesk = localFont({
+  src: "../../fonts/space-grotesk/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
+const instrumentSerif = localFont({
+  src: [
+    { path: "../../fonts/instrument-serif/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/instrument-serif/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument-serif",
   display: "swap",
 });

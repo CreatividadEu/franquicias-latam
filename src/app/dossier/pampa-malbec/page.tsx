@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Cinzel, Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import {
   dossierDeadline,
   dossierExpirado,
@@ -14,16 +14,18 @@ import { DossierExpired } from "@/components/dossier/DossierExpired";
 
 const SLUG = "pampa-malbec";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["700", "900"],
+const cinzel = localFont({
+  src: "../../../fonts/cinzel/cinzel-latin-wght-normal.woff2",
+  weight: "400 900",
+  style: "normal",
   variable: "--font-cinzel",
   display: "swap",
 });
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+const archivo = localFont({
+  src: "../../../fonts/archivo/archivo-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-archivo",
   display: "swap",
 });

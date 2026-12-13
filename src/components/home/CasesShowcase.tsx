@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Poppins, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 
 // ── "Un caso para cada escala" — acordeón cromático ─────────────────────────
 // Cuatro paneles a toda altura sobre #05070d; el activo se expande (flex 8
@@ -13,17 +13,22 @@ import { Poppins, Newsreader } from "next/font/google";
 // hover); click + flechas del teclado; en <980px pasa a columna con bandas
 // de 64px. Tipografía del handoff: Poppins + Newsreader Italic.
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const poppins = localFont({
+  src: [
+    { path: "../../fonts/poppins/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../fonts/poppins/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../fonts/poppins/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../../fonts/poppins/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../fonts/poppins/poppins-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-poppins",
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["italic"],
-  weight: ["400", "500"],
+const newsreader = localFont({
+  src: "../../fonts/newsreader/newsreader-latin-wght-italic.woff2",
+  weight: "200 800",
+  style: "italic",
   variable: "--font-newsreader",
   display: "swap",
 });

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Lilita_One, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./manual.css";
 
 // ── Rutas /manual ───────────────────────────────────────────────────────────
@@ -11,16 +11,18 @@ import "./manual.css";
 
 // Display de una sola pieza: Lilita One solo trae el peso 400, que es
 // justamente el trazo grueso de portada de manual de armado.
-const display = Lilita_One({
-  subsets: ["latin"],
+const display = localFont({
+  src: "../../fonts/lilita-one/lilita-one-latin-400-normal.woff2",
   weight: "400",
+  style: "normal",
   variable: "--font-barril-display",
   display: "swap",
 });
 
-const body = Nunito({
-  subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
+const body = localFont({
+  src: "../../fonts/nunito/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  style: "normal",
   variable: "--font-barril-body",
   display: "swap",
 });

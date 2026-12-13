@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Montserrat, Quicksand } from "next/font/google";
+import localFont from "next/font/local";
 import { TheBodyConceptDossier } from "@/components/dossier/TheBodyConceptDossier";
 
 // Montserrat hace de Gotham (titulares en caja alta del dossier de la marca);
 // Quicksand replica la sans redondeada del cuerpo de texto.
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const montserrat = localFont({
+  src: "../../../fonts/montserrat/montserrat-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-mont",
   display: "swap",
 });
 
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const quicksand = localFont({
+  src: "../../../fonts/quicksand/quicksand-latin-wght-normal.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-quick",
   display: "swap",
 });
