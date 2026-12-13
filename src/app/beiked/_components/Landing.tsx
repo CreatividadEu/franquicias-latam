@@ -416,18 +416,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={120}>
                 <p className="bk-lead">{c.product.body}</p>
               </Reveal>
-              <Reveal delay={160}>
-                <div className="bk-prices">
-                  <div className="bk-price bk-price--main">
-                    <span className="bk-price__v">{c.product.price.value}</span>
-                    <span className="bk-price__l">{c.product.price.label}</span>
-                  </div>
-                  <div className="bk-price">
-                    <span className="bk-price__v">{c.product.priceHealthy.value}</span>
-                    <span className="bk-price__l">{c.product.priceHealthy.label}</span>
-                  </div>
-                </div>
-              </Reveal>
               <Reveal delay={200}>
                 <p className="bk-chips__k">Sabores de línea</p>
                 <div className="bk-chips">
