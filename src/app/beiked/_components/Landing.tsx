@@ -13,6 +13,7 @@ import { MarketsMap } from "./MarketsMap";
 import { StoresMap } from "./StoresMap";
 import { BrandLogo } from "./BrandLogo";
 import { CountUp } from "./CountUp";
+import { FounderVideo } from "./FounderVideo";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -190,8 +191,10 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                   <Image
                     src="/beiked/galletas-caja.jpg"
                     alt="Galletas Beiked partidas y apiladas, rellenas de queso crema y caramelo, junto a la caja rosada de la marca"
-                    width={1000}
-                    height={1250}
+                    width={1684}
+                    height={2528}
+                    quality={90}
+                    className="bk-brand__img"
                     sizes="(max-width: 900px) 90vw, 520px"
                   />
                   <Image
@@ -217,13 +220,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
           <div className="bk-grid-2 bk-grid-2--media bk-founder">
             <Reveal>
               <div className="bk-photo bk-photo--tilt bk-founder__photo">
-                <Image
-                  src={c.founder.photo.src}
-                  alt={c.founder.photo.alt}
-                  width={c.founder.photo.width}
-                  height={c.founder.photo.height}
-                  sizes="(max-width: 900px) 90vw, 440px"
-                />
+                <FounderVideo video={c.founder.video} poster={c.founder.photo} />
                 <Image
                   src="/beiked/stk-heart.png"
                   alt=""
@@ -314,7 +311,8 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                       alt=""
                       width={n.thumb.width}
                       height={n.thumb.height}
-                      sizes={i === 0 ? "(max-width: 760px) 92vw, 640px" : "(max-width: 760px) 40vw, 360px"}
+                      quality={90}
+                      sizes={i === 0 ? "(max-width: 760px) 92vw, 720px" : "(max-width: 760px) 40vw, 560px"}
                     />
                     {n.video ? (
                       <span className="bk-yt__play bk-news__play" aria-hidden>
@@ -396,6 +394,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                   alt={c.product.photo.alt}
                   width={c.product.photo.width}
                   height={c.product.photo.height}
+                  quality={90}
                   sizes="(max-width: 900px) 90vw, 440px"
                 />
                 <Image
@@ -454,7 +453,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             {c.product.gallery.map((g, i) => (
               <Reveal key={g.src} delay={i * 80}>
                 <figure className={`bk-photo bk-gallery__item bk-gallery__item--${i + 1}`}>
-                  <Image src={g.src} alt={g.alt} width={1000} height={1000} sizes="(max-width: 640px) 72vw, (max-width: 1000px) 45vw, 280px" />
+                  <Image src={g.src} alt={g.alt} width={1000} height={1000} quality={90} sizes="(max-width: 640px) 72vw, (max-width: 1000px) 45vw, 280px" />
                   <figcaption className="bk-gallery__cap">{g.caption}</figcaption>
                 </figure>
               </Reveal>
@@ -527,6 +526,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                     alt="Vitrina de gelato del local Beiked, con la bandeja de pistacho al frente"
                     width={1000}
                     height={1000}
+                    quality={90}
                     sizes="(max-width: 900px) 90vw, 420px"
                   />
                 </div>

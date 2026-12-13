@@ -113,11 +113,19 @@ export const BEIKED = {
       { value: "+1.000", label: "galletas al día" },
       { value: "≈40", label: "colaboradores" },
     ],
+    /** Cover of the founder video: Beiked's own photo, served from the original file (no re-encode). */
     photo: {
-      src: "/beiked/estefania-portada.jpg",
+      src: "/beiked/estefania-portada.png",
       alt: "Estefanía Lattanzio, fundadora de Beiked, sentada en uno de sus puntos",
-      width: 1080,
-      height: 1350,
+      width: 1070,
+      height: 1696,
+    },
+    /** The reel Beiked posted on Instagram, encoded for web (H.264 720×1280, faststart). */
+    video: {
+      src: "/beiked/estefania-video.mp4",
+      width: 720,
+      height: 1280,
+      label: "Video de Estefanía Lattanzio presentando la franquicia Beiked",
     },
   },
 
@@ -172,7 +180,7 @@ export const BEIKED = {
         headline: "«Una de las galletas más famosas de Bogotá»",
         url: "https://www.las2orillas.co/por-que-las-galletas-beiked-se-han-convertido-en-una-de-las-galletas-mas-famosas-de-bogota/",
         cta: "Leer en Las2orillas",
-        thumb: { src: "/beiked/press-las2orillas.jpg", width: 800, height: 800 },
+        thumb: { src: "/beiked/press-las2orillas.jpg", width: 1000, height: 1000 },
         video: false,
       },
     ],

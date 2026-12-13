@@ -1365,7 +1365,80 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 
 /* ── la fundadora ───────────────────────────────────────────────────────── */
 .bk-founder { align-items: center; }
-.bk-founder__photo { max-width: 420px; }
+.bk-founder__photo { max-width: 360px; }
+
+/* Founder reel: 9:16 frame, Beiked's photo as cover until play. */
+.bk-fvid {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: calc(var(--radius) - 3px);
+  overflow: hidden;
+  background: var(--ink);
+}
+.bk-fvid__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ink);
+}
+.bk-fvid__cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--pink-light);
+  cursor: pointer;
+}
+.bk-fvid__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.bk-fvid__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  padding-left: 4px;
+  border: var(--edge);
+  border-radius: 50%;
+  background: var(--rubine);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.bk-fvid__cover:hover .bk-fvid__play,
+.bk-fvid__cover:focus-visible .bk-fvid__play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--rubine-deep);
+}
+.bk-fvid__cover:focus-visible { outline: 3px solid var(--yellow); outline-offset: -6px; }
+.bk-fvid.is-loading .bk-fvid__play { animation: bk-fvid-wait 0.9s ease-in-out infinite; }
+@keyframes bk-fvid-wait {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-fvid.is-loading .bk-fvid__play { animation: none; }
+}
+
+/* Box photo: original file at full resolution, framed 4:5 in CSS. */
+.bk-photo > img.bk-brand__img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 71%;
+}
 .bk-founder__photo .bk-photo__sticker { width: 150px !important; right: -40px; bottom: -36px; }
 .bk-founder__name {
   margin-top: 1.2rem !important;
@@ -1942,7 +2015,7 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
   }
   .bk-steps { grid-template-columns: 1fr; }
   .bk-deco--baker { opacity: 0.12; }
-  .bk-founder__photo { max-width: 340px; }
+  .bk-founder__photo { max-width: 300px; }
   .bk-founder__photo .bk-photo__sticker { width: 112px !important; right: -12px; bottom: -28px; }
   .bk-cal iframe, .bk-cal--placeholder { height: 860px; }
   .bk-gate { justify-content: flex-start; }
