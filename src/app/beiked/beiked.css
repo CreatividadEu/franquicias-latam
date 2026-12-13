@@ -360,8 +360,8 @@
   letter-spacing: 0.02em;
   color: rgb(255 255 255 / 0.78);
 }
-.bk-hero__rappi-logo { width: auto !important; height: 3.4rem !important; }
-@media (max-width: 640px) { .bk-hero__rappi-logo { height: 2.9rem !important; } }
+.bk-hero__rappi-logo { width: auto !important; height: 13.6rem !important; max-width: 100%; object-fit: contain; }
+@media (max-width: 640px) { .bk-hero__rappi-logo { height: 11.6rem !important; } }
 .bk-hero__sub {
   margin-top: 1.5rem !important;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);

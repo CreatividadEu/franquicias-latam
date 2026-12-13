@@ -50,7 +50,7 @@ export const BEIKED = {
     /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
     rappi: {
       text: "Líder en Rappi en la sección Postres",
-      logo: { src: "/beiked/rappi-bigote-dorado.png", width: 520, height: 328, alt: "Premios Rappi Bigote Dorado" },
+      logo: { src: "/beiked/rappi-bigote-dorado.png", width: 1049, height: 661, alt: "Premios Rappi Bigote Dorado" },
     },
     stats: [
       { value: "10", label: "puntos propios en Bogotá" },
