@@ -4,9 +4,12 @@ import { ApplyForm } from "./ApplyForm";
 import { BeikedNav } from "./BeikedNav";
 import { CtaLink } from "./CtaLink";
 import { Faqs } from "./Faqs";
+import { CalendlyEmbed } from "./CalendlyEmbed";
+import { HeroLoop } from "./HeroLoop";
 import { Reveal } from "./Reveal";
 import { TikTokCard } from "./TikTokCard";
 import { VerifiedBadge } from "./VerifiedBadge";
+import { YouTubeCard } from "./YouTubeCard";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -33,14 +36,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <header id="top" className="bk-hero">
-        <Image
-          src="/beiked/hero-red-velvet.jpg"
-          alt="Galletas red velvet de Beiked apiladas, con el relleno de cream cheese a la vista, frente a una caja de la marca"
-          fill
-          priority
-          sizes="100vw"
-          className="bk-hero__photo"
-        />
+        <HeroLoop still={gated} />
         <div className="bk-hero__shade" aria-hidden />
         <div className="bk-container bk-hero__grid">
           <div className="bk-hero__copy">
@@ -195,22 +191,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                 </div>
               </Reveal>
               <Reveal delay={140}>
-                <div className="bk-press">
-                  {c.press.map((p) => (
-                    <a
-                      className="bk-press__item"
-                      key={p.outlet}
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="bk-press__q">«{p.quote}»</span>
-                      <span className="bk-press__o">{p.outlet} ↗</span>
-                    </a>
-                  ))}
-                </div>
-              </Reveal>
-              <Reveal delay={200}>
                 <div className="bk-photo bk-brand__photo">
                   <Image
                     src="/beiked/caja.jpg"
@@ -233,6 +213,94 @@ export function Landing({ gated = false }: { gated?: boolean }) {
           <Reveal>
             <p className="bk-pull">{c.brand.closing}</p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ── LA FUNDADORA ─────────────────────────────────────────────────── */}
+      <section id="fundadora" className="bk-section bk-bg-yellow">
+        <div className="bk-container">
+          <div className="bk-grid-2 bk-grid-2--media bk-founder">
+            <Reveal>
+              <div className="bk-photo bk-photo--tilt bk-founder__photo">
+                <Image
+                  src={c.founder.photo.src}
+                  alt={c.founder.photo.alt}
+                  width={c.founder.photo.width}
+                  height={c.founder.photo.height}
+                  sizes="(max-width: 900px) 90vw, 440px"
+                />
+                <Image
+                  src="/beiked/stk-heart.png"
+                  alt=""
+                  aria-hidden
+                  width={560}
+                  height={420}
+                  className="bk-photo__sticker"
+                />
+              </div>
+            </Reveal>
+            <div>
+              <Reveal>
+                <Eyebrow>{c.founder.eyebrow}</Eyebrow>
+              </Reveal>
+              <Reveal delay={60}>
+                <h2 className="bk-h-sec">{c.founder.title}</h2>
+              </Reveal>
+              <Reveal delay={100}>
+                <p className="bk-founder__name">
+                  <b>{c.founder.name}</b> · {c.founder.role}
+                </p>
+              </Reveal>
+              {c.founder.bio.map((p, i) => (
+                <Reveal key={i} delay={140 + i * 50}>
+                  <p className="bk-founder__bio">{p}</p>
+                </Reveal>
+              ))}
+              <Reveal delay={300}>
+                <div className="bk-founder__facts">
+                  {c.founder.facts.map((f) => (
+                    <div key={f.label} className="bk-founder__fact">
+                      <span className="bk-founder__fv">{f.value}</span>
+                      <span className="bk-founder__fl">{f.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="bk-grid-2 bk-founder__media">
+            <Reveal>
+              <YouTubeCard
+                id={c.founder.video.id}
+                kicker={c.founder.video.kicker}
+                title={c.founder.video.title}
+                source={c.founder.video.source}
+              />
+            </Reveal>
+            <Reveal delay={100}>
+              <div>
+                <p className="bk-card__k bk-founder__pk">En prensa</p>
+                <div className="bk-press bk-press--stack">
+                  {c.press.map((p) => (
+                    <a
+                      className="bk-press__item"
+                      key={p.outlet}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="bk-press__q">«{p.quote}»</span>
+                      <span className="bk-press__o">
+                        {p.outlet}
+                        {p.date ? ` · ${p.date}` : ""} ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -660,6 +728,49 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ── AGENDA UNA LLAMADA ───────────────────────────────────────────── */}
+      <section id="agenda" className="bk-section bk-bg-ink">
+        <div className="bk-container">
+          <div className="bk-grid-2 bk-booking">
+            <div>
+              <Reveal>
+                <Eyebrow>{c.booking.eyebrow}</Eyebrow>
+              </Reveal>
+              <Reveal delay={60}>
+                <h2 className="bk-h-sec">{c.booking.title}</h2>
+              </Reveal>
+              <Reveal delay={120}>
+                <p className="bk-lead">{c.booking.body}</p>
+              </Reveal>
+              <ul className="bk-booking__points">
+                {c.booking.points.map((p, i) => (
+                  <Reveal as="li" key={p} delay={160 + i * 60} className="bk-booking__point">
+                    <span className="bk-booking__ic">
+                      <Check />
+                    </span>
+                    <span>{p}</span>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal delay={340}>
+                <CtaLink
+                  href={`https://wa.me/${c.contact.whatsapp}?text=${encodeURIComponent(c.contact.whatsappMessage)}`}
+                  className="bk-btn bk-btn--wa"
+                  label="booking_whatsapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.booking.whatsappCta} ↗
+                </CtaLink>
+              </Reveal>
+            </div>
+            <Reveal delay={100}>
+              <CalendlyEmbed url={c.contact.calendly} gated={gated} />
+            </Reveal>
+          </div>
         </div>
       </section>
 

@@ -5,10 +5,11 @@ import Image from "next/image";
 
 const LINKS = [
   { href: "#marca", label: "La marca" },
+  { href: "#fundadora", label: "Fundadora" },
   { href: "#formato", label: "Formato" },
   { href: "#inversion", label: "Inversión" },
   { href: "#retorno", label: "Retorno" },
-  { href: "#soporte", label: "Soporte" },
+  { href: "#agenda", label: "Agenda" },
 ];
 
 export function BeikedNav() {
