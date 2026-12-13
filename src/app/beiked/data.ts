@@ -19,8 +19,8 @@ export const BEIKED = {
    */
   launch: {
     mode: "prelaunch" as "prelaunch" | "live",
-    /** Public drop — drives the countdown. Midnight in Bogotá (UTC−5). */
-    dropAt: "2026-12-13T00:00:00-05:00",
+    /** Public drop — drives the countdown. 5:30 p.m. in Bogotá (UTC−5). */
+    dropAt: "2026-12-13T17:30:00-05:00",
     dropLabel: "13.12.26",
     /**
      * Review bypass: /beiked?preview=<key> shows the full landing while the

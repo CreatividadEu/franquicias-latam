@@ -11,7 +11,7 @@ aislados, contenido en un solo archivo y leads al endpoint que ya existe.
 | Campo | Hoy | Qué hace |
 | --- | --- | --- |
 | `mode` | `"prelaunch"` | `"prelaunch"` muestra la compuerta con la lista de espera sobre la landing desenfocada. `"live"` muestra la landing completa con el formulario de aplicación. |
-| `dropAt` | `2026-12-13T00:00:00-05:00` | Fecha del conteo regresivo (hora de Bogotá). |
+| `dropAt` | `2026-12-13T17:30:00-05:00` | Fecha del conteo regresivo (hora de Bogotá). |
 | `dropLabel` | `13.12.26` | Texto de la fecha en la compuerta y en el mensaje de éxito. |
 | `previewKey` | `horno` | `/beiked?preview=horno` abre la landing completa durante el prelanzamiento, para aprobaciones. Se puede reemplazar con la variable `BEIKED_PREVIEW_KEY`. |
 
@@ -118,5 +118,5 @@ página se vuelve a renderizar abierta.
 - Admin: **Quiz Beiked** en el menú (`/admin/quiz-beiked`), con perfil A/B/C interno
   (capital + plazo + rol; A ≥ 8 de 9). También aparece en Form Leads como «Quiz Beiked».
 - Opciones, puntajes y formato del resumen: `src/lib/beiked-quiz.ts`.
-- La copia de revisión sin listar muestra el quiz siempre, aunque `/beiked` siga en prelanzamiento.
+- La copia de revisión sin listar (`/beiked/v-z9soo41zmoad`) muestra la landing abierta, sin quiz.
 - `?preview=<clave>` sigue saltándose todo.
