@@ -11,6 +11,7 @@ import { VerifiedBadge } from "./VerifiedBadge";
 import { InstagramEmbeds } from "./InstagramEmbeds";
 import { MarketsMap } from "./MarketsMap";
 import { StoresMap } from "./StoresMap";
+import { BrandLogo } from "./BrandLogo";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -248,11 +249,15 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={260}>
                 <div className="bk-collabs bk-founder__collabs">
                   <span className="bk-collabs__k">Colaboraciones de marca</span>
-                  {c.collabs.map((x) => (
-                    <span className="bk-chip" key={x}>
-                      {x}
-                    </span>
-                  ))}
+                  {c.collabs.map((x) => {
+                    const b = c.brands[x.brand];
+                    return (
+                      <span className="bk-chip bk-chip--logo" key={x.brand}>
+                        <BrandLogo src={b.src} width={b.width} height={b.height} alt={b.name} />
+                        {x.note ? <span className="bk-chip__note">{x.note}</span> : null}
+                      </span>
+                    );
+                  })}
                 </div>
               </Reveal>
               <Reveal delay={300}>
@@ -279,20 +284,14 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             {c.brandStrip.length > 0 ? (
               <Reveal delay={80}>
                 <ul className="bk-logostrip" aria-label="Marcas con las que hemos colaborado">
-                  {c.brandStrip.map((b) => (
-                    <li key={b.name}>
-                      <span
-                        className="bk-logostrip__logo"
-                        role="img"
-                        aria-label={b.name}
-                        style={{
-                          aspectRatio: `${b.width} / ${b.height}`,
-                          WebkitMaskImage: `url(${b.src})`,
-                          maskImage: `url(${b.src})`,
-                        }}
-                      />
-                    </li>
-                  ))}
+                  {c.brandStrip.map((key) => {
+                    const b = c.brands[key];
+                    return (
+                      <li key={key}>
+                        <BrandLogo src={b.src} width={b.width} height={b.height} alt={b.name} />
+                      </li>
+                    );
+                  })}
                 </ul>
               </Reveal>
             ) : null}

@@ -196,7 +196,24 @@ export const BEIKED = {
     whatsappCta: "Prefiero escribir por WhatsApp",
   },
 
-  collabs: ["Adidas · Mundial", "Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
+  /**
+   * Collab brands' logos: the brands' own files, flattened to black on a
+   * transparent background (public/beiked/logos). Adidas comes from the
+   * public-domain vector on Wikimedia Commons (the file received carried a
+   * stock-photo watermark).
+   */
+  brands: {
+  adidas: { name: "Adidas", src: "/beiked/logos/adidas.png", width: 1188, height: 802 },
+  alpina: { name: "Alpina", src: "/beiked/logos/alpina.png", width: 288, height: 165 },
+  clinique: { name: "Clinique", src: "/beiked/logos/clinique.png", width: 600, height: 122 },
+  franui: { name: "Franuí", src: "/beiked/logos/franui.png", width: 1084, height: 318 },
+  },
+  collabs: [
+    { brand: "adidas", note: "Mundial" as string | null },
+    { brand: "alpina", note: "Parmesano" },
+    { brand: "clinique", note: "Black Honey" },
+    { brand: "franui", note: null },
+  ],
 
   collabsTitle: "Collabs con marcas que amamos",
   /**
@@ -204,7 +221,7 @@ export const BEIKED = {
    * as { name, src, width, height } with the brand's own logo file (SVG or
    * transparent PNG) in /public/beiked/logos/. Empty = hidden.
    */
-  brandStrip: [] as ReadonlyArray<{ name: string; src: string; width: number; height: number }>,
+  brandStrip: ["adidas", "alpina", "clinique", "franui"],
 
   /**
    * The collabs as posted on Instagram (@_beiked), embedded under the founder
@@ -213,6 +230,7 @@ export const BEIKED = {
   collabPosts: [
     {
       code: "DRir0EgkeD1",
+      logo: { src: "/beiked/logos/adidas.png", width: 1188, height: 802, alt: "Adidas" },
       label: "Collab · Adidas",
       thumb: "/beiked/ig-collab-adidas.jpg",
       alt: "Galletas de swirl de naranja y vainilla rellenas de mermelada de naranja, el sabor del Mundial con Adidas",
@@ -221,6 +239,7 @@ export const BEIKED = {
     },
     {
       code: "Ddt9lx7xSR5",
+      logo: { src: "/beiked/logos/alpina.png", width: 288, height: 165, alt: "Alpina" },
       label: "Collab · Alpina",
       thumb: "/beiked/ig-collab-alpina.jpg",
       alt: "Galletas Tarta Vasca × Parmesano Alpina con la caja de la edición especial",
@@ -229,6 +248,7 @@ export const BEIKED = {
     },
     {
       code: "DbWRjZ0x46V",
+      logo: { src: "/beiked/logos/clinique.png", width: 600, height: 122, alt: "Clinique" },
       label: "Collab · Clinique",
       thumb: "/beiked/ig-collab-clinique.jpg",
       alt: "Masa de doble chocolate de la galleta Black Honey, collab de Clinique y Beiked",
@@ -237,6 +257,7 @@ export const BEIKED = {
     },
     {
       code: "DayN53alN45",
+      logo: { src: "/beiked/logos/franui.png", width: 1084, height: 318, alt: "Franuí" },
       label: "Collab · Franuí",
       thumb: "/beiked/ig-collab-franui.jpg",
       alt: "Kit de la collab Franuí × Beiked: lonchera, termo, galleta, llavero y potes Franuí",
