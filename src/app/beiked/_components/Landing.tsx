@@ -107,7 +107,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={120}>
                 <p className="bk-fl-band__sub">
                   Franquicias LATAM construyó el modelo de franquicia de Beiked sobre el estado de
-                  resultados real de cada punto, y lo respalda ante inversionistas de la región.
+                  resultados real de cada punto y lo respalda ante inversionistas de la región.
                 </p>
               </Reveal>
               <div className="bk-fl-points">
@@ -193,10 +193,10 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={140}>
                 <div className="bk-photo bk-brand__photo">
                   <Image
-                    src="/beiked/caja.jpg"
-                    alt="Caja Beiked abierta con galletas rellenas alrededor"
-                    width={832}
-                    height={580}
+                    src="/beiked/galletas-caja.jpg"
+                    alt="Galletas Beiked partidas y apiladas, rellenas de queso crema y caramelo, junto a la caja rosada de la marca"
+                    width={1000}
+                    height={1250}
                     sizes="(max-width: 900px) 90vw, 520px"
                   />
                   <Image
@@ -256,6 +256,16 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                   <p className="bk-founder__bio">{p}</p>
                 </Reveal>
               ))}
+              <Reveal delay={260}>
+                <div className="bk-collabs bk-founder__collabs">
+                  <span className="bk-collabs__k">Colaboraciones de marca</span>
+                  {c.collabs.map((x) => (
+                    <span className="bk-chip" key={x}>
+                      {x}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
               <Reveal delay={300}>
                 <div className="bk-founder__facts">
                   {c.founder.facts.map((f) => (
@@ -351,16 +361,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             ))}
           </div>
 
-          <Reveal delay={100}>
-            <div className="bk-collabs">
-              <span className="bk-collabs__k">Colaboraciones de marca</span>
-              {c.collabs.map((x) => (
-                <span className="bk-chip" key={x}>
-                  {x}
-                </span>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -433,7 +433,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             {c.product.gallery.map((g, i) => (
               <Reveal key={g.src} delay={i * 80}>
                 <figure className={`bk-photo bk-gallery__item bk-gallery__item--${i + 1}`}>
-                  <Image src={g.src} alt={g.alt} width={900} height={1125} sizes="(max-width: 640px) 72vw, 360px" />
+                  <Image src={g.src} alt={g.alt} width={1000} height={1000} sizes="(max-width: 640px) 72vw, (max-width: 1000px) 45vw, 280px" />
                   <figcaption className="bk-gallery__cap">{g.caption}</figcaption>
                 </figure>
               </Reveal>
@@ -502,10 +502,10 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <div className="bk-why">
                 <div className="bk-photo">
                   <Image
-                    src="/beiked/brownie-gelato.jpg"
-                    alt="Brownie Beiked con una bola de gelato encima, frente a una caja de la marca"
-                    width={892}
-                    height={982}
+                    src="/beiked/vitrina-pistacho.jpg"
+                    alt="Vitrina de gelato del local Beiked, con la bandeja de pistacho al frente"
+                    width={1000}
+                    height={1000}
                     sizes="(max-width: 900px) 90vw, 420px"
                   />
                 </div>

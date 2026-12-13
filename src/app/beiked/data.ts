@@ -2,7 +2,7 @@
  * BEIKED landing — content source of truth.
  *
  * Figures come from the "Dossier de Franquicia Beiked" (Oct 2026), built on the
- * financial viability model v2.0 for the Local 40 m². No invented stats. The
+ * financial viability model v2.0 for the local de 40 m². No invented stats. The
  * per-cookie cost waterfall and the plant's transfer margin are deliberately
  * left out: they are shared with candidates after the confidentiality
  * agreement, not on a public page.
@@ -62,7 +62,7 @@ export const BEIKED = {
       { year: "2020", text: "Primera venta en mayo, a domicilio y en plena pandemia. En octubre llega el primer video viral." },
       { year: "2022", text: "Abre el primer punto físico en Bogotá." },
       { year: "2024", text: "El gelato artesanal entra a la carta en diciembre." },
-      { year: "2026", text: "10 puntos propios, planta propia y franquicia abierta con el Local 40 m²." },
+      { year: "2026", text: "10 puntos propios, planta propia y franquicia abierta con el local de 40 m²." },
     ],
     bestStore: {
       value: "$142 M",
@@ -71,7 +71,7 @@ export const BEIKED = {
     stores: [
       "C.C. Palatino",
       "C.C. El Retiro · piso 1",
-      "C.C. El Retiro · piso 3 · galletas, gelato y café",
+      "C.C. El Retiro · piso 3",
       "C.C. Salitre Plaza",
       "C.C. Santafé",
       "C.C. San Rafael",
@@ -94,9 +94,9 @@ export const BEIKED = {
     role: "Fundadora y CEO de Beiked",
     title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
     bio: [
-      "Administradora de empresas del CESA. Antes de Beiked trabajó en desarrollo de negocio en UBits y en selección de talento en Alpina.",
+      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Clinique (Black Honey) y Franuí.",
       "En 2020, en plena pandemia, empezó a hornear en la terraza de la casa de su mamá con los dos millones de pesos de su liquidación. La marca creció en redes, sobre todo en TikTok, donde ella misma prueba cada sabor y responde a la comunidad en cámara.",
-      "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores, y hornea más de 1.000 galletas al día. Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
+      "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores. Hornea más de 1.000 galletas al día y Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
     ],
     facts: [
       { value: "2020", label: "nace en pandemia" },
@@ -149,7 +149,7 @@ export const BEIKED = {
   booking: {
     eyebrow: "Agenda una llamada",
     title: "20 minutos con el equipo de expansión.",
-    body: "Antes de aplicar, habla con Franquicias LATAM. Revisamos tu perfil, la ciudad que te interesa y tu capital, y resolvemos las dudas del modelo.",
+    body: "Antes de aplicar, habla con Franquicias LATAM. Revisamos tu perfil, la ciudad que te interesa y tu capital. También resolvemos las dudas del modelo.",
     points: [
       "Tu perfil de inversión y el capital disponible",
       "La ciudad y el tipo de local que buscas",
@@ -202,37 +202,43 @@ export const BEIKED = {
     lineFlavors: [
       "Classic Chocolate Chip",
       "Nutella",
-      "La de Milo",
+      "Cacao y Malta",
       "Kinder & Kinder Bueno",
       "Brownie Pistachio",
       "Birthday Cake",
       "Cinnamon Roll",
       "Key Lime Pie",
-      "Klim Brigadeiro",
+      "Brigadeiro de Leche en Polvo",
     ],
     seasonalFlavors: ["Franuí", "Red Velvet Bomb", "Tarta Vasca × Parmesano"],
     /** Photos from Beiked's own product shoots (Drive · FOTOS BEIKED). */
     photo: {
-      src: "/beiked/reeses.jpg",
-      alt: "Galletas Reese's de Beiked partidas y apiladas sobre la caja roja de la marca, con el relleno de mantequilla de maní a la vista",
-      width: 900,
-      height: 1125,
+      src: "/beiked/reeses-stack.jpg",
+      alt: "Galletas Reese's de Beiked partidas y apiladas, con el relleno de mantequilla de maní y chocolate a la vista",
+      width: 1000,
+      height: 1000,
     },
+    /** Order chosen by Beiked (Estefanía), top to bottom. */
     gallery: [
       {
-        src: "/beiked/red-velvet.jpg",
-        alt: "Galletas Red Velvet Bomb apiladas, con el relleno cremoso a la vista",
-        caption: "Red Velvet Bomb",
+        src: "/beiked/gal-frambuesa.jpg",
+        alt: "Galletas rosadas de frambuesa y chocolate blanco apiladas, con el relleno de mermelada a la vista",
+        caption: "Frambuesa",
       },
       {
-        src: "/beiked/helado-cono.jpg",
-        alt: "Cono de gelato artesanal de frutos rojos frente a la vitrina de helados",
-        caption: "Gelato artesanal",
+        src: "/beiked/gal-losh-kinder.jpg",
+        alt: "Vaso de gelato Lösh by Beiked de Kinder Bueno con trozos de chocolate",
+        caption: "Lösh · Kinder Bueno",
       },
       {
-        src: "/beiked/helado-vitrina.jpg",
-        alt: "Gelato de frutos rojos con crumble servido con cuchara desde la vitrina",
-        caption: "Mantecado en el punto",
+        src: "/beiked/gal-smores.jpg",
+        alt: "Galleta de chocolate S'mores abierta con las manos, con malvavisco tostado y chocolate derretido",
+        caption: "S'mores",
+      },
+      {
+        src: "/beiked/gal-losh-pistacho.jpg",
+        alt: "Vaso de gelato Lösh by Beiked de pistacho con pistachos tostados alrededor",
+        caption: "Lösh · Pistacho",
       },
     ],
     rotation:
@@ -251,7 +257,7 @@ export const BEIKED = {
 
   format: {
     eyebrow: "05 · El formato franquiciado",
-    tag: "Local 40 m²",
+    tag: "Local de 40 m²",
     title: "La planta produce. Tú horneas y vendes.",
     body: "Replica la estructura real de nuestros puntos de mayor venta: dos vendedores que hornean y atienden, un horno de hornear y uno de calentar, vitrina de helados y mantecador, salón pequeño con mesas. Toda la complejidad de producción queda en la planta Beiked.",
     steps: [
@@ -268,7 +274,7 @@ export const BEIKED = {
       {
         n: "3",
         title: "Dos canales",
-        body: "Venta directa en tienda y Rappi (≈50% de la venta hoy). El salón busca subir el peso del canal directo.",
+        body: "Venta directa en tienda (≈60% de la venta hoy) y Rappi (≈40%). El salón busca subir aún más el peso del canal directo.",
       },
     ],
     sheet: [
@@ -422,7 +428,7 @@ export const BEIKED = {
   faqs: [
     {
       q: "¿Cuánto cuesta abrir un Beiked?",
-      a: "La inversión total del Local 40 m² es de $277 M COP sin IVA. Incluye el canon de entrada ($65 M), la obra, los equipos, el inventario inicial, los preoperativos y dos meses de capital de trabajo.",
+      a: "La inversión total del local de 40 m² es de $277 M COP sin IVA. Incluye el canon de entrada ($65 M), la obra, los equipos, el inventario inicial, los preoperativos y dos meses de capital de trabajo.",
     },
     {
       q: "¿Tengo que saber de repostería?",
@@ -438,7 +444,7 @@ export const BEIKED = {
     },
     {
       q: "¿Dónde puedo abrir?",
-      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá), y Medellín, Barranquilla, Ibagué y Montería con socios locales. La central aprueba cada ubicación.",
+      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá). También Medellín, Barranquilla, Ibagué y Montería, con socios locales. La central aprueba cada ubicación.",
     },
     {
       q: "¿Qué apoyo recibo de la central?",

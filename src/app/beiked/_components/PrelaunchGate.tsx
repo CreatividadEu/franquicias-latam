@@ -74,7 +74,7 @@ export function PrelaunchGate() {
       <div className="bk-gate__legal-wrap">
         <p className="bk-gate__legal">
           Página informativa de prelanzamiento. No constituye oferta de franquicia ni garantía de
-          resultados, y no reemplaza la Circular de Oferta de Franquicia ni el contrato. ©{" "}
+          resultados. Tampoco reemplaza la Circular de Oferta de Franquicia ni el contrato. ©{" "}
           {new Date().getFullYear()} Beiked · Franquicia presentada por Franquicias LATAM.
         </p>
       </div>

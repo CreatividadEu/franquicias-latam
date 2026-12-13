@@ -381,7 +381,7 @@ export function QuizGate() {
       body = choice(
         "capital",
         "¿Cuánto capital líquido puedes demostrar?",
-        `En pesos colombianos. La inversión total del Local 40 m² es de ${BEIKED.investment.total}.`,
+        "En pesos colombianos. Solo lo usamos para perfilar tu aplicación.",
         CAPITAL_OPTIONS,
       );
       break;
