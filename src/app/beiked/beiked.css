@@ -365,6 +365,7 @@
   color: rgb(255 255 255 / 0.78);
 }
 .bk-hero__rappi-logo { width: auto !important; height: 13.6rem !important; max-width: 100%; object-fit: contain; }
+.bk-hero__rappi span { max-width: 34ch; text-wrap: balance; }
 @media (max-width: 640px) {
   .bk-hero__rappi { margin-top: 1.8rem !important; }
   .bk-hero__rappi-logo { height: 10rem !important; }
