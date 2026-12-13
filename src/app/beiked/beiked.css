@@ -552,23 +552,111 @@
   color: var(--yellow);
 }
 .bk-beststore__l { font-size: 1rem; font-weight: 500; line-height: 1.45; max-width: 30ch; }
-.bk-stores ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.2rem; }
-.bk-stores li {
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.35;
-  padding-left: 1rem;
+/* ── mapa de puntos (Bogotá) ────────────────────────────────────────────── */
+.bk-stmap__map {
   position: relative;
+  margin-top: 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffeef7;
 }
-.bk-stores li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.48em;
-  width: 0.5rem;
-  height: 0.5rem;
+.bk-stmap__base { display: block; width: 100%; height: auto; }
+.bk-stmap__pin { position: absolute; display: flex; align-items: center; gap: 0.45rem; transform: translate(-0.8rem, -50%); }
+.bk-stmap__pin--left { flex-direction: row-reverse; transform: translate(calc(-100% + 0.8rem), -50%); }
+.bk-stmap__pin--below { flex-direction: column; gap: 0.3rem; transform: translate(-50%, -0.8rem); }
+.bk-stmap__pin--below .bk-stmap__label { align-items: center; }
+.bk-stmap__dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
   border-radius: 50%;
   background: var(--rubine);
+  color: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 900;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+.bk-stmap__dot--more { background: var(--card); width: 0.9rem; height: 0.9rem; box-shadow: none; }
+.bk-stmap__label {
+  display: flex;
+  flex-direction: column;
+  padding: 0.28rem 0.55rem 0.32rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--ink);
+  white-space: nowrap;
+  line-height: 1.15;
+}
+.bk-stmap__label b,
+.bk-stmap__list b { font-weight: 800; font-size: 0.8rem; }
+.bk-stmap__label span,
+.bk-stmap__list li > span:last-child > span { font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); }
+.bk-stmap__osm {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.35rem;
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+.bk-stmap__list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.9rem; }
+.bk-stmap__list li { display: flex; align-items: center; gap: 0.55rem; }
+.bk-stmap__list li > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
+.bk-stmap__list li:not(.is-more) { display: none; }
+.bk-stmap__list li.is-more b { font-size: 0.82rem; }
+.bk-stmap__list li.is-more-k { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rubine-deep); }
+@media (max-width: 640px) {
+  .bk-stmap__label { display: none; }
+  .bk-stmap__pin,
+  .bk-stmap__pin--left,
+  .bk-stmap__pin--below { transform: translate(-50%, -50%); }
+  .bk-stmap__dot { width: 1.45rem; height: 1.45rem; font-size: 0.72rem; }
+  .bk-stmap__list { display: grid; grid-template-columns: 1fr; gap: 0.55rem; }
+  .bk-stmap__list li:not(.is-more) { display: flex; }
+  .bk-stmap__list b { font-size: 0.92rem; }
+}
+
+/* ── collabs: título, cápsulas con logo, logo strip ─────────────────────── */
+.bk-root .bk-founder__ct {
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.bk-ig__label--logo { display: inline-flex; align-items: center; height: 2.5rem; padding: 0.35rem 0.9rem; }
+.bk-ig__label--logo img { display: block; height: 100%; width: auto; max-width: 9rem; object-fit: contain; }
+.bk-logostrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.4rem, 4vw, 3rem);
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  padding: clamp(1.1rem, 2.4vw, 1.6rem) clamp(1rem, 3vw, 2rem);
+  background: var(--card);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.bk-logostrip__logo {
+  display: block;
+  height: clamp(1.6rem, 3vw, 2.3rem);
+  background: var(--rubine);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 .bk-brand__photo { margin-right: 1.5rem; }
 .bk-brand__photo .bk-photo__sticker { right: -30px; bottom: -34px; width: 132px !important; }
@@ -1854,7 +1942,6 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 @media (max-width: 640px) {
   .bk-hero__stats { grid-template-columns: 1fr; }
   .bk-stat { flex-direction: row; align-items: baseline; gap: 0.9rem; }
-  .bk-stores ul,
   .bk-extras,
   .bk-breakeven,
   .bk-why,
