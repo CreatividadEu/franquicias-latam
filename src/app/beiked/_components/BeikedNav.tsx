@@ -6,6 +6,7 @@ import Image from "next/image";
 const LINKS = [
   { href: "#marca", label: "La marca" },
   { href: "#fundadora", label: "Fundadora" },
+  { href: "#prensa", label: "Prensa" },
   { href: "#formato", label: "Formato" },
   { href: "#inversion", label: "Inversión" },
   { href: "#agenda", label: "Agenda" },

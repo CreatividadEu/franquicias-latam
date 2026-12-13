@@ -1,3 +1,5 @@
+import type { MarketCountry } from "./_components/MarketsMap";
+
 /**
  * BEIKED landing — content source of truth.
  *
@@ -40,10 +42,10 @@ export const BEIKED = {
   },
 
   hero: {
-    eyebrow: "Franquicia Beiked · Bogotá · 2026",
+    eyebrow: "Las más vendidas en Rappi · las más reconocidas de Bogotá",
     headline: "Las galletas rellenas de Bogotá, ahora en tu ciudad.",
     subhead:
-      "Un local de 40 m² que hornea en punto, vende helado artesanal y recibe toda la materia prima lista desde nuestra planta.",
+      "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
     primaryCta: "Aplica a la franquicia",
     secondaryCta: "Ver el modelo",
     stats: [
@@ -56,7 +58,7 @@ export const BEIKED = {
   brand: {
     eyebrow: "01 · La marca",
     title: "Nacimos en pandemia para llevar felicidad a través de la repostería.",
-    body: "Beiked es una marca bogotana de galletas rellenas, fundada por Estefanía Lattanzio. Sabores disruptivos, rellenos generosos y un lenguaje visual que se volvió viral: hoy es una de las marcas de galletas más reconocidas de la ciudad, con puntos en los centros comerciales de mayor tráfico y una planta propia que abastece toda la red.",
+    body: "Beiked es una marca bogotana de galletas rellenas, fundada por Estefanía Lattanzio. Sabores disruptivos, rellenos generosos y un lenguaje visual que se volvió viral: hoy es la marca de galletas más vendida en Rappi y la más reconocida de la ciudad, con puntos en los centros comerciales de mayor tráfico y una planta propia que abastece toda la red.",
     nameNote: "Beiked significa «horneado», pero mal escrito.",
     timeline: [
       { year: "2020", text: "Primera venta en mayo, a domicilio y en plena pandemia. En octubre llega el primer video viral." },
@@ -94,7 +96,7 @@ export const BEIKED = {
     role: "Fundadora y CEO de Beiked",
     title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
     bio: [
-      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Alpina, Clinique (Black Honey) y Franuí.",
+      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Adidas, Alpina, Clinique (Black Honey) y Franuí.",
       "En 2020, en plena pandemia, empezó a hornear en la terraza de la casa de su mamá con los dos millones de pesos de su liquidación. La marca creció en redes, sobre todo en TikTok, donde ella misma prueba cada sabor y responde a la comunidad en cámara.",
       "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores. Hornea más de 1.000 galletas al día y Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
     ],
@@ -105,47 +107,68 @@ export const BEIKED = {
     ],
     photo: {
       src: "/beiked/estefania-lattanzio.jpg",
-      alt: "Estefanía Lattanzio, fundadora de Beiked, sonriendo en uno de sus puntos con un helado en la mano",
+      alt: "Estefanía Lattanzio, fundadora de Beiked, sonriendo en uno de sus puntos con un gelato en la mano",
       width: 1080,
       height: 1350,
     },
-    video: {
-      id: "51t832h1ooU",
-      kicker: "Entrevista · Skandia Colombia",
-      title: "Money Mornings, T2 · Ep. 3: la historia de Beiked contada por Estefanía",
-      source: "Money Mornings",
-    },
-    /** Shown above the Money Mornings interview; opens the post on Instagram. */
-    reel: {
-      url: "https://www.instagram.com/p/DdXal8ihwcb/",
-      thumb: "/beiked/ig-bosstank.jpg",
-      kicker: "Podcast · BossTank",
-      title: "Lo que no le contaron de ser su propia jefe",
-      source: "Con @alvarorodriguezf · Instagram",
-    },
   },
 
-  /** Third-party coverage. One short quote per outlet, linked to the source. */
-  press: [
-    {
-      outlet: "La República",
-      date: "Nov 2026",
-      quote: "Hacemos más de 1.000 galletas diarias y esperamos crecer hasta 40% el próximo año",
-      url: "https://www.larepublica.co/empresas/entrevista-con-estefania-lattanzio-fundadora-y-ceo-de-beiked-4530666",
-    },
-    {
-      outlet: "Revista Diners",
-      date: "",
-      quote: "La reina de las galletas en Bogotá",
-      url: "https://revistadiners.com.co/estilo-de-vida/gastronomia/144383_galletas-en-bogota/",
-    },
-    {
-      outlet: "Las2orillas",
-      date: "",
-      quote: "Una de las galletas más famosas de Bogotá",
-      url: "https://www.las2orillas.co/por-que-las-galletas-beiked-se-han-convertido-en-una-de-las-galletas-mas-famosas-de-bogota/",
-    },
-  ],
+  /**
+   * Third-party coverage, its own section. Thumbnails: each outlet's own
+   * share image (og:image) or video cover; Las2orillas blocks image requests,
+   * so its card uses a Beiked product photo. Headlines quote the source.
+   */
+  press: {
+    eyebrow: "03 · En prensa",
+    title: "Lo que dicen de Beiked.",
+    items: [
+      {
+        outlet: "La República",
+        date: "Nov 2026",
+        headline: "«Hacemos más de 1.000 galletas diarias y esperamos crecer hasta 40% el próximo año»",
+        url: "https://www.larepublica.co/empresas/entrevista-con-estefania-lattanzio-fundadora-y-ceo-de-beiked-4530666",
+        cta: "Leer en La República",
+        thumb: { src: "/beiked/press-larepublica.jpg", width: 800, height: 420 },
+        video: false,
+      },
+      {
+        outlet: "BossTank · Podcast",
+        date: "Con @alvarorodriguezf",
+        headline: "Lo que no le contaron de ser su propia jefe",
+        url: "https://www.instagram.com/p/DdXal8ihwcb/",
+        cta: "Ver en Instagram",
+        thumb: { src: "/beiked/ig-bosstank.jpg", width: 720, height: 1280 },
+        video: true,
+      },
+      {
+        outlet: "Money Mornings · Skandia",
+        date: "Entrevista",
+        headline: "La historia de Beiked contada por Estefanía",
+        url: "https://www.youtube.com/watch?v=51t832h1ooU",
+        cta: "Ver en YouTube",
+        thumb: { src: "/beiked/press-money-mornings.jpg", width: 800, height: 450 },
+        video: true,
+      },
+      {
+        outlet: "Revista Diners",
+        date: "Sep 2024",
+        headline: "«La reina de las galletas en Bogotá»",
+        url: "https://revistadiners.com.co/estilo-de-vida/gastronomia/144383_galletas-en-bogota/",
+        cta: "Leer en Diners",
+        thumb: { src: "/beiked/press-diners.jpg", width: 800, height: 533 },
+        video: false,
+      },
+      {
+        outlet: "Las2orillas",
+        date: "Sep 2024",
+        headline: "«Una de las galletas más famosas de Bogotá»",
+        url: "https://www.las2orillas.co/por-que-las-galletas-beiked-se-han-convertido-en-una-de-las-galletas-mas-famosas-de-bogota/",
+        cta: "Leer en Las2orillas",
+        thumb: { src: "/beiked/press-las2orillas.jpg", width: 800, height: 800 },
+        video: false,
+      },
+    ],
+  },
 
   /** Direct lines to the Franquicias LATAM expansion team. */
   contact: {
@@ -166,10 +189,18 @@ export const BEIKED = {
     whatsappCta: "Prefiero escribir por WhatsApp",
   },
 
-  collabs: ["Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
+  collabs: ["Adidas · Mundial", "Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
 
   /** The collabs as posted on Instagram (@_beiked), embedded under the founder block. */
   collabPosts: [
+    {
+      code: "DRir0EgkeD1",
+      label: "Collab · Adidas",
+      thumb: "/beiked/ig-collab-adidas.jpg",
+      alt: "Galletas de swirl de naranja y vainilla rellenas de mermelada de naranja, el sabor del Mundial con Adidas",
+      width: 640,
+      height: 853,
+    },
     {
       code: "Ddt9lx7xSR5",
       label: "Collab · Alpina",
@@ -198,7 +229,7 @@ export const BEIKED = {
 
   /** Beiked's own TikToks (@_beiked). Click-to-play: nothing loads until tapped. */
   videos: {
-    eyebrow: "03 · La audiencia",
+    eyebrow: "04 · La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
     body: "Beiked creció sin pauta masiva: cada lanzamiento de sabor se prueba en cámara y la comunidad opina. Cada apertura se lanza con campaña en esas mismas redes.",
     items: [
@@ -230,9 +261,9 @@ export const BEIKED = {
   },
 
   product: {
-    eyebrow: "04 · El producto",
-    title: "120 gramos, rellena y horneada al momento.",
-    body: "La planta Beiked produce la masa y los rellenos; el punto hornea en tandas cortas y vende caliente. Cada sabor está costeado al gramo: el franquiciado recibe un producto con costo de materia prima conocido y margen bruto protegido.",
+    eyebrow: "05 · El producto",
+    title: "Rellena y horneada al momento.",
+    body: "Beiked hace la parte compleja de la producción: masas, rellenos y mezclas de gelato. El punto recibe la galleta congelada, lista para hornear, la hornea en tandas cortas y la vende caliente. Cada sabor está costeado al gramo: el franquiciado conoce su costo por unidad y su margen bruto está protegido.",
     price: { value: "$14.900", label: "por galleta en carta" },
     priceHealthy: { value: "$18.900", label: "línea Healthy" },
     lineFlavors: [
@@ -262,9 +293,9 @@ export const BEIKED = {
         caption: "Frambuesa",
       },
       {
-        src: "/beiked/gal-losh-kinder.jpg",
-        alt: "Vaso de helado de Kinder Bueno con trozos de chocolate",
-        caption: "Helados · Kinder Bueno",
+        src: "/beiked/gal-gelato-kinder.jpg",
+        alt: "Vaso de gelato de Kinder Bueno con trozos de chocolate",
+        caption: "Gelato · Kinder Bueno",
       },
       {
         src: "/beiked/gal-smores.jpg",
@@ -272,16 +303,16 @@ export const BEIKED = {
         caption: "S'mores",
       },
       {
-        src: "/beiked/gal-losh-pistacho.jpg",
-        alt: "Vaso de helado de pistacho con pistachos tostados alrededor",
-        caption: "Helados · Pistacho",
+        src: "/beiked/gal-gelato-pistacho.jpg",
+        alt: "Vaso de gelato de pistacho con pistachos tostados alrededor",
+        caption: "Gelato · Pistacho",
       },
     ],
     rotation:
       "La carta rota por temporada para sostener la novedad en redes. El franquiciado no desarrolla producto: lo recibe listo.",
     extras: [
       {
-        title: "+ Helado",
+        title: "+ Gelato",
         body: "Gelato artesanal con mantecador propio: el segundo motor de venta del local.",
       },
       {
@@ -292,20 +323,20 @@ export const BEIKED = {
   },
 
   format: {
-    eyebrow: "05 · El formato franquiciado",
+    eyebrow: "06 · El formato franquiciado",
     tag: "Local de 40 m²",
     title: "La planta produce. Tú horneas y vendes.",
-    body: "Replica la estructura real de nuestros puntos de mayor venta: dos vendedores que hornean y atienden, un horno de hornear y uno de calentar, vitrina de helados y mantecador, salón pequeño con mesas. Toda la complejidad de producción queda en la planta Beiked.",
+    body: "Replica la estructura real de nuestros puntos de mayor venta: dos vendedores que hornean y atienden, un horno de hornear y uno de calentar, vitrina de gelato y mantecador, salón pequeño con mesas. Toda la complejidad de producción queda en la planta Beiked.",
     steps: [
       {
         n: "1",
         title: "Planta Beiked",
-        body: "Masa, rellenos y empaque de marca para el 95% de lo que vende el punto, con precio de transferencia cost-plus auditable.",
+        body: "Galleta congelada lista para hornear, mezclas de gelato y empaque de marca: el 95% de lo que vende el punto, con precio de transferencia cost-plus auditable.",
       },
       {
         n: "2",
         title: "Tu local",
-        body: "Hornea en tandas cortas, manteca el helado y vende. Compras locales mínimas, de proveedores aprobados.",
+        body: "Hornea en tandas cortas, manteca el gelato y vende. Compras locales mínimas, de proveedores aprobados.",
       },
       {
         n: "3",
@@ -325,7 +356,7 @@ export const BEIKED = {
   },
 
   investment: {
-    eyebrow: "06 · La inversión",
+    eyebrow: "07 · La inversión",
     unit: "COP · sin IVA",
     total: "$277 M",
     totalLabel:
@@ -336,8 +367,8 @@ export const BEIKED = {
       ["Canon de entrada, pago único", "65,0"],
       ["Obra y adecuación del local", "70,0"],
       ["Hornos de hornear y calentar", "14,0"],
-      ["Vitrina de helados y exhibición", "30,0"],
-      ["Mantecador de helado", "30,0"],
+      ["Vitrina de gelato y exhibición", "30,0"],
+      ["Mantecador de gelato", "30,0"],
       ["Congelador, mesas y sillas, mini bar", "15,0"],
       ["Computador, POS e impresora", "2,0"],
       ["Inventario inicial, ≈ 2 semanas", "6,0"],
@@ -413,30 +444,36 @@ export const BEIKED = {
   },
 
   markets: {
-    eyebrow: "07 · Dónde abrimos",
-    title: "Bogotá, la Sabana y cuatro capitales.",
-    body: "La planta abastece a diario Bogotá y la Sabana. En las capitales regionales entramos con un socio local que conoce su ciudad y sus centros comerciales.",
-    groups: [
+    eyebrow: "08 · Dónde abrimos",
+    title: "Colombia primero. La región y España, en la mira.",
+    body: "En Colombia priorizamos estas ciudades principales e intermedias: la planta abastece a diario Bogotá y la Sabana, y en las demás entramos con un socio local que conoce su ciudad. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España.",
+    open: "¿Tienes en mente otra ciudad u otro país? Estamos abiertos a otras propuestas.",
+    legend: { home: "Colombia, mercado actual", intl: "Mercado internacional prioritario" },
+    countries: [
       {
-        tag: "Unidad a unidad",
-        cities: ["Bogotá", "Chía", "Cajicá"],
-        note: "Dentro de la ruta de despacho de la planta.",
+        key: "co",
+        name: "Colombia",
+        home: true,
+        groups: [
+          { label: "Principales", cities: ["Bogotá", "Medellín", "Barranquilla"] },
+          { label: "Intermedias", cities: ["Ibagué", "Montería", "Chía", "Cajicá"] },
+        ],
       },
-      {
-        tag: "Con socio local",
-        cities: ["Medellín", "Barranquilla", "Ibagué", "Montería"],
-        note: "Operadores con equipo propio en su ciudad.",
-      },
-    ],
+      { key: "pa", name: "Panamá", groups: [{ cities: ["Ciudad de Panamá"] }] },
+      { key: "ec", name: "Ecuador", groups: [{ cities: ["Quito", "Guayaquil", "Cuenca"] }] },
+      { key: "ve", name: "Venezuela", groups: [{ cities: ["Caracas", "Valencia", "Maracaibo"] }] },
+      { key: "cr", name: "Costa Rica", groups: [{ cities: ["San José"] }] },
+      { key: "es", name: "España", groups: [{ cities: ["Madrid", "Barcelona", "Valencia"] }] },
+    ] as const satisfies ReadonlyArray<MarketCountry>,
   },
 
   support: {
-    eyebrow: "08 · Lo que recibes",
+    eyebrow: "09 · Lo que recibes",
     title: "Tú pones el local y las ganas. Nosotros, todo lo demás.",
     items: [
       {
         title: "Producto listo desde planta",
-        body: "Masa, rellenos y empaque de marca para toda la carta, con precio de transferencia cost-plus auditable y entrega programada.",
+        body: "Galleta congelada lista para hornear, mezclas de gelato listas y empaque de marca para toda la carta, con precio de transferencia cost-plus auditable y entrega programada.",
       },
       {
         title: "Marca y contenido",
@@ -468,7 +505,7 @@ export const BEIKED = {
     },
     {
       q: "¿Tengo que saber de repostería?",
-      a: "No. La planta Beiked produce la masa, los rellenos y el empaque. Tu equipo hornea en tandas cortas, manteca el helado y vende. La central capacita en horneado, mantecado y servicio.",
+      a: "No. La planta Beiked hace la producción compleja y te entrega la galleta congelada lista para hornear, las mezclas de gelato y el empaque. Tu equipo hornea en tandas cortas, manteca el gelato y vende. La central capacita en horneado, mantecado y servicio.",
     },
     {
       q: "¿Qué pagos recurrentes hay?",
@@ -480,7 +517,7 @@ export const BEIKED = {
     },
     {
       q: "¿Dónde puedo abrir?",
-      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá). También Medellín, Barranquilla, Ibagué y Montería, con socios locales. La central aprueba cada ubicación.",
+      a: "Buscamos locales en centro comercial, en primer piso. La prioridad es Bogotá y la Sabana (Chía y Cajicá). También Medellín, Barranquilla, Ibagué y Montería, con socios locales. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España. Estamos abiertos a otras propuestas; la central aprueba cada ubicación.",
     },
     {
       q: "¿Qué apoyo recibo de la central?",
