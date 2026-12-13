@@ -136,10 +136,10 @@ export function InstagramEmbeds({
       <div className="bk-igrow__head">
         <p className={titleClassName}>{title}</p>
         <div className="bk-igrow__nav">
-          <button type="button" className="bk-igrow__btn" onClick={() => step(-1)} disabled={edge.start} aria-label="Collab anterior">
+          <button type="button" className="bk-igrow__btn" onClick={() => step(-1)} disabled={edge.start} aria-label="Publicación anterior">
             ←
           </button>
-          <button type="button" className="bk-igrow__btn" onClick={() => step(1)} disabled={edge.end} aria-label="Siguiente collab">
+          <button type="button" className="bk-igrow__btn" onClick={() => step(1)} disabled={edge.end} aria-label="Siguiente publicación">
             →
           </button>
         </div>
