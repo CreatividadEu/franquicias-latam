@@ -1,4 +1,5 @@
 import type { MarketCountry } from "./_components/MarketsMap";
+import type { StorePin } from "./_components/StoresMap";
 
 /**
  * BEIKED landing — content source of truth.
@@ -72,18 +73,22 @@ export const BEIKED = {
       value: "$142 M",
       label: "de venta mensual promedio en el mejor punto (Palatino, abr–sep 2026)",
     },
+    /**
+     * Points on the Bogotá map, north to south. Addresses from beiked.co/local,
+     * geocoded with OpenStreetMap. El Retiro has two points (pisos 1 y 3).
+     * `storesMore`: points whose address is still to be confirmed (no pin yet).
+     */
+    storesTitle: "Dónde estamos hoy · Bogotá",
     stores: [
-      "C.C. Palatino",
-      "C.C. El Retiro · piso 1",
-      "C.C. El Retiro · piso 3",
-      "C.C. Salitre Plaza",
-      "C.C. Santafé",
-      "C.C. San Rafael",
-      "C.C. Plaza Imperial",
-      "Salvio 93",
-      "Calle 90",
-      "Distrito Salvaje",
-    ],
+      { n: 1, name: "C.C. Santafé", area: "Autopista Norte · Calle 185", x: 68.2, y: 15.2, side: "left" },
+      { n: 2, name: "C.C. Plaza Imperial", area: "Suba", x: 30.5, y: 23.0, side: "right" },
+      { n: 3, name: "C.C. San Rafael", area: "Calle 134", x: 56.0, y: 41.3, side: "left" },
+      { n: 4, name: "C.C. Palatino", area: "Carrera 7 · Calle 140", x: 80.8, y: 45.6, side: "below" },
+      { n: 5, name: "Salvio 93", area: "Parque de la 93", x: 65.2, y: 71.5, side: "right" },
+      { n: 6, name: "C.C. El Retiro", area: "Calle 82 · pisos 1 y 3", x: 62.3, y: 79.3, side: "right" },
+      { n: 7, name: "C.C. Salitre Plaza", area: "Ciudad Salitre", x: 18.9, y: 87.1, side: "right" },
+    ] as const satisfies ReadonlyArray<StorePin>,
+    storesMore: ["Calle 90", "Distrito Salvaje"],
     closing: "Una marca que la gente ya busca: el punto no tiene que explicar qué es Beiked, solo hornear.",
   },
 
@@ -193,7 +198,18 @@ export const BEIKED = {
 
   collabs: ["Adidas · Mundial", "Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
 
-  /** The collabs as posted on Instagram (@_beiked), embedded under the founder block. */
+  collabsTitle: "Collabs con marcas que amamos",
+  /**
+   * Logo strip under the collabs, recolored in the site palette. Add entries
+   * as { name, src, width, height } with the brand's own logo file (SVG or
+   * transparent PNG) in /public/beiked/logos/. Empty = hidden.
+   */
+  brandStrip: [] as ReadonlyArray<{ name: string; src: string; width: number; height: number }>,
+
+  /**
+   * The collabs as posted on Instagram (@_beiked), embedded under the founder
+   * block. Optional `logo` replaces the text pill with the brand's logo.
+   */
   collabPosts: [
     {
       code: "DRir0EgkeD1",

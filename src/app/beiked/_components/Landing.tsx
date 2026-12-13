@@ -10,6 +10,7 @@ import { Reveal } from "./Reveal";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { InstagramEmbeds } from "./InstagramEmbeds";
 import { MarketsMap } from "./MarketsMap";
+import { StoresMap } from "./StoresMap";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -174,12 +175,8 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               </Reveal>
               <Reveal delay={80}>
                 <div className="bk-card bk-stores">
-                  <p className="bk-card__k">Dónde estamos hoy · Bogotá</p>
-                  <ul>
-                    {c.brand.stores.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
+                  <p className="bk-card__k">{c.brand.storesTitle}</p>
+                  <StoresMap pins={c.brand.stores} more={c.brand.storesMore} />
                 </div>
               </Reveal>
               <Reveal delay={140}>
@@ -275,10 +272,30 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             <Reveal>
               <InstagramEmbeds
                 posts={c.collabPosts}
-                title="Collabs en Instagram"
-                titleClassName="bk-card__k bk-founder__pk"
+                title={c.collabsTitle}
+                titleClassName="bk-founder__ct"
               />
             </Reveal>
+            {c.brandStrip.length > 0 ? (
+              <Reveal delay={80}>
+                <ul className="bk-logostrip" aria-label="Marcas con las que hemos colaborado">
+                  {c.brandStrip.map((b) => (
+                    <li key={b.name}>
+                      <span
+                        className="bk-logostrip__logo"
+                        role="img"
+                        aria-label={b.name}
+                        style={{
+                          aspectRatio: `${b.width} / ${b.height}`,
+                          WebkitMaskImage: `url(${b.src})`,
+                          maskImage: `url(${b.src})`,
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : null}
           </div>
 
         </div>

@@ -6,6 +6,8 @@ export type InstagramPost = {
   /** Shortcode from instagram.com/p/<code>/ */
   code: string;
   label: string;
+  /** Brand logo for the pill (the brand's own file); falls back to `label`. */
+  logo?: { src: string; width: number; height: number; alt: string };
   /** Local cover image, shown until Instagram's embed loads (and if it never does). */
   thumb: string;
   alt: string;
@@ -147,7 +149,14 @@ export function InstagramEmbeds({
       <div className="bk-igrow" ref={ref}>
       {posts.map((p) => (
         <figure className="bk-ig" key={p.code}>
-          <figcaption className="bk-ig__label">{p.label}</figcaption>
+          <figcaption className={`bk-ig__label${p.logo ? " bk-ig__label--logo" : ""}`}>
+            {p.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.logo.src} alt={p.logo.alt} width={p.logo.width} height={p.logo.height} />
+            ) : (
+              p.label
+            )}
+          </figcaption>
           <div className="bk-ig__frame" dangerouslySetInnerHTML={{ __html: blockquote(p) }} />
         </figure>
       ))}
