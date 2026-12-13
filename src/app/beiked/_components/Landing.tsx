@@ -572,104 +572,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
         </div>
       </section>
 
-      {/* ── RETORNO ──────────────────────────────────────────────────────── */}
-      <section id="retorno" className="bk-section bk-bg-ink">
-        <div className="bk-container">
-          <Reveal>
-            <Eyebrow>
-              {c.returns.eyebrow} · {c.returns.unit}
-            </Eyebrow>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="bk-h-sec bk-h-sec--xl">{c.returns.title}</h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="bk-lead">{c.returns.body}</p>
-          </Reveal>
-
-          <Reveal delay={140}>
-            <p className="bk-legend">{c.returns.kpiLegend}</p>
-            <div className="bk-kpis">
-              {c.returns.kpis.map((k) => (
-                <div className="bk-kpi" key={k.k}>
-                  <span className="bk-kpi__k">{k.k}</span>
-                  <span className="bk-kpi__v">{k.v}</span>
-                  <span className="bk-kpi__n">{k.note}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <div className="bk-grid-2 bk-returns__grid">
-            <Reveal>
-              <div className="bk-table" role="table" aria-label="Escenarios del mes estabilizado">
-                <div className="bk-table__row bk-table__row--head" role="row">
-                  {c.returns.scenarios.head.map((h) => (
-                    <span role="columnheader" key={h}>
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                {c.returns.scenarios.rows.map(([k, a, b]) => (
-                  <div className="bk-table__row" role="row" key={k}>
-                    <span role="cell">{k}</span>
-                    <span role="cell">{a}</span>
-                    <span role="cell">{b}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="bk-note bk-note--dark">{c.returns.context}</p>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <div className="bk-bars">
-                <p className="bk-bars__t">{c.returns.cookies.title}</p>
-                {c.returns.cookies.bars.map((b) => (
-                  <div className={`bk-bar bk-bar--${b.kind}`} key={b.label}>
-                    <span className="bk-bar__l">{b.label}</span>
-                    <span className="bk-bar__track">
-                      <span
-                        className="bk-bar__fill"
-                        style={{ width: `${Math.round((b.value / c.returns.cookies.max) * 100)}%` }}
-                      />
-                    </span>
-                    <span className="bk-bar__v">{b.value}</span>
-                  </div>
-                ))}
-                <p className="bk-note bk-note--dark">{c.returns.cookies.note}</p>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="bk-grid-2 bk-returns__grid">
-            <Reveal>
-              <div className="bk-card bk-card--yellow bk-safety">
-                <span className="bk-big">{c.returns.safety.value}</span>
-                <p>{c.returns.safety.label}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={100}>
-              <div className="bk-ramp">
-                <p className="bk-bars__t">{c.returns.ramp.title}</p>
-                <div className="bk-ramp__bars">
-                  {c.returns.ramp.months.map((pct, i) => (
-                    <div className="bk-ramp__col" key={i}>
-                      <span className="bk-ramp__v">{pct}%</span>
-                      <span className="bk-ramp__bar" style={{ height: `${pct}%` }} />
-                      <span className="bk-ramp__m">
-                        Mes {i + 1}
-                        {i === 5 ? "+" : ""}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <p className="bk-note bk-note--dark">{c.returns.ramp.note}</p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* ── MERCADOS ─────────────────────────────────────────────────────── */}
       <section id="mercados" className="bk-section bk-bg-yellow">
         <div className="bk-container">
@@ -842,7 +744,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                 <h5>Franquicia</h5>
                 <CtaLink href="#formato">El formato</CtaLink>
                 <CtaLink href="#inversion">La inversión</CtaLink>
-                <CtaLink href="#retorno">El retorno</CtaLink>
                 <CtaLink href="#aplica">Aplica</CtaLink>
               </div>
               <div className="bk-footer__col">

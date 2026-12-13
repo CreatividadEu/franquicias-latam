@@ -377,7 +377,7 @@ export const BEIKED = {
   },
 
   markets: {
-    eyebrow: "08 · Dónde abrimos",
+    eyebrow: "07 · Dónde abrimos",
     title: "Bogotá, la Sabana y cuatro capitales.",
     body: "La planta abastece a diario Bogotá y la Sabana. En las capitales regionales entramos con un socio local que conoce su ciudad y sus centros comerciales.",
     groups: [
@@ -395,7 +395,7 @@ export const BEIKED = {
   },
 
   support: {
-    eyebrow: "09 · Lo que recibes",
+    eyebrow: "08 · Lo que recibes",
     title: "Tú pones el local y las ganas. Nosotros, todo lo demás.",
     items: [
       {
