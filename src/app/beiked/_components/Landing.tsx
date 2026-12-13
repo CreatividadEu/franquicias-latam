@@ -12,6 +12,7 @@ import { InstagramEmbeds } from "./InstagramEmbeds";
 import { MarketsMap } from "./MarketsMap";
 import { StoresMap } from "./StoresMap";
 import { BrandLogo } from "./BrandLogo";
+import { CountUp } from "./CountUp";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -43,7 +44,11 @@ export function Landing({ gated = false }: { gated?: boolean }) {
         <div className="bk-container bk-hero__grid">
           <div className="bk-hero__copy">
             <Reveal>
-              <h1 className="bk-h-hero">{c.hero.headline}</h1>
+              <h1 className="bk-h-hero">
+                {c.hero.headline.before}
+                <span className="bk-h-hero__hl">{c.hero.headline.highlight}</span>
+                {c.hero.headline.after}
+              </h1>
             </Reveal>
             <Reveal delay={160}>
               <p className="bk-hero__sub">{c.hero.subhead}</p>
@@ -62,7 +67,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             <ul className="bk-hero__stats">
               {c.hero.stats.map((s) => (
                 <li className="bk-stat" key={s.label}>
-                  <span className="bk-stat__v">{s.value}</span>
+                  <CountUp className="bk-stat__v" value={s.value} />
                   <span className="bk-stat__l">{s.label}</span>
                 </li>
               ))}
@@ -170,7 +175,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             <div className="bk-brand__side">
               <Reveal>
                 <div className="bk-card bk-card--rubine bk-beststore">
-                  <span className="bk-beststore__v">{c.brand.bestStore.value}</span>
+                  <CountUp className="bk-beststore__v" value={c.brand.bestStore.value} />
                   <span className="bk-beststore__l">{c.brand.bestStore.label}</span>
                 </div>
               </Reveal>
@@ -246,25 +251,11 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                   <p className="bk-founder__bio">{p}</p>
                 </Reveal>
               ))}
-              <Reveal delay={260}>
-                <div className="bk-collabs bk-founder__collabs">
-                  <span className="bk-collabs__k">Colaboraciones de marca</span>
-                  {c.collabs.map((x) => {
-                    const b = c.brands[x.brand];
-                    return (
-                      <span className="bk-chip bk-chip--logo" key={x.brand}>
-                        <BrandLogo src={b.src} width={b.width} height={b.height} alt={b.name} />
-                        {x.note ? <span className="bk-chip__note">{x.note}</span> : null}
-                      </span>
-                    );
-                  })}
-                </div>
-              </Reveal>
               <Reveal delay={300}>
                 <div className="bk-founder__facts">
                   {c.founder.facts.map((f) => (
                     <div key={f.label} className="bk-founder__fact">
-                      <span className="bk-founder__fv">{f.value}</span>
+                      <CountUp className="bk-founder__fv" value={f.value} />
                       <span className="bk-founder__fl">{f.label}</span>
                     </div>
                   ))}
