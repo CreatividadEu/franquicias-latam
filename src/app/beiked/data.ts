@@ -83,25 +83,86 @@ export const BEIKED = {
     closing: "Una marca que la gente ya busca: el punto no tiene que explicar qué es Beiked, solo hornear.",
   },
 
+  /**
+   * The founder. Bio facts come from her interview in La República
+   * (24 Nov 2026) and the Las2orillas profile; nothing here is invented.
+   * The portrait is a still from Beiked's own Dec 2026 franchise shoot.
+   */
+  founder: {
+    eyebrow: "02 · La fundadora",
+    name: "Estefanía Lattanzio",
+    role: "Fundadora y CEO de Beiked",
+    title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
+    bio: [
+      "Administradora de empresas del CESA. Antes de Beiked trabajó en desarrollo de negocio en UBits y en selección de talento en Alpina.",
+      "En 2020, en plena pandemia, empezó a hornear en la terraza de la casa de su mamá con los dos millones de pesos de su liquidación. La marca creció en redes, sobre todo en TikTok, donde ella misma prueba cada sabor y responde a la comunidad en cámara.",
+      "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores, y hornea más de 1.000 galletas al día. Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
+    ],
+    facts: [
+      { value: "2020", label: "nace en pandemia" },
+      { value: "+1.000", label: "galletas al día" },
+      { value: "≈40", label: "colaboradores" },
+    ],
+    photo: {
+      src: "/beiked/estefania-lattanzio.jpg",
+      alt: "Estefanía Lattanzio, fundadora de Beiked, sonriendo en uno de sus puntos con un helado en la mano",
+      width: 1080,
+      height: 1350,
+    },
+    video: {
+      id: "51t832h1ooU",
+      kicker: "Entrevista · Skandia Colombia",
+      title: "Money Mornings, T2 · Ep. 3: la historia de Beiked contada por Estefanía",
+      source: "Money Mornings",
+    },
+  },
+
   /** Third-party coverage. One short quote per outlet, linked to the source. */
   press: [
     {
+      outlet: "La República",
+      date: "Nov 2026",
+      quote: "Hacemos más de 1.000 galletas diarias y esperamos crecer hasta 40% el próximo año",
+      url: "https://www.larepublica.co/empresas/entrevista-con-estefania-lattanzio-fundadora-y-ceo-de-beiked-4530666",
+    },
+    {
       outlet: "Revista Diners",
+      date: "",
       quote: "La reina de las galletas en Bogotá",
       url: "https://revistadiners.com.co/estilo-de-vida/gastronomia/144383_galletas-en-bogota/",
     },
     {
       outlet: "Las2orillas",
+      date: "",
       quote: "Una de las galletas más famosas de Bogotá",
       url: "https://www.las2orillas.co/por-que-las-galletas-beiked-se-han-convertido-en-una-de-las-galletas-mas-famosas-de-bogota/",
     },
   ],
 
+  /** Direct lines to the Franquicias LATAM expansion team. */
+  contact: {
+    whatsapp: "34695126804",
+    whatsappMessage: "Hola, quiero información sobre la franquicia Beiked.",
+    calendly: "https://calendly.com/franquicias_latam/programa_aceleradora_franquicias",
+  },
+
+  booking: {
+    eyebrow: "Agenda una llamada",
+    title: "20 minutos con el equipo de expansión.",
+    body: "Antes de aplicar, habla con Franquicias LATAM. Revisamos tu perfil, la ciudad que te interesa y tu capital, y resolvemos las dudas del modelo.",
+    points: [
+      "Tu perfil de inversión y el capital disponible",
+      "La ciudad y el tipo de local que buscas",
+      "El siguiente paso concreto, sin compromiso",
+    ],
+    whatsappCta: "Prefiero escribir por WhatsApp",
+  },
+
   collabs: ["Clinique · Black Honey", "Franuí"],
 
   /** Beiked's own TikToks (@_beiked). Click-to-play: nothing loads until tapped. */
   videos: {
-    eyebrow: "02 · La audiencia",
+    eyebrow: "03 · La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
     body: "Beiked creció sin pauta masiva: cada lanzamiento de sabor se prueba en cámara y la comunidad opina. Cada apertura se lanza con campaña en esas mismas redes.",
     items: [
@@ -133,7 +194,7 @@ export const BEIKED = {
   },
 
   product: {
-    eyebrow: "03 · El producto",
+    eyebrow: "04 · El producto",
     title: "105 gramos, rellena y horneada al momento.",
     body: "La planta Beiked produce la masa y los rellenos; el punto hornea en tandas cortas y vende caliente. Cada sabor está costeado al gramo: el franquiciado recibe un producto con costo de materia prima conocido y margen bruto protegido.",
     price: { value: "$14.900", label: "por galleta en carta" },
@@ -150,6 +211,30 @@ export const BEIKED = {
       "Klim Brigadeiro",
     ],
     seasonalFlavors: ["Franuí", "Red Velvet Bomb", "Tarta Vasca × Parmesano"],
+    /** Photos from Beiked's own product shoots (Drive · FOTOS BEIKED). */
+    photo: {
+      src: "/beiked/reeses.jpg",
+      alt: "Galletas Reese's de Beiked partidas y apiladas sobre la caja roja de la marca, con el relleno de mantequilla de maní a la vista",
+      width: 900,
+      height: 1125,
+    },
+    gallery: [
+      {
+        src: "/beiked/red-velvet.jpg",
+        alt: "Galletas Red Velvet Bomb apiladas, con el relleno cremoso a la vista",
+        caption: "Red Velvet Bomb",
+      },
+      {
+        src: "/beiked/helado-cono.jpg",
+        alt: "Cono de gelato artesanal de frutos rojos frente a la vitrina de helados",
+        caption: "Gelato artesanal",
+      },
+      {
+        src: "/beiked/helado-vitrina.jpg",
+        alt: "Gelato de frutos rojos con crumble servido con cuchara desde la vitrina",
+        caption: "Mantecado en el punto",
+      },
+    ],
     rotation:
       "La carta rota por temporada para sostener la novedad en redes. El franquiciado no desarrolla producto: lo recibe listo.",
     extras: [
@@ -165,7 +250,7 @@ export const BEIKED = {
   },
 
   format: {
-    eyebrow: "04 · El formato franquiciado",
+    eyebrow: "05 · El formato franquiciado",
     tag: "Local 40 m²",
     title: "La planta produce. Tú horneas y vendes.",
     body: "Replica la estructura real de nuestros puntos de mayor venta: dos vendedores que hornean y atienden, un horno de hornear y uno de calentar, vitrina de helados y mantecador, salón pequeño con mesas. Toda la complejidad de producción queda en la planta Beiked.",
@@ -198,7 +283,7 @@ export const BEIKED = {
   },
 
   investment: {
-    eyebrow: "05 · La inversión",
+    eyebrow: "06 · La inversión",
     unit: "COP · sin IVA",
     total: "$277 M",
     totalLabel:
@@ -237,7 +322,7 @@ export const BEIKED = {
   },
 
   returns: {
-    eyebrow: "06 · El retorno",
+    eyebrow: "07 · El retorno",
     unit: "Horizonte 5 años · COP",
     title: "17 a 25 meses para recuperar la inversión.",
     body: "Incluida la curva de arranque, en los escenarios optimista y base. El impuesto de renta del 35% ya está descontado en todos los indicadores.",
@@ -286,7 +371,7 @@ export const BEIKED = {
   },
 
   markets: {
-    eyebrow: "07 · Dónde abrimos",
+    eyebrow: "08 · Dónde abrimos",
     title: "Bogotá, la Sabana y cuatro capitales.",
     body: "La planta abastece a diario Bogotá y la Sabana. En las capitales regionales entramos con un socio local que conoce su ciudad y sus centros comerciales.",
     groups: [
@@ -304,7 +389,7 @@ export const BEIKED = {
   },
 
   support: {
-    eyebrow: "08 · Lo que recibes",
+    eyebrow: "09 · Lo que recibes",
     title: "Tú pones el local y las ganas. Nosotros, todo lo demás.",
     items: [
       {

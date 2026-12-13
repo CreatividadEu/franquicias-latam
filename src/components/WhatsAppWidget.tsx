@@ -15,7 +15,20 @@ const STANDALONE_PREFIXES = ["/intel"];
 
 const WA_PHONE = "34695126804";
 const WA_MESSAGE = "Quiero más información sobre Franquicias LATAM.";
-const WA_HREF = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_MESSAGE)}`;
+
+// Mensaje precargado por landing de marca: quien escribe desde /beiked llega
+// ya identificado como interesado en esa franquicia.
+const ROUTE_MESSAGES: ReadonlyArray<readonly [string, string]> = [
+  ["/beiked", "Hola, quiero información sobre la franquicia Beiked."],
+];
+
+function waHref(pathname: string | null) {
+  const match = ROUTE_MESSAGES.find(
+    ([prefix]) => pathname === prefix || pathname?.startsWith(`${prefix}/`),
+  );
+  const message = match ? match[1] : WA_MESSAGE;
+  return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+}
 
 const TEASER_DELAY_MS = 2400;
 const TYPING_MS = 1200;
@@ -101,6 +114,7 @@ export default function WhatsAppWidget() {
   };
 
   const teaserVisible = teaser === "typing" || teaser === "shown";
+  const href = waHref(pathname);
 
   if (standalone) return null;
 
@@ -124,7 +138,7 @@ export default function WhatsAppWidget() {
             </span>
           ) : (
             <a
-              href={WA_HREF}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
               className="wa-bubble-body"
@@ -139,7 +153,7 @@ export default function WhatsAppWidget() {
       )}
 
       <a
-        href={WA_HREF}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escríbenos por WhatsApp"

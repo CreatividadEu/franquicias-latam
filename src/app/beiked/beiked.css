@@ -19,6 +19,9 @@
   --paper: #fff7fb;
   --card: #fffdfe;
   --line: rgba(43, 10, 24, 0.14);
+  /* Neutral smoke for overlays on photos and the pre-launch gate: near-black,
+     no pink cast, used at partial opacity so what's underneath stays visible. */
+  --smoke: 19 17 18;
 
   /* — Franquicias LATAM seam (parent platform language) — */
   --fl-blue: #2563eb;
@@ -332,16 +335,15 @@
   overflow: clip;
   padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem);
 }
-.bk-hero__photo { object-fit: cover; object-position: 60% 40%; }
 .bk-hero__shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    var(--rubine) 0%,
-    rgba(223, 3, 81, 0.96) 34%,
-    rgba(223, 3, 81, 0.62) 58%,
-    rgba(223, 3, 81, 0.12) 100%
+    rgb(var(--smoke) / 0.8) 0%,
+    rgb(var(--smoke) / 0.72) 40%,
+    rgb(var(--smoke) / 0.48) 62%,
+    rgb(var(--smoke) / 0.1) 100%
   );
 }
 .bk-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; }
@@ -1107,7 +1109,7 @@
    PRE-LAUNCH GATE
    The landing sits fixed behind, inert. The gate scrolls over it and blurs
    whatever is underneath (backdrop-filter costs one viewport, not the whole
-   page). No backdrop-filter → an opaque Rubine wash instead, so the landing
+   page). No backdrop-filter → an opaque neutral smoke instead, so the landing
    is never readable through the gate.
    ============================================================================ */
 .bk-stage {
@@ -1139,7 +1141,7 @@
   gap: 2rem;
   padding: clamp(1.6rem, 4vw, 3.2rem) clamp(1.25rem, 4vw, 2.5rem) 1.6rem;
   color: var(--card);
-  background: rgba(223, 3, 81, 0.97);
+  background: rgb(var(--smoke) / 0.96);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bk-gate {
@@ -1147,12 +1149,14 @@
        where the blurred landing shows around the form card. */
     background: linear-gradient(
       100deg,
-      rgba(184, 0, 66, 0.86) 0%,
-      rgba(223, 3, 81, 0.72) 42%,
-      rgba(223, 3, 81, 0.3) 100%
+      rgb(var(--smoke) / 0.68) 0%,
+      rgb(var(--smoke) / 0.6) 48%,
+      rgb(var(--smoke) / 0.3) 100%
     );
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-    backdrop-filter: blur(18px) saturate(1.15);
+    /* Desaturate what shows through so the page's pinks read as a muted
+       backdrop, not as a pink overlay. */
+    -webkit-backdrop-filter: blur(22px) saturate(0.25);
+    backdrop-filter: blur(22px) saturate(0.25);
   }
 }
 .bk-gate__inner {
@@ -1242,12 +1246,182 @@
   max-width: 74ch;
   font-size: 0.7rem;
   line-height: 1.5;
-  color: rgba(255, 253, 254, 0.85);
+  color: rgba(255, 253, 254, 0.94);
 }
 
 /* The platform's floating WhatsApp button would compete with the one thing
    this page asks for. It comes back with the full landing. */
 body:has(.bk-gate) .wa-widget { display: none !important; }
+
+/* ── hero video loop ────────────────────────────────────────────────────── */
+.bk-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  background: var(--ink);
+}
+.bk-hero__vidctl {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 253, 254, 0.55);
+  background: rgb(var(--smoke) / 0.45);
+  color: var(--card);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+.bk-hero__vidctl:hover { background: rgb(var(--smoke) / 0.7); }
+.bk-hero__vidctl:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* ── la fundadora ───────────────────────────────────────────────────────── */
+.bk-founder { align-items: center; }
+.bk-founder__photo { max-width: 420px; }
+.bk-founder__photo .bk-photo__sticker { width: 150px !important; right: -40px; bottom: -36px; }
+.bk-founder__name {
+  margin-top: 1.2rem !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bk-founder__name b { font-weight: 900; }
+.bk-founder__bio { margin-top: 1rem !important; font-size: 1.02rem; line-height: 1.65; max-width: 56ch; }
+.bk-founder__facts {
+  margin-top: 1.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--edge);
+}
+.bk-founder__fact { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 0.8rem 0 0; }
+.bk-founder__fact + .bk-founder__fact { border-left: 2px solid var(--line); padding-left: 0.9rem; }
+.bk-founder__fv { font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; letter-spacing: -0.03em; color: var(--rubine-deep); }
+.bk-founder__fl { font-size: 0.82rem; font-weight: 600; line-height: 1.3; }
+.bk-founder__media { margin-top: clamp(3rem, 6vw, 4.5rem); align-items: start; }
+.bk-root .bk-founder__pk { color: var(--rubine-deep); }
+.bk-press--stack { grid-template-columns: 1fr; }
+.bk-bg-yellow .bk-press__item { background: var(--card); }
+
+.bk-yt {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.bk-yt__media { position: relative; aspect-ratio: 16 / 9; background: var(--ink); }
+.bk-yt__media iframe,
+.bk-yt__poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bk-yt__poster {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: inherit;
+  background: var(--rubine);
+  color: var(--card);
+}
+.bk-yt__art {
+  position: absolute;
+  left: 4%;
+  bottom: -6%;
+  width: auto !important;
+  height: 88% !important;
+  opacity: 0.9;
+  transition: transform 0.25s ease;
+}
+.bk-yt__poster:hover .bk-yt__art { transform: rotate(-3deg) scale(1.04); }
+.bk-yt__play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--edge);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding-left: 3px;
+}
+.bk-yt__src {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.bk-yt__poster:focus-visible { outline: 4px solid var(--ink); outline-offset: -6px; }
+.bk-yt__meta { padding: 1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; border-top: var(--edge); }
+
+/* ── agenda una llamada ─────────────────────────────────────────────────── */
+.bk-booking { align-items: center; }
+.bk-booking__points { margin-top: 1.8rem !important; display: grid; gap: 0.8rem; }
+.bk-booking__point { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.bk-booking__ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+}
+.bk-btn--wa { --btn-bg: #25d366; --btn-fg: var(--ink); margin-top: 2rem; }
+.bk-bg-ink .bk-btn--wa { border-color: var(--card); box-shadow: 4px 4px 0 var(--yellow); }
+.bk-bg-ink .bk-btn--wa:hover { box-shadow: 6px 6px 0 var(--yellow); }
+.bk-cal {
+  background: var(--card);
+  border: 3px solid var(--card);
+  border-radius: var(--radius);
+  box-shadow: 9px 9px 0 var(--yellow);
+  overflow: hidden;
+}
+.bk-cal iframe { display: block; width: 100%; height: 700px; border: 0; }
+.bk-cal--placeholder { height: 700px; }
+
+/* ── galería de producto ────────────────────────────────────────────────── */
+.bk-gallery {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+}
+.bk-gallery__item { margin: 0; }
+.bk-gallery__item--1 { transform: rotate(-1.6deg); }
+.bk-gallery__item--2 { transform: rotate(1.2deg) translateY(0.8rem); }
+.bk-gallery__item--3 { transform: rotate(-0.8deg); }
+.bk-gallery__item > img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 3px); }
+.bk-gallery__cap {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 
 /* ── responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 1040px) {
@@ -1268,10 +1442,10 @@ body:has(.bk-gate) .wa-widget { display: none !important; }
     grid-template-areas: "pitch" "card" "lockup";
   }
   .bk-gate {
-    background: rgba(223, 3, 81, 0.97);
+    background: rgb(var(--smoke) / 0.96);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .bk-gate { background: linear-gradient(180deg, rgba(184, 0, 66, 0.84), rgba(223, 3, 81, 0.58)); }
+    .bk-gate { background: linear-gradient(180deg, rgb(var(--smoke) / 0.66), rgb(var(--smoke) / 0.6)); }
   }
   .bk-gate__sub { display: none; }
   .bk-root .bk-gate__title { margin-top: 1.2rem; font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
@@ -1284,10 +1458,13 @@ body:has(.bk-gate) .wa-widget { display: none !important; }
   .bk-hero__grid { grid-template-columns: 1fr; }
   .bk-hero__sticker { display: none; }
   .bk-hero__shade {
-    background: linear-gradient(180deg, rgba(223, 3, 81, 0.9) 0%, rgba(223, 3, 81, 0.82) 60%, rgba(223, 3, 81, 0.94) 100%);
+    background: linear-gradient(180deg, rgb(var(--smoke) / 0.68) 0%, rgb(var(--smoke) / 0.6) 60%, rgb(var(--smoke) / 0.72) 100%);
   }
   .bk-steps { grid-template-columns: 1fr; }
   .bk-deco--baker { opacity: 0.12; }
+  .bk-founder__photo { max-width: 340px; }
+  .bk-founder__photo .bk-photo__sticker { width: 112px !important; right: -12px; bottom: -28px; }
+  .bk-cal iframe, .bk-cal--placeholder { height: 860px; }
   .bk-gate { justify-content: flex-start; }
   .bk-gate__sticker { width: 96px !important; top: -44px; right: -6px; }
   .bk-gate__card { margin-top: 1.9rem; }
@@ -1303,6 +1480,16 @@ body:has(.bk-gate) .wa-widget { display: none !important; }
   .bk-form__grid,
   .bk-footer__cols { grid-template-columns: 1fr; }
   .bk-tt-grid { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .bk-gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.4rem 0.6rem 1.4rem;
+    margin-inline: -0.6rem;
+  }
+  .bk-gallery > * { scroll-snap-align: center; }
   .bk-support { grid-template-columns: 1fr; }
   .bk-process { grid-template-columns: 1fr 1fr; }
   .bk-bar { grid-template-columns: 1fr 2.4rem; }
