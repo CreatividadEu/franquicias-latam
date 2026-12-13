@@ -7,7 +7,6 @@ import { Faqs } from "./Faqs";
 import { CalendlyEmbed } from "./CalendlyEmbed";
 import { HeroLoop } from "./HeroLoop";
 import { Reveal } from "./Reveal";
-import { TikTokCard } from "./TikTokCard";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { InstagramEmbeds } from "./InstagramEmbeds";
 import { MarketsMap } from "./MarketsMap";
@@ -380,13 +379,9 @@ export function Landing({ gated = false }: { gated?: boolean }) {
             </Reveal>
           </div>
 
-          <div className="bk-tt-grid">
-            {c.videos.items.map((v, i) => (
-              <Reveal as="div" key={v.id} delay={i * 70}>
-                <TikTokCard id={v.id} kicker={v.kicker} title={v.title} tone={v.tone} handle="_beiked" />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal>
+            <InstagramEmbeds posts={c.videos.posts} title={c.videos.rowTitle} titleClassName="bk-card__k bk-videos__k" />
+          </Reveal>
 
         </div>
       </section>

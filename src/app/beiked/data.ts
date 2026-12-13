@@ -227,35 +227,56 @@ export const BEIKED = {
     },
   ],
 
-  /** Beiked's own TikToks (@_beiked). Click-to-play: nothing loads until tapped. */
+  /**
+   * The 5 posts with the most engagement in the last month (Nov–Dec 2026),
+   * chosen by Beiked from its Instagram insights, in their order. Embedded
+   * with Instagram's own player; the covers are the fallback.
+   */
   videos: {
     eyebrow: "04 · La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
-    body: "Beiked creció sin pauta masiva: cada lanzamiento de sabor se prueba en cámara y la comunidad opina. Cada apertura se lanza con campaña en esas mismas redes.",
-    items: [
+    body: "Beiked creció sin pauta masiva: cada lanzamiento se estrena en redes y la comunidad opina. Estas son las cinco publicaciones con más interacción del último mes.",
+    rowTitle: "Top 5 del último mes en Instagram",
+    posts: [
       {
-        id: "7434333350099193143",
-        kicker: "Estefanía responde",
-        title: "«¿Me fui a Nueva York a copiarme?»",
-        tone: "rubine",
+        code: "Dcgsy4QB7nu",
+        label: "Beiked × Pisos",
+        thumb: "/beiked/ig-top-pisos.jpg",
+        alt: "Video de la campaña Beiked × Pisos",
+        width: 560,
+        height: 315,
       },
       {
-        id: "7385308260267609349",
-        kicker: "Laaa prueba de calidad",
-        title: "Los sabores del mes, probados en cámara",
-        tone: "yellow",
+        code: "DdmipxFRfW1",
+        label: "Nuevo punto · Centro",
+        thumb: "/beiked/ig-top-centro.jpg",
+        alt: "Nuevo punto Beiked con horno a la vista y vitrina de gelato",
+        width: 560,
+        height: 996,
       },
       {
-        id: "7336009245579562245",
-        kicker: "Laaa prueba de calidad",
-        title: "¿Cuál galleta ganó esta vez?",
-        tone: "pink",
+        code: "DY2tK4elmUi",
+        label: "Collab · A Lot Studio",
+        thumb: "/beiked/ig-top-alotstudio.jpg",
+        alt: "Estefanía Lattanzio con la colección de ropa Beiked × A Lot Studio",
+        width: 560,
+        height: 700,
       },
       {
-        id: "7410230916460694789",
-        kicker: "Lanzamiento",
-        title: "«La tienen que probar, confíen»",
-        tone: "ink",
+        code: "DbbtpGpFEJs",
+        label: "Collab · Clinique",
+        thumb: "/beiked/ig-top-blackhoney.jpg",
+        alt: "Galletas Black Honey de doble chocolate con cerezas, honeycomb y el labial de Clinique",
+        width: 560,
+        height: 746,
+      },
+      {
+        code: "DfpZtKFFMmU",
+        label: "Sabor nuevo · Pain au chocolat",
+        thumb: "/beiked/ig-top-painauchocolat.jpg",
+        alt: "Galleta Pain au chocolat de Beiked con Jade Pimont Pâtisserie Française",
+        width: 560,
+        height: 747,
       },
     ],
   },

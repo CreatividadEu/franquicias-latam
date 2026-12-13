@@ -88,7 +88,8 @@ _components/
   ApplyForm.tsx     aplicación a la franquicia (modo live)
   submitLead.ts     validación, constancia de consentimiento, POST
   Countdown.tsx     conteo regresivo
-  TikTokCard.tsx    video con carga al clic
+  InstagramEmbeds.tsx  posts de Instagram embebidos (collabs y top 5), carga diferida
+  MarketsMap.tsx    mapa de mercados prioritarios (datos en mapPaths.ts)
   BeikedNav.tsx · Faqs.tsx · Reveal.tsx · CtaLink.tsx · VerifiedBadge.tsx · track.ts
 ```
 
