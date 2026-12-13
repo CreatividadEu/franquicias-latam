@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     // no código de la aplicación, y su cabecera dice que no se edita.
     "docs/**",
     "public/microsites/totto-way/**",
+    // Motor del recorrido 3D de Beiked: JS plano copiado tal cual del spec de construcción
+    // (ver src/app/beiked/_walkthrough/README.md); se regenera desde allí, no se edita a mano.
+    "src/app/beiked/_walkthrough/**/*.js",
   ]),
 ]);
 
