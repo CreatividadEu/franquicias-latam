@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // workspace root (breaking tailwindcss resolution in dev); pin it here.
   turbopack: { root: __dirname },
   images: {
+    // 90 is for brand photography (Beiked) where 75 visibly softens detail.
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "**" },
     ],
