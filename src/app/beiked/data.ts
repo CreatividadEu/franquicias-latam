@@ -278,7 +278,7 @@ export const BEIKED = {
     eyebrow: "La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
     body: "Beiked creció sin pauta masiva: cada lanzamiento se estrena en redes y la comunidad opina. Estas son las cinco publicaciones con más interacción del último mes.",
-    rowTitle: "Top 5 del último mes en Instagram",
+    rowTitle: "Destacados en Instagram",
     posts: [
       {
         code: "Dcgsy4QB7nu",
@@ -289,12 +289,12 @@ export const BEIKED = {
         height: 315,
       },
       {
-        code: "DdmipxFRfW1",
-        label: "Nuevo punto · Centro",
-        thumb: "/beiked/ig-top-centro.jpg",
-        alt: "Nuevo punto Beiked con horno a la vista y vitrina de gelato",
-        width: 560,
-        height: 996,
+        code: "DCnYCa8paQV",
+        label: "Nuevo branding",
+        thumb: "/beiked/ig-top-branding.jpg",
+        alt: "Reel «Lo auténtico nunca pasa de moda», con el que Beiked presentó su nueva imagen",
+        width: 360,
+        height: 640,
       },
       {
         code: "DY2tK4elmUi",
