@@ -213,26 +213,32 @@ export const BEIKED = {
     seasonalFlavors: ["Franuí", "Red Velvet Bomb", "Tarta Vasca × Parmesano"],
     /** Photos from Beiked's own product shoots (Drive · FOTOS BEIKED). */
     photo: {
-      src: "/beiked/reeses.jpg",
-      alt: "Galletas Reese's de Beiked partidas y apiladas sobre la caja roja de la marca, con el relleno de mantequilla de maní a la vista",
-      width: 900,
-      height: 1125,
+      src: "/beiked/reeses-stack.jpg",
+      alt: "Galletas Reese's de Beiked partidas y apiladas, con el relleno de mantequilla de maní y chocolate a la vista",
+      width: 1000,
+      height: 1000,
     },
+    /** Order chosen by Beiked (Estefanía), top to bottom. */
     gallery: [
       {
-        src: "/beiked/red-velvet.jpg",
-        alt: "Galletas Red Velvet Bomb apiladas, con el relleno cremoso a la vista",
-        caption: "Red Velvet Bomb",
+        src: "/beiked/gal-frambuesa.jpg",
+        alt: "Galletas rosadas de frambuesa y chocolate blanco apiladas, con el relleno de mermelada a la vista",
+        caption: "Frambuesa",
       },
       {
-        src: "/beiked/helado-cono.jpg",
-        alt: "Cono de gelato artesanal de frutos rojos frente a la vitrina de helados",
-        caption: "Gelato artesanal",
+        src: "/beiked/gal-losh-kinder.jpg",
+        alt: "Vaso de gelato Lösh by Beiked de Kinder Bueno con trozos de chocolate",
+        caption: "Lösh · Kinder Bueno",
       },
       {
-        src: "/beiked/helado-vitrina.jpg",
-        alt: "Gelato de frutos rojos con crumble servido con cuchara desde la vitrina",
-        caption: "Mantecado en el punto",
+        src: "/beiked/gal-smores.jpg",
+        alt: "Galleta de chocolate S'mores abierta con las manos, con malvavisco tostado y chocolate derretido",
+        caption: "S'mores",
+      },
+      {
+        src: "/beiked/gal-losh-pistacho.jpg",
+        alt: "Vaso de gelato Lösh by Beiked de pistacho con pistachos tostados alrededor",
+        caption: "Lösh · Pistacho",
       },
     ],
     rotation:
