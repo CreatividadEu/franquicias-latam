@@ -368,21 +368,6 @@
   line-height: 1.55;
   max-width: 46ch;
 }
-.bk-hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.1rem; }
-.bk-hero__trust {
-  margin-top: 2.2rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.1rem;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: rgba(255, 253, 254, 0.82);
-}
-.bk-hero__trust > span:last-child { max-width: 24ch; }
 .bk-hero__sticker {
   justify-self: center;
   align-self: center;

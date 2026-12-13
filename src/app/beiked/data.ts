@@ -42,11 +42,9 @@ export const BEIKED = {
   },
 
   hero: {
-    headline: "Las galletas rellenas de Bogotá, ahora en tu ciudad.",
+    headline: "Las galletas más famosas, ahora en tu ciudad.",
     subhead:
       "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
-    primaryCta: "Aplica a la franquicia",
-    secondaryCta: "Ver el modelo",
     /** Discreet proof line under the hero: Rappi's Bigote Dorado award logo (sent by Beiked) + the claim. */
     rappi: {
       text: "Líder en Rappi en la sección Postres",
