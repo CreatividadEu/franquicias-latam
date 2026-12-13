@@ -10,7 +10,7 @@ aislados, contenido en un solo archivo y leads al endpoint que ya existe.
 
 | Campo | Hoy | Qué hace |
 | --- | --- | --- |
-| `mode` | `"prelaunch"` | `"prelaunch"` muestra la compuerta con la lista de espera sobre la landing desenfocada. `"live"` muestra la landing completa con el formulario de aplicación. |
+| `mode` | `"prelaunch"` | `"prelaunch"` muestra la compuerta con la lista de espera sobre la landing desenfocada. `"live"` muestra la landing completa con el formulario de aplicación, sin quiz. |
 | `dropAt` | `2026-12-13T17:30:00-05:00` | Fecha del conteo regresivo (hora de Bogotá). |
 | `dropLabel` | `13.12.26` | Texto de la fecha en la compuerta y en el mensaje de éxito. |
 | `previewKey` | `horno` | `/beiked?preview=horno` abre la landing completa durante el prelanzamiento, para aprobaciones. Se puede reemplazar con la variable `BEIKED_PREVIEW_KEY`. |
@@ -99,25 +99,10 @@ _components/
 antes del drop. No está enlazada, no está en el sitemap y lleva `noindex, nofollow`.
 Borrar la carpeta `src/app/beiked/v-z9soo41zmoad` cuando `/beiked` esté en `live`.
 
-## Quiz de entrada (modo `live`)
+## Sin quiz de entrada
 
-Con `launch.mode = "live"`, `/beiked` abre con un quiz antes de mostrar la landing
-(`_components/QuizGate.tsx`, decidido en `_components/BeikedEntry.tsx`):
-
-1. Capital líquido demostrable (3 rangos en COP)
-2. Ciudad (respuesta abierta)
-3. Edad (respuesta abierta, 18–99)
-4. Cuándo quiere abrir (4 rangos)
-5. Rol en el negocio (lo opera / con socio / invierte y pone administrador)
-
-Después pide nombre y celular, envía el código con `/api/sms/send` y lo verifica con
-`/api/sms/verify` (el mismo flujo Twilio Verify del quiz del home). Con el código bien,
-`POST /api/leads/beiked-quiz` guarda el lead (exige el sello de verificación SMS) con
-`sourceType: "beiked_quiz"`, pone la cookie `bk_quiz_ok` (60 días, `path=/beiked`) y la
-página se vuelve a renderizar abierta.
-
-- Admin: **Quiz Beiked** en el menú (`/admin/quiz-beiked`), con perfil A/B/C interno
-  (capital + plazo + rol; A ≥ 8 de 9). También aparece en Form Leads como «Quiz Beiked».
-- Opciones, puntajes y formato del resumen: `src/lib/beiked-quiz.ts`.
-- La copia de revisión sin listar (`/beiked/v-z9soo41zmoad`) muestra la landing abierta, sin quiz.
-- `?preview=<clave>` sigue saltándose todo.
+El quiz de entrada con verificación SMS se quitó el 13.12.26: con `launch.mode = "live"`,
+`/beiked` muestra la landing abierta directamente. El componente `QuizGate.tsx` se borró
+(queda en el historial de git). El endpoint `POST /api/leads/beiked-quiz`, la librería
+`src/lib/beiked-quiz.ts` y el admin **Quiz Beiked** (`/admin/quiz-beiked`) se dejaron para
+conservar los leads que ya entraron por el quiz; ya nada en la landing los llama.
