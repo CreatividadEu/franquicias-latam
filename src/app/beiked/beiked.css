@@ -75,7 +75,7 @@
 
 .bk-eyebrow {
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--rubine);
@@ -349,6 +349,19 @@
 .bk-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; }
 .bk-hero__copy { max-width: 720px; }
 .bk-hero .bk-eyebrow { color: var(--yellow); }
+.bk-hero__rappi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 1.4rem !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 0.78);
+}
+.bk-hero__rappi-logo { width: auto !important; height: 3.4rem !important; }
+@media (max-width: 640px) { .bk-hero__rappi-logo { height: 2.9rem !important; } }
 .bk-hero__sub {
   margin-top: 1.5rem !important;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
