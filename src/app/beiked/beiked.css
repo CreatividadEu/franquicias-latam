@@ -381,8 +381,21 @@
   width: min(250px, 100%) !important;
   height: auto !important;
   transform: rotate(9deg);
+  transform-origin: 50% 55%;
   filter: drop-shadow(5px 6px 0 rgba(43, 10, 24, 0.9));
   margin-bottom: 1rem;
+  animation: bk-heartbeat 1.5s ease-in-out infinite;
+}
+/* latido doble (lub-dub) y pausa, en loop */
+@keyframes bk-heartbeat {
+  0%, 100% { transform: rotate(9deg) scale(1); }
+  14% { transform: rotate(9deg) scale(1.08); }
+  28% { transform: rotate(9deg) scale(1); }
+  42% { transform: rotate(9deg) scale(1.06); }
+  62% { transform: rotate(9deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-hero__sticker { animation: none; }
 }
 .bk-hero__stats {
   display: grid !important;
