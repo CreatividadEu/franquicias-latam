@@ -22,8 +22,8 @@ export function StoresMap({
   more,
 }: {
   pins: readonly StorePin[];
-  /** Points not pinned yet (address pending). */
-  more?: readonly string[];
+  /** Numbered points listed under the map without a pin. */
+  more?: readonly { n: number; name: string; area: string }[];
 }) {
   return (
     <div className="bk-stmap">
@@ -61,12 +61,14 @@ export function StoresMap({
             </span>
           </li>
         ))}
-        {more?.length ? <li className="is-more is-more-k">También en</li> : null}
         {more?.map((m) => (
-          <li key={m} className="is-more">
-            <span className="bk-stmap__dot bk-stmap__dot--more" aria-hidden />
+          <li key={m.n} className="is-extra">
+            <span className="bk-stmap__dot" aria-hidden>
+              {m.n}
+            </span>
             <span>
-              <b>{m}</b>
+              <b>{m.name}</b>
+              <span>{m.area}</span>
             </span>
           </li>
         ))}

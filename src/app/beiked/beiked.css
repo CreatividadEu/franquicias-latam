@@ -598,7 +598,6 @@
   font-size: 0.78rem;
   line-height: 1;
 }
-.bk-stmap__dot--more { background: var(--card); width: 0.9rem; height: 0.9rem; box-shadow: none; }
 .bk-stmap__label {
   display: flex;
   flex-direction: column;
@@ -626,9 +625,8 @@
 .bk-stmap__list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.9rem; }
 .bk-stmap__list li { display: flex; align-items: center; gap: 0.55rem; }
 .bk-stmap__list li > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
-.bk-stmap__list li:not(.is-more) { display: none; }
-.bk-stmap__list li.is-more b { font-size: 0.82rem; }
-.bk-stmap__list li.is-more-k { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rubine-deep); }
+/* Desktop: pinned points read on the map; only the unpinned ones (8, 9) show below it, same format. */
+.bk-stmap__list li:not(.is-extra) { display: none; }
 @media (max-width: 640px) {
   .bk-stmap__label { display: none; }
   .bk-stmap__pin,
@@ -636,7 +634,7 @@
   .bk-stmap__pin--below { transform: translate(-50%, -50%); }
   .bk-stmap__dot { width: 1.45rem; height: 1.45rem; font-size: 0.72rem; }
   .bk-stmap__list { display: grid; grid-template-columns: 1fr; gap: 0.55rem; }
-  .bk-stmap__list li:not(.is-more) { display: flex; }
+  .bk-stmap__list li:not(.is-extra) { display: flex; }
   .bk-stmap__list b { font-size: 0.92rem; }
 }
 
