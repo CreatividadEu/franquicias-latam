@@ -1987,7 +1987,25 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 /* ── WhatsApp con personaje de marca (WhatsAppWidget, skin beiked) ─────── */
 /* el widget vive fuera de .bk-root: trae su propia paleta */
 .wa-widget--beiked { --yellow: #fff872; --ink: #2b0a18; --card: #fffdfe; }
-.wa-widget--beiked .wa-btn { width: 74px; height: 74px; color: var(--ink); }
+.wa-widget--beiked .wa-btn { width: 89px; height: 89px; color: var(--ink); }
+/* ondas suaves: dos anillos que salen del botón y se desvanecen, en loop lento */
+.wa-widget--beiked .wa-btn::before,
+.wa-widget--beiked .wa-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgb(223 3 81 / 0.45);
+  background: rgb(255 248 114 / 0.18);
+  pointer-events: none;
+  z-index: 0;
+  animation: bk-wa-ripple 3.2s cubic-bezier(0.25, 0.6, 0.3, 1) infinite;
+}
+.wa-widget--beiked .wa-btn::after { animation-delay: 1.6s; }
+@keyframes bk-wa-ripple {
+  0% { transform: scale(1); opacity: 0.85; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
 .wa-widget--beiked .wa-btn-pulse { display: none; }
 .wa-widget--beiked .wa-btn-dot { display: none; }
 .wa-widget--beiked .wa-btn-face {
@@ -2028,7 +2046,7 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
   94% { transform: rotate(7deg); }
 }
 @media (max-width: 639px) {
-  .wa-widget--beiked .wa-btn { width: 64px; height: 64px; }
+  .wa-widget--beiked .wa-btn { width: 77px; height: 77px; }
 }
 
 /* ── mordisco en cada clic (CookieCrunch) ───────────────────────────────── */
@@ -2077,4 +2095,6 @@ body:has(.bk-quiz) .wa-widget { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .bk-crunch-layer { display: none; }
   .wa-widget--beiked .wa-btn-face { animation: none; }
+  .wa-widget--beiked .wa-btn::before,
+  .wa-widget--beiked .wa-btn::after { animation: none; opacity: 0; }
 }

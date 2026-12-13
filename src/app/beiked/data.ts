@@ -114,8 +114,8 @@ export const BEIKED = {
       { value: "≈40", label: "colaboradores" },
     ],
     photo: {
-      src: "/beiked/estefania-lattanzio.jpg",
-      alt: "Estefanía Lattanzio, fundadora de Beiked, sonriendo en uno de sus puntos con un gelato en la mano",
+      src: "/beiked/estefania-portada.jpg",
+      alt: "Estefanía Lattanzio, fundadora de Beiked, sentada en uno de sus puntos",
       width: 1080,
       height: 1350,
     },
