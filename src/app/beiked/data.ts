@@ -42,12 +42,13 @@ export const BEIKED = {
   },
 
   hero: {
-    eyebrow: "Las más vendidas en Rappi · las más reconocidas de Bogotá",
     headline: "Las galletas rellenas de Bogotá, ahora en tu ciudad.",
     subhead:
       "Un local de 40 m² que hornea en punto y vende gelato artesanal. Nuestra planta te entrega la galleta congelada, lista para hornear, y las mezclas de gelato listas.",
     primaryCta: "Aplica a la franquicia",
     secondaryCta: "Ver el modelo",
+    /** Discreet proof line under the hero. Add `logo` (path in /public/beiked) when Beiked sends it. */
+    rappi: { text: "Líder en Rappi en la sección Postres", logo: null as null | { src: string; width: number; height: number } },
     stats: [
       { value: "10", label: "puntos propios en Bogotá" },
       { value: "24", label: "sabores, 12 en carta" },
@@ -56,7 +57,7 @@ export const BEIKED = {
   },
 
   brand: {
-    eyebrow: "01 · La marca",
+    eyebrow: "La marca",
     title: "Nacimos en pandemia para llevar felicidad a través de la repostería.",
     body: "Beiked es una marca bogotana de galletas rellenas, fundada por Estefanía Lattanzio. Sabores disruptivos, rellenos generosos y un lenguaje visual que se volvió viral: hoy es la marca de galletas más vendida en Rappi y la más reconocida de la ciudad, con puntos en los centros comerciales de mayor tráfico y una planta propia que abastece toda la red.",
     nameNote: "Beiked significa «horneado», pero mal escrito.",
@@ -91,7 +92,7 @@ export const BEIKED = {
    * The portrait is a still from Beiked's own Dec 2026 franchise shoot.
    */
   founder: {
-    eyebrow: "02 · La fundadora",
+    eyebrow: "La fundadora",
     name: "Estefanía Lattanzio",
     role: "Fundadora y CEO de Beiked",
     title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
@@ -119,7 +120,7 @@ export const BEIKED = {
    * so its card uses a Beiked product photo. Headlines quote the source.
    */
   press: {
-    eyebrow: "03 · En prensa",
+    eyebrow: "En prensa",
     title: "Lo que dicen de Beiked.",
     items: [
       {
@@ -233,7 +234,7 @@ export const BEIKED = {
    * with Instagram's own player; the covers are the fallback.
    */
   videos: {
-    eyebrow: "04 · La audiencia",
+    eyebrow: "La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
     body: "Beiked creció sin pauta masiva: cada lanzamiento se estrena en redes y la comunidad opina. Estas son las cinco publicaciones con más interacción del último mes.",
     rowTitle: "Top 5 del último mes en Instagram",
@@ -282,7 +283,7 @@ export const BEIKED = {
   },
 
   product: {
-    eyebrow: "05 · El producto",
+    eyebrow: "El producto",
     title: "Rellena y horneada al momento.",
     body: "Beiked hace la parte compleja de la producción: masas, rellenos y mezclas de gelato. El punto recibe la galleta congelada, lista para hornear, la hornea en tandas cortas y la vende caliente. Cada sabor está costeado al gramo: el franquiciado conoce su costo por unidad y su margen bruto está protegido.",
     price: { value: "$14.900", label: "por galleta en carta" },
@@ -344,7 +345,7 @@ export const BEIKED = {
   },
 
   format: {
-    eyebrow: "06 · El formato franquiciado",
+    eyebrow: "El formato franquiciado",
     tag: "Local de 40 m²",
     title: "La planta produce. Tú horneas y vendes.",
     body: "Replica la estructura real de nuestros puntos de mayor venta: dos vendedores que hornean y atienden, un horno de hornear y uno de calentar, vitrina de gelato y mantecador, salón pequeño con mesas. Toda la complejidad de producción queda en la planta Beiked.",
@@ -377,7 +378,7 @@ export const BEIKED = {
   },
 
   investment: {
-    eyebrow: "07 · La inversión",
+    eyebrow: "La inversión",
     unit: "COP · sin IVA",
     total: "$277 M",
     totalLabel:
@@ -416,7 +417,7 @@ export const BEIKED = {
   },
 
   returns: {
-    eyebrow: "07 · El retorno",
+    eyebrow: "El retorno",
     unit: "Horizonte 5 años · COP",
     title: "17 a 25 meses para recuperar la inversión.",
     body: "Incluida la curva de arranque, en los escenarios optimista y base. El impuesto de renta del 35% ya está descontado en todos los indicadores.",
@@ -465,7 +466,7 @@ export const BEIKED = {
   },
 
   markets: {
-    eyebrow: "08 · Dónde abrimos",
+    eyebrow: "Dónde abrimos",
     title: "Colombia primero. La región y España, en la mira.",
     body: "En Colombia priorizamos estas ciudades principales e intermedias: la planta abastece a diario Bogotá y la Sabana, y en las demás entramos con un socio local que conoce su ciudad. Fuera de Colombia, los mercados prioritarios son Panamá, Ecuador, Venezuela, Costa Rica y España.",
     open: "¿Tienes en mente otra ciudad u otro país? Estamos abiertos a otras propuestas.",
@@ -489,7 +490,7 @@ export const BEIKED = {
   },
 
   support: {
-    eyebrow: "09 · Lo que recibes",
+    eyebrow: "Lo que recibes",
     title: "Tú pones el local y las ganas. Nosotros, todo lo demás.",
     items: [
       {

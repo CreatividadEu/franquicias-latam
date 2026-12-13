@@ -41,9 +41,6 @@ export function Landing({ gated = false }: { gated?: boolean }) {
         <div className="bk-container bk-hero__grid">
           <div className="bk-hero__copy">
             <Reveal>
-              <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-            </Reveal>
-            <Reveal delay={80}>
               <h1 className="bk-h-hero">{c.hero.headline}</h1>
             </Reveal>
             <Reveal delay={160}>
@@ -85,6 +82,18 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               ))}
             </ul>
           </Reveal>
+          <p className="bk-hero__rappi">
+            {c.hero.rappi.logo ? (
+              <Image
+                src={c.hero.rappi.logo.src}
+                alt="Rappi"
+                width={c.hero.rappi.logo.width}
+                height={c.hero.rappi.logo.height}
+                className="bk-hero__rappi-logo"
+              />
+            ) : null}
+            <span>{c.hero.rappi.text}</span>
+          </p>
         </div>
       </header>
 
