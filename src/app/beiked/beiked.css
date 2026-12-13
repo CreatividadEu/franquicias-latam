@@ -78,7 +78,7 @@
 
 .bk-eyebrow {
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 1.02rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--rubine);
@@ -635,9 +635,16 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-.bk-ig__label--logo { display: inline-flex; align-items: center; height: 2.5rem; padding: 0.35rem 0.9rem; }
-.bk-ig__label--logo img { display: block; height: 100%; width: auto; max-width: 9rem; object-fit: contain; }
-.bk-logostrip {
+/* logos de marca: negro, sin fondo, mismo peso óptico (ver BrandLogo.tsx) */
+@media (max-width: 640px) {
+  .bk-root .bk-logostrip { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; align-items: center; row-gap: 1.3rem; }
+}
+.bk-blogo { display: block; width: auto !important; height: calc(var(--lh, 2rem) * var(--k, 1)) !important; max-width: none; }
+.bk-ig__label.bk-ig__label--logo { --lh: 1.55rem; display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0.4rem 1.1rem; }
+.bk-chip--logo { --lh: 1.15rem; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.3rem; padding: 0.3rem 0.85rem; }
+.bk-chip__note { font-size: 0.74rem; font-weight: 700; }
+.bk-root .bk-logostrip {
+  --lh: clamp(1.9rem, 3.2vw, 2.5rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -649,17 +656,6 @@
   border: var(--edge);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-}
-.bk-logostrip__logo {
-  display: block;
-  height: clamp(1.6rem, 3vw, 2.3rem);
-  background: var(--rubine);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
 }
 .bk-brand__photo { margin-right: 1.5rem; }
 .bk-brand__photo .bk-photo__sticker { right: -30px; bottom: -34px; width: 132px !important; }

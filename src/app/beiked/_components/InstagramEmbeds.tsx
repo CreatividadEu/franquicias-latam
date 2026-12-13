@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BrandLogo } from "./BrandLogo";
 
 export type InstagramPost = {
   /** Shortcode from instagram.com/p/<code>/ */
@@ -151,8 +152,7 @@ export function InstagramEmbeds({
         <figure className="bk-ig" key={p.code}>
           <figcaption className={`bk-ig__label${p.logo ? " bk-ig__label--logo" : ""}`}>
             {p.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.logo.src} alt={p.logo.alt} width={p.logo.width} height={p.logo.height} />
+              <BrandLogo src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.logo.alt} />
             ) : (
               p.label
             )}
