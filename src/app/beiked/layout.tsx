@@ -3,13 +3,24 @@ import localFont from "next/font/local";
 import { BEIKED } from "./data";
 import "./beiked.css";
 
-// Lexend Deca is Beiked's brand typeface (brand manual). Self-hosted variable
+// Lexend Deca is Beiked's brand text face (brand manual): paragraphs and UI. Self-hosted variable
 // font: one 40 KB file covers every weight, with no build-time network call.
 const lexend = localFont({
   src: "./fonts/lexend-deca-latin-wght-normal.woff2",
   weight: "100 900",
   style: "normal",
   variable: "--font-lexend",
+  display: "swap",
+});
+
+// Blogh (Eko Bimantara) is Beiked's display face (brand book): headings only.
+// File supplied by Beiked (full version). One weight; characters it lacks
+// (« » ² arrows) fall back to Lexend Deca glyph by glyph.
+const blogh = localFont({
+  src: "./fonts/blogh.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-blogh",
   display: "swap",
 });
 
@@ -48,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function BeikedLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`bk-root ${lexend.variable}`} data-mode={BEIKED.launch.mode}>
+    <div className={`bk-root ${lexend.variable} ${blogh.variable}`} data-mode={BEIKED.launch.mode}>
       {/* Progressive enhancement: without JS, scroll-reveal content stays visible. */}
       <noscript>
         <style>{`.bk-reveal{opacity:1 !important;transform:none !important}`}</style>

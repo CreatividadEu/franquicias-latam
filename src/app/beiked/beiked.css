@@ -58,10 +58,13 @@
 .bk-root h3,
 .bk-root h4,
 .bk-root h5 {
-  font-family: var(--font-lexend), system-ui, sans-serif;
-  font-weight: 900;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-family: var(--font-blogh), var(--font-lexend), system-ui, sans-serif;
+  /* Blogh ships one (very heavy) weight: never fake a bold on it. The 800
+     only reaches the Lexend fallback glyphs, so « » ² match the weight. */
+  font-weight: 800;
+  font-synthesis: none;
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
   margin: 0;
   color: inherit;
