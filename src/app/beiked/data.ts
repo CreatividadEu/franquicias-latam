@@ -77,7 +77,8 @@ export const BEIKED = {
     /**
      * Points on the Bogotá map, north to south. Addresses from beiked.co/local,
      * geocoded with OpenStreetMap. El Retiro has two points (pisos 1 y 3).
-     * `storesMore`: points whose address is still to be confirmed (no pin yet).
+     * `storesMore`: numbered like the rest, listed under the map without a pin (Calle 90 sits on top of
+     * Salvio 93 at this scale; Distrito Salvaje, Cra 7 # 27-30, is south of the base map).
      */
     storesTitle: "Dónde estamos hoy · Bogotá",
     stores: [
@@ -89,7 +90,10 @@ export const BEIKED = {
       { n: 6, name: "C.C. El Retiro", area: "Calle 82 · pisos 1 y 3", x: 62.3, y: 79.3, side: "right" },
       { n: 7, name: "C.C. Salitre Plaza", area: "Ciudad Salitre", x: 18.9, y: 87.1, side: "right" },
     ] as const satisfies ReadonlyArray<StorePin>,
-    storesMore: ["Calle 90", "Distrito Salvaje"],
+    storesMore: [
+      { n: 8, name: "Calle 90", area: "Chicó" },
+      { n: 9, name: "Distrito Salvaje", area: "Food hall · Carrera 7 con Calle 27" },
+    ],
     closing: "Una marca que la gente ya busca: el punto no tiene que explicar qué es Beiked, solo hornear.",
   },
 
