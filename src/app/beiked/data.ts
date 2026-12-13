@@ -277,7 +277,7 @@ export const BEIKED = {
   videos: {
     eyebrow: "La audiencia",
     title: "Cada sabor nuevo se estrena en cámara.",
-    body: "Beiked creció sin pauta masiva: cada lanzamiento se estrena en redes y la comunidad opina. Estas son cinco de sus publicaciones más comentadas.",
+    body: "Beiked creció sin pauta masiva: cada lanzamiento se estrena en redes y la comunidad opina. Aquí, cinco publicaciones para entender cómo habla la marca.",
     rowTitle: "Destacados en Instagram",
     posts: [
       {
