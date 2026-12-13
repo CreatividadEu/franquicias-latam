@@ -83,6 +83,7 @@ data.ts             contenido, cifras, fechas, opciones de formulario
 beiked.css          estilos (namespace .bk-)
 _components/
   Landing.tsx       la landing completa (server)
+  Walkthrough.tsx   recorrido 3D (cliente; motor en ../_walkthrough)
   PrelaunchGate.tsx compuerta de prelanzamiento (server)
   PrelaunchForm.tsx lista de espera
   ApplyForm.tsx     aplicación a la franquicia (modo live)
@@ -92,6 +93,17 @@ _components/
   MarketsMap.tsx    mapa de mercados prioritarios (datos en mapPaths.ts)
   BeikedNav.tsx · Faqs.tsx · Reveal.tsx · CtaLink.tsx · VerifiedBadge.tsx · track.ts
 ```
+
+## Recorrido 3D (`#recorrido`)
+
+Sección después de **Formato**: recorrido navegable del local de 40 m² tal como quedó
+construido. Cada parada es un panorama fotorrealista renderizado en Blender (Cycles); en
+escritorio los desplazamientos son 3D en tiempo real y en teléfonos solo se cargan las
+fotos (~1 MB por parada). Textos en `data.ts → walkthrough`; motor en `_walkthrough/`
+(ver su README); assets en `public/beiked/walkthrough/`. Eventos de analítica:
+`walkthrough_view`, `walkthrough_node`, `walkthrough_hotspot`, `walkthrough_plan_open`,
+`walkthrough_tour_start`. Con la compuerta de prelanzamiento activa solo se muestra el
+póster (no se carga el motor detrás del desenfoque).
 
 ## Copia de revisión (sin listar)
 

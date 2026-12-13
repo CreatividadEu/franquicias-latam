@@ -15,7 +15,12 @@ export type BeikedEvent =
   | "quiz_answer"
   | "quiz_code_sent"
   | "quiz_verified"
-  | "quiz_error";
+  | "quiz_error"
+  | "walkthrough_view"
+  | "walkthrough_node"
+  | "walkthrough_hotspot"
+  | "walkthrough_plan_open"
+  | "walkthrough_tour_start";
 
 type Win = Window & {
   dataLayer?: unknown[];

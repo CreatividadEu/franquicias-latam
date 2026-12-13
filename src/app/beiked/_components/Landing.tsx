@@ -14,6 +14,7 @@ import { StoresMap } from "./StoresMap";
 import { BrandLogo } from "./BrandLogo";
 import { CountUp } from "./CountUp";
 import { FounderVideo } from "./FounderVideo";
+import { Walkthrough } from "./Walkthrough";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="bk-eyebrow">{children}</p>;
@@ -521,6 +522,60 @@ export function Landing({ gated = false }: { gated?: boolean }) {
                 <p className="bk-why__t">{c.format.why}</p>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ── RECORRIDO 3D ──────────────────────────────────────────────────── */}
+      <section id="recorrido" className="bk-section bk-bg-ink bk-wt">
+        <Image
+          src="/beiked/il-cookie-yellow.png"
+          alt=""
+          aria-hidden
+          width={600}
+          height={600}
+          className="bk-deco bk-deco--wt"
+        />
+        <div className="bk-container">
+          <div className="bk-wt-head">
+            <div>
+              <Reveal>
+                <Eyebrow>{c.walkthrough.eyebrow}</Eyebrow>
+              </Reveal>
+              <Reveal delay={60}>
+                <p className="bk-tag">{c.walkthrough.tag}</p>
+                <h2 className="bk-h-sec bk-h-sec--xl">{c.walkthrough.title}</h2>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <p className="bk-lead">{c.walkthrough.body}</p>
+            </Reveal>
+          </div>
+          <Reveal delay={160}>
+            {gated ? (
+              <div className="bk-wt-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="bk-wt-poster" src={c.walkthrough.poster} alt="" aria-hidden />
+              </div>
+            ) : (
+              <Walkthrough poster={c.walkthrough.poster} />
+            )}
+          </Reveal>
+          <div className="bk-wt-stats">
+            {c.walkthrough.stats.map((st, i) => (
+              <Reveal key={st.value} delay={i * 70}>
+                <div className="bk-wt-stat">
+                  <span className="bk-wt-stat__v">{st.value}</span>
+                  <span className="bk-wt-stat__l">{st.label}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="bk-wt-foot">
+            <p className="bk-note bk-note--dark">{c.walkthrough.credit}</p>
+            <CtaLink href="#aplica" className="bk-btn bk-btn--yellow" label="walkthrough_apply">
+              {c.walkthrough.cta} →
+            </CtaLink>
           </div>
         </div>
       </section>

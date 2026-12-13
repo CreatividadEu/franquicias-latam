@@ -421,6 +421,29 @@ export const BEIKED = {
     why: "Por qué 40 m² y no una isla: el salón deja 2× más contribución por galleta vendida en tienda que por Rappi.",
   },
 
+  /**
+   * "Recorre el local": navigable walkthrough of the built 40 m² store.
+   * Stops are Cycles (Blender) path-traced panoramas; geometry from the Sona
+   * Arquitectura plans, finishes from photos of the store as built (Dec 2026).
+   * Engine: `_walkthrough/` · assets: `public/beiked/walkthrough/`.
+   */
+  walkthrough: {
+    eyebrow: "Recorrido 3D · Formato 40 m²",
+    tag: "Render fotorrealista",
+    title: "40 m². Cada centímetro, pensado.",
+    body: "Recorre el local Beiked tal como quedó construido: neón blanco sobre la pared de cajas, galletas recién horneadas bajo campanas doradas siempre encendidas y helado en la misma barra.",
+    stats: [
+      { value: "40 m²", label: "Huella total del local, 9,1 × 4,5 m" },
+      { value: "1 barra", label: "Galletas, helado y café en un solo frente en L" },
+      { value: "6 puestos", label: "Banca en madera pegada al muro, butacas amarillas" },
+      { value: "168 cm", label: "Vitrina de helado al centro de la barra" },
+    ],
+    credit:
+      "Recorrido con imágenes fotorrealistas renderizadas a partir de los planos de Sona Arquitectura y Diseño y de fotografías del local terminado.",
+    cta: "Quiero abrir un Beiked",
+    poster: "/beiked/walkthrough/poster-fachada.v3.jpg",
+  },
+
   investment: {
     eyebrow: "La inversión",
     unit: "COP · sin IVA",

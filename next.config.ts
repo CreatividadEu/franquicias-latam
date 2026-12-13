@@ -38,6 +38,12 @@ const nextConfig: NextConfig = {
   // metadata says. Complements the `robots: noindex` of its layout.
   async headers() {
     return [
+      // Recorrido 3D de Beiked: panoramas y póster con versión en el nombre
+      // (p. ej. fachada-hi.v3.webp): se pueden cachear para siempre; al re-renderizar, subir la versión.
+      {
+        source: "/beiked/walkthrough/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/saju/dashboard/:path*",
         headers: [
