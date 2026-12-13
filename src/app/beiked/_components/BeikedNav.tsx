@@ -8,7 +8,6 @@ const LINKS = [
   { href: "#fundadora", label: "Fundadora" },
   { href: "#formato", label: "Formato" },
   { href: "#inversion", label: "Inversión" },
-  { href: "#retorno", label: "Retorno" },
   { href: "#agenda", label: "Agenda" },
 ];
 

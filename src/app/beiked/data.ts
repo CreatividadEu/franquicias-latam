@@ -19,8 +19,8 @@ export const BEIKED = {
    */
   launch: {
     mode: "prelaunch" as "prelaunch" | "live",
-    /** Public drop — drives the countdown. Midnight in Bogotá (UTC−5). */
-    dropAt: "2026-12-13T00:00:00-05:00",
+    /** Public drop — drives the countdown. 5:30 p.m. in Bogotá (UTC−5). */
+    dropAt: "2026-12-13T17:30:00-05:00",
     dropLabel: "13.12.26",
     /**
      * Review bypass: /beiked?preview=<key> shows the full landing while the
@@ -94,7 +94,7 @@ export const BEIKED = {
     role: "Fundadora y CEO de Beiked",
     title: "Empezó en la terraza de su mamá. Hoy lidera la expansión.",
     bio: [
-      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Clinique (Black Honey) y Franuí.",
+      "Repostera empírica y administradora de empresas del CESA. Ha llevado a Beiked a colaborar con marcas como Alpina, Clinique (Black Honey) y Franuí.",
       "En 2020, en plena pandemia, empezó a hornear en la terraza de la casa de su mamá con los dos millones de pesos de su liquidación. La marca creció en redes, sobre todo en TikTok, donde ella misma prueba cada sabor y responde a la comunidad en cámara.",
       "Hoy Beiked tiene 10 puntos en Bogotá, planta propia y cerca de 40 colaboradores. Hornea más de 1.000 galletas al día y Estefanía lidera la expansión por franquicias, con la meta de crecer al menos 40% en 2027.",
     ],
@@ -114,6 +114,14 @@ export const BEIKED = {
       kicker: "Entrevista · Skandia Colombia",
       title: "Money Mornings, T2 · Ep. 3: la historia de Beiked contada por Estefanía",
       source: "Money Mornings",
+    },
+    /** Shown above the Money Mornings interview; opens the post on Instagram. */
+    reel: {
+      url: "https://www.instagram.com/p/DdXal8ihwcb/",
+      thumb: "/beiked/ig-bosstank.jpg",
+      kicker: "Podcast · BossTank",
+      title: "Lo que no le contaron de ser su propia jefe",
+      source: "Con @alvarorodriguezf · Instagram",
     },
   },
 
@@ -158,7 +166,35 @@ export const BEIKED = {
     whatsappCta: "Prefiero escribir por WhatsApp",
   },
 
-  collabs: ["Clinique · Black Honey", "Franuí"],
+  collabs: ["Alpina · Parmesano", "Clinique · Black Honey", "Franuí"],
+
+  /** The collabs as posted on Instagram (@_beiked), embedded under the founder block. */
+  collabPosts: [
+    {
+      code: "Ddt9lx7xSR5",
+      label: "Collab · Alpina",
+      thumb: "/beiked/ig-collab-alpina.jpg",
+      alt: "Galletas Tarta Vasca × Parmesano Alpina con la caja de la edición especial",
+      width: 640,
+      height: 853,
+    },
+    {
+      code: "DbWRjZ0x46V",
+      label: "Collab · Clinique",
+      thumb: "/beiked/ig-collab-clinique.jpg",
+      alt: "Masa de doble chocolate de la galleta Black Honey, collab de Clinique y Beiked",
+      width: 640,
+      height: 1136,
+    },
+    {
+      code: "DayN53alN45",
+      label: "Collab · Franuí",
+      thumb: "/beiked/ig-collab-franui.jpg",
+      alt: "Kit de la collab Franuí × Beiked: lonchera, termo, galleta, llavero y potes Franuí",
+      width: 640,
+      height: 853,
+    },
+  ],
 
   /** Beiked's own TikToks (@_beiked). Click-to-play: nothing loads until tapped. */
   videos: {
@@ -195,7 +231,7 @@ export const BEIKED = {
 
   product: {
     eyebrow: "04 · El producto",
-    title: "105 gramos, rellena y horneada al momento.",
+    title: "120 gramos, rellena y horneada al momento.",
     body: "La planta Beiked produce la masa y los rellenos; el punto hornea en tandas cortas y vende caliente. Cada sabor está costeado al gramo: el franquiciado recibe un producto con costo de materia prima conocido y margen bruto protegido.",
     price: { value: "$14.900", label: "por galleta en carta" },
     priceHealthy: { value: "$18.900", label: "línea Healthy" },
@@ -227,8 +263,8 @@ export const BEIKED = {
       },
       {
         src: "/beiked/gal-losh-kinder.jpg",
-        alt: "Vaso de gelato Lösh by Beiked de Kinder Bueno con trozos de chocolate",
-        caption: "Lösh · Kinder Bueno",
+        alt: "Vaso de helado de Kinder Bueno con trozos de chocolate",
+        caption: "Helados · Kinder Bueno",
       },
       {
         src: "/beiked/gal-smores.jpg",
@@ -237,8 +273,8 @@ export const BEIKED = {
       },
       {
         src: "/beiked/gal-losh-pistacho.jpg",
-        alt: "Vaso de gelato Lösh by Beiked de pistacho con pistachos tostados alrededor",
-        caption: "Lösh · Pistacho",
+        alt: "Vaso de helado de pistacho con pistachos tostados alrededor",
+        caption: "Helados · Pistacho",
       },
     ],
     rotation:
@@ -377,7 +413,7 @@ export const BEIKED = {
   },
 
   markets: {
-    eyebrow: "08 · Dónde abrimos",
+    eyebrow: "07 · Dónde abrimos",
     title: "Bogotá, la Sabana y cuatro capitales.",
     body: "La planta abastece a diario Bogotá y la Sabana. En las capitales regionales entramos con un socio local que conoce su ciudad y sus centros comerciales.",
     groups: [
@@ -395,7 +431,7 @@ export const BEIKED = {
   },
 
   support: {
-    eyebrow: "09 · Lo que recibes",
+    eyebrow: "08 · Lo que recibes",
     title: "Tú pones el local y las ganas. Nosotros, todo lo demás.",
     items: [
       {

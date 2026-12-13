@@ -356,8 +356,8 @@ export function QuizGate() {
             5 preguntas y te abrimos la franquicia.
           </h2>
           <p className="bk-quiz__help">
-            Toma menos de un minuto. Al final verificamos tu celular y ves todo: el modelo, la
-            inversión y el retorno.
+            Toma menos de un minuto. Al final verificamos tu celular y ves todo: el modelo y la
+            inversión.
           </p>
           <div className="bk-quiz__row">
             <button
