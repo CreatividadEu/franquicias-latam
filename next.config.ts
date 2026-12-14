@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
       },
       // Microsite estático Totto Journey: URL limpia para el HTML de public/.
       { source: "/totto/journey", destination: "/totto/journey/index.html" },
+      // El Camino Totto (presentación a Junta Directiva, exportada de Claude
+      // Design): HTML estático de public/totto/camino. El HTML lleva
+      // <base href="/totto/camino/"> para que sus videos (media/…) resuelvan
+      // bien aunque la URL no termine en "/".
+      { source: "/totto/camino", destination: "/totto/camino/index.html" },
       // Postal de Navidad Totto: HTML estático de public/totto_navidad.
       { source: "/totto_navidad", destination: "/totto_navidad/index.html" },
     ];
@@ -86,6 +91,8 @@ const nextConfig: NextConfig = {
       // El demo hardcodeado /totto-demo fue reemplazado por el módulo real.
       { source: "/totto-demo", destination: "/totto-way", permanent: true },
       { source: "/totto-demo/:path*", destination: "/totto-way", permanent: true },
+      // Enlace corto para El Camino Totto.
+      { source: "/camino-totto", destination: "/totto/camino", permanent: false },
       {
         source: "/:path*",
         has: [{ type: "host", value: "franquiciascolombia.com" }],
