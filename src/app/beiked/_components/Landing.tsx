@@ -184,7 +184,7 @@ export function Landing({ gated = false }: { gated?: boolean }) {
               <Reveal delay={80}>
                 <div className="bk-card bk-stores">
                   <p className="bk-card__k">{c.brand.storesTitle}</p>
-                  <StoresMap pins={c.brand.stores} more={c.brand.storesMore} />
+                  <StoresMap pins={c.brand.stores} />
                 </div>
               </Reveal>
               <Reveal delay={140}>

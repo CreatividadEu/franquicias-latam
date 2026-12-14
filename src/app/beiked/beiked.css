@@ -622,6 +622,18 @@
 .bk-stmap__list b { font-weight: 800; font-size: 0.8rem; }
 .bk-stmap__label span,
 .bk-stmap__list li > span:last-child > span { font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); }
+/* beyond the south edge: a small arrow under the dot points to where it really is */
+.bk-stmap__label .bk-stmap__far { color: var(--rubine); font-weight: 700; }
+.bk-stmap__pin--south .bk-stmap__dot { position: relative; }
+.bk-stmap__pin--south .bk-stmap__dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top: 6px solid var(--ink);
+}
 .bk-stmap__osm {
   position: absolute;
   right: 0.5rem;
@@ -634,7 +646,7 @@
 .bk-stmap__list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.9rem; }
 .bk-stmap__list li { display: flex; align-items: center; gap: 0.55rem; }
 .bk-stmap__list li > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
-/* Desktop: pinned points read on the map; only the unpinned ones (8, 9) show below it, same format. */
+/* Desktop: every point is pinned and labelled on the map; the list is the mobile legend. */
 .bk-stmap__list li:not(.is-extra) { display: none; }
 @media (max-width: 640px) {
   .bk-stmap__label { display: none; }

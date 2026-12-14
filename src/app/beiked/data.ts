@@ -75,25 +75,23 @@ export const BEIKED = {
       label: "de venta mensual promedio en el mejor punto (Palatino, abr–sep 2026)",
     },
     /**
-     * Points on the Bogotá map, north to south. Addresses from beiked.co/local,
-     * geocoded with OpenStreetMap. El Retiro has two points (pisos 1 y 3).
-     * `storesMore`: numbered like the rest, listed under the map without a pin (Calle 90 sits on top of
-     * Salvio 93 at this scale; Distrito Salvaje, Cra 7 # 27-30, is south of the base map).
+     * Points on the Bogotá map, north to south, as real coordinates (the map projects them).
+     * Addresses from beiked.co/local, geocoded with OpenStreetMap. El Retiro has two points (pisos 1 y 3).
+     * Calle 90 (Chicó) sits under Salvio 93 at this scale: drawn just west of it (`offset`).
+     * Distrito Salvaje (Cra 7 # 27-30) is south of the base map: drawn on its south edge with the distance.
      */
     storesTitle: "Dónde estamos hoy · Bogotá",
     stores: [
-      { n: 1, name: "C.C. Santafé", area: "Autopista Norte · Calle 185", x: 68.2, y: 15.2, side: "left" },
-      { n: 2, name: "C.C. Plaza Imperial", area: "Suba", x: 30.5, y: 23.0, side: "right" },
-      { n: 3, name: "C.C. San Rafael", area: "Calle 134", x: 56.0, y: 41.3, side: "left" },
-      { n: 4, name: "C.C. Palatino", area: "Carrera 7 · Calle 140", x: 80.8, y: 45.6, side: "below" },
-      { n: 5, name: "Salvio 93", area: "Parque de la 93", x: 65.2, y: 71.5, side: "right" },
-      { n: 6, name: "C.C. El Retiro", area: "Calle 82 · pisos 1 y 3", x: 62.3, y: 79.3, side: "right" },
-      { n: 7, name: "C.C. Salitre Plaza", area: "Ciudad Salitre", x: 18.9, y: 87.1, side: "right" },
+      { n: 1, name: "C.C. Santafé", area: "Autopista Norte · Calle 185", lat: 4.7622, lon: -74.0463, side: "left" },
+      { n: 2, name: "C.C. Plaza Imperial", area: "Suba", lat: 4.7505, lon: -74.0954, side: "right" },
+      { n: 3, name: "C.C. San Rafael", area: "Calle 134", lat: 4.7231, lon: -74.0622, side: "left" },
+      { n: 4, name: "C.C. Palatino", area: "Carrera 7 · Calle 140", lat: 4.7166, lon: -74.03, side: "below" },
+      { n: 5, name: "Salvio 93", area: "Parque de la 93", lat: 4.6778, lon: -74.0502, side: "right" },
+      { n: 6, name: "C.C. El Retiro", area: "Calle 82 · pisos 1 y 3", lat: 4.6661, lon: -74.054, side: "right" },
+      { n: 7, name: "C.C. Salitre Plaza", area: "Ciudad Salitre", lat: 4.6544, lon: -74.1104, side: "right" },
+      { n: 8, name: "Calle 90", area: "Chicó", lat: 4.6745, lon: -74.0515, side: "left", offset: { dx: -13, dy: 3 } },
+      { n: 9, name: "Distrito Salvaje", area: "Food hall · Carrera 7 con Calle 27", mapArea: "Food hall · Cra 7 con Calle 27", lat: 4.6148, lon: -74.0693, side: "left" },
     ] as const satisfies ReadonlyArray<StorePin>,
-    storesMore: [
-      { n: 8, name: "Calle 90", area: "Chicó" },
-      { n: 9, name: "Distrito Salvaje", area: "Food hall · Carrera 7 con Calle 27" },
-    ],
     closing: "Una marca que la gente ya busca: el punto no tiene que explicar qué es Beiked, solo hornear.",
   },
 
