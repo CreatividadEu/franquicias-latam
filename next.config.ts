@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
       { source: "/totto/camino", destination: "/totto/camino/index.html" },
       // Postal de Navidad Totto: HTML estático de public/totto_navidad.
       { source: "/totto_navidad", destination: "/totto_navidad/index.html" },
+      // Propuesta de rol Totto × Stoika: HTML estático de public/totto_stoika.
+      // Lleva <base href="/totto_stoika/"> para que media/… resuelva sin "/" final;
+      // las películas de Camino Totto se toman de /totto/camino/media.
+      { source: "/totto_stoika", destination: "/totto_stoika/index.html" },
     ];
   },
   // The SAJÚ command center is an internal panel: never index it, whatever the
@@ -75,6 +79,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/totto_navidad",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      // La propuesta Totto × Stoika circula por enlace directo (incluye tarifa y
+      // capturas del Caso 001): no se indexa y no filtra el referrer.
+      {
+        source: "/totto_stoika/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/totto_stoika",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },

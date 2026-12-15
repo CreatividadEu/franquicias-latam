@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/totto_stoika/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta para Totto en movimiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap">
+<style>
+:root{ /* one face, one weight, one accent; 1920×1080 stage on a 12-column grid, margins 120, gutter 40 */
+  --paper:#ffffff; --ink:#0a0a0a; --red:#e2231a; --yellow:#fcce01; --night:#000000; --dim:#1c1c1c; --btn:var(--red);
+  --sans:"Alliance No.2","Alliance No. 2","AllianceNo.2","AllianceNo2","Alliance No2",Helvetica,"Helvetica Neue",Arial,"Liberation Sans",sans-serif; --bg:var(--night); --ui:#fff; color-scheme:light;
+}
+html,body{height:100%;margin:0;font-synthesis:none;background:var(--bg);transition:background-color .5s;color:var(--ink);font-family:var(--sans);font-weight:700;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+p,h1,h2,ol,ul{margin:0;font-weight:700}
+.viewport{height:100%;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;flex:none;width:1920px;height:1080px;overflow:hidden;background:var(--bg);transition:background-color .45s;isolation:isolate}
+.sc{position:absolute;inset:0;opacity:0}
+.ab{position:absolute;white-space:nowrap}
+.m{display:block;overflow:hidden;padding:.14em .12em;margin:-.14em -.12em}
+.i{display:block}
+.t46{font-size:40px;line-height:50px;letter-spacing:-.01em;font-weight:400}
+.lab{font-size:22px;line-height:28px;letter-spacing:.01em}
+.pt{display:inline-block;width:.135em;height:.135em;background:var(--red);margin-left:.075em}
+.js .gh{visibility:hidden}
+</style>
+</head>
+<body>
+<div class="viewport">
+<div class="stage" id="stage">
+
+<style>
+.frame{position:absolute;inset:0;z-index:5;color:var(--ui);transition:color .45s;pointer-events:none}
+.rule{position:absolute;left:120px;width:1680px;height:2px;background:currentColor;transform-origin:left center}
+.fr{position:absolute;left:120px;width:1680px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:40px}
+.fr .r{text-align:right}
+.ctl{display:flex;justify-content:flex-end;pointer-events:auto}
+.ctl button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:16px 0 12px 32px;margin:-12px 0;cursor:pointer}
+.ctl button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ctl button[disabled]{visibility:hidden}
+.film .ctl{visibility:hidden}
+#prog{position:absolute;z-index:6;left:120px;top:975px;width:1680px;height:4px;background:var(--btn);transform-origin:left center;transform:scaleX(.1)}
+#next{position:absolute;z-index:9;right:120px;top:856px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--btn);border:0;cursor:pointer;animation:ring 2.2s ease-out infinite;transition:transform .2s,background-color .45s}
+#next:hover{transform:scale(1.08)}
+#next:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+#next svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(-5px)}50%{transform:translateX(6px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,35,26,.6)}100%{box-shadow:0 0 0 36px rgba(226,35,26,0)}}
+#caret{position:absolute;z-index:9;display:none;pointer-events:none}
+#back{position:absolute;z-index:9;right:236px;top:872px;width:64px;height:64px;display:grid;place-items:center;padding:0;background:none;border:0;cursor:pointer;color:var(--ui);transition:opacity .3s,color .4s}
+#back[disabled]{opacity:0;pointer-events:none}
+#back svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#back:hover svg{transform:translateX(-6px)}
+#back:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#wipe{position:absolute;inset:0;z-index:8;background:var(--red);clip-path:circle(0px at 0px 0px);pointer-events:none}
+</style>
+<div class="frame">
+  <div class="rule" style="top:976px"></div>
+  <div class="fr lab" style="top:990px">
+    <span class="ctl" style="grid-column:1 / -1"><button type="button" class="rs" aria-label="Stoika, volver al inicio"><svg viewBox="0 -12 4758.1 753" width="118" height="18.7" fill="currentColor" aria-hidden="true" style="display:block"><path d="M0.0 504C0.0 572 24.0 628 73.0 673C122.0 717 193.0 739 285.0 739C369.0 739 436.0 720 486.0 682C537.0 643 562.0 590 562.0 521C562.0 417 502.0 352 382.0 326L245.0 296C213.0 289 195.0 284 163.0 268C132.0 251 115.0 222 115.0 183C115.0 111 175.0 64 275.0 64C376.0 64 441.0 113 446.0 201H539.0C538.0 135 513.0 83 465.0 46C417.0 9 354.0 -10 275.0 -10C198.0 -10 137.0 8 90.0 44C43.0 80 20.0 129 20.0 192C20.0 248 46.0 294 71.0 318C84.0 330 102.0 341 124.0 352C147.0 362 164.0 369 175.0 372L222.0 383L350.0 412C378.0 419 388.0 422 419.0 439C450.0 455 466.0 486 466.0 530C466.0 614 397.0 665 288.0 665C171.0 665 95.0 609 94.0 504ZM867.8696844993142 0V82H1095.8696844993142V729H1185.8696844993142V82H1411.8696844993142V0ZM1805.8696844993142 641C1865.8696844993142 706 1949.8696844993142 739 2057.869684499314 739C2165.869684499314 739 2249.869684499314 706 2308.869684499314 641C2368.869684499314 575 2398.869684499314 483 2398.869684499314 365C2398.869684499314 247 2368.869684499314 155 2308.869684499314 90C2248.869684499314 24 2164.869684499314 -9 2057.869684499314 -9C1950.8696844993142 -9 1866.8696844993142 24 1806.8696844993142 90C1746.8696844993142 155 1716.8696844993142 247 1716.8696844993142 365C1716.8696844993142 483 1746.8696844993142 575 1805.8696844993142 641ZM1812.8696844993142 313C1812.8696844993142 166 1902.8696844993142 73 2057.869684499314 73C2132.869684499314 73 2191.869684499314 94 2235.869684499314 137C2280.869684499314 179 2302.869684499314 238 2302.869684499314 313V415C2302.869684499314 563 2212.869684499314 657 2057.869684499314 657C1908.8696844993142 657 1812.8696844993142 567 1812.8696844993142 415ZM2851.2290809327847 0H2760.2290809327847V729H2851.2290809327847ZM3805.2290809327847 729 3530.2290809327847 318 3795.2290809327847 0H3688.2290809327847L3330.2290809327847 434V0H3239.2290809327847V729H3330.2290809327847V558L3470.2290809327847 390L3698.2290809327847 729Z"></path><polygon points="4102.1,729.0 4377.1,0.0 4481.1,0.0 4758.1,729.0 4660.1,729.0 4432.1,92.0 4427.1,92.0 4197.1,729.0"></polygon></svg></button></span>
+  </div>
+</div>
+<div id="prog" aria-hidden="true"></div>
+<button type="button" id="next" aria-label="Empezar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24h32M26 11l13 13-13 13"/></svg></button>
+<button type="button" id="back" class="bk" aria-label="Atrás" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M41 24H9M22 11 9 24l13 13"/></svg></button>
+<div id="caret" aria-hidden="true"></div>
+<div id="wipe" aria-hidden="true"></div>
+
+<style>
+.s1{opacity:1;background:var(--night);color:#fff}
+.big{--g:1;font-size:206px;font-weight:400;line-height:.9;letter-spacing:-.045em;text-shadow:0 0 calc(3px + 5px*var(--g)) rgba(255,255,255,calc(.4*var(--g))),0 0 24px rgba(255,255,255,calc(.14*var(--g)))}
+.l{display:inline-block}
+#p1{width:42px;height:36px}
+#d1{--g:1;position:absolute;display:none;filter:drop-shadow(0 0 calc(5px*var(--g)) rgba(226,35,26,calc(.55*var(--g))))}
+#d1 svg{display:block;width:100%;height:100%;fill:var(--red)}
+.js #d1{display:block}
+</style>
+<section class="sc s1" aria-label="Nota">
+  <p class="ab t46 sal" style="left:120px;top:168px"><span class="m"><span class="i">Queridos Adriana y Carlos,</span></span></p>
+  <h1 class="ab big" style="left:111px;top:342px"><span class="l">G</span><span class="l">r</span><span class="l">a</span><span class="l">c</span><span class="l">i</span><span class="l">a</span><span class="l">s</span><span class="pt gh" id="p1"></span></h1>
+  <div id="d1" aria-hidden="true"><svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z"/></svg></div>
+  <p class="ab t46" style="left:693px;top:600px;font-weight:400">
+    <span class="m n"><span class="i">Gracias por haberme permitido hacer lo que amo</span></span>
+    <span class="m n"><span class="i">en una empresa que amo.</span></span>
+  </p>
+  <p class="ab t46 sig" style="left:120px;top:650px;font-weight:400"><span class="m"><span class="i">Daniel Seneor</span></span></p>
+</section>
+
+<style>
+.ttl{font-size:132px;line-height:.95;letter-spacing:-.04em}
+</style>
+<section class="sc s2" aria-label="El rol">
+  <h2 class="ab ttl" style="left:114px;top:170px">
+    <span class="m"><span class="i">Dirección de</span></span>
+    <span class="m"><span class="i">Inteligencia</span></span>
+    <span class="m"><span class="i">Aplicada<span class="pt" id="p2"></span></span></span>
+  </h2>
+  <p class="ab t46" style="left:120px;top:640px">
+    <span class="m"><span class="i">Propongo ser, a medio tiempo y desde Madrid, el conector</span></span>
+    <span class="m"><span class="i">entre la tecnología y los procesos de Totto.</span></span>
+  </p>
+</section>
+
+<style>
+.bw{font-size:132px;line-height:1;letter-spacing:-.04em;height:132px;color:var(--red)}
+.bw .m{position:absolute;left:0;top:0}
+.sq{position:absolute;left:0;top:0;width:36px;height:36px;background:var(--ink)}
+.scr{width:864px;height:576px;overflow:hidden;background:#141414;outline:2px solid var(--ink)}
+.ly{position:absolute;inset:0}
+.way{background:#f6f1e7}
+.way img{position:absolute;left:0;top:0;width:864px;height:540px;transform-origin:0 0;display:block}
+.ks{background:#111113;color:#fff;font-family:Poppins,var(--sans);white-space:normal}
+.kt{position:absolute;left:40px;top:40px;width:330px}
+.kl{margin:0 0 16px;font:500 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#f6303e}
+.kh{margin:0;font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.kh em,.kn em{font-style:normal;color:#f6303e}
+.kd{margin:14px 0 0;font-weight:500;font-size:15px;line-height:1.45;color:rgba(255,255,255,.62)}
+.ki{position:absolute;display:block;object-fit:cover;border-radius:6px}
+.k-split .ki{right:40px;top:40px;width:414px;height:496px}
+.k-wide .kt{width:784px}
+.k-wide .kh{font-size:30px}
+.k-wide .ki{left:40px;width:784px;bottom:40px}
+.kst{position:absolute;left:40px;top:182px;display:flex;gap:44px}
+.kst b{display:block;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#fcce01;font-variant-numeric:tabular-nums}
+.kst span{display:block;margin-top:6px;font-weight:500;font-size:13px;color:rgba(255,255,255,.6)}
+.k-num{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kn{transform-origin:50% 50%}
+.kn .kl{margin-bottom:20px}
+.kn .big214{margin:0;font-weight:800;font-size:150px;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kn .kd{margin-top:16px;font-size:17px}
+.kn .kst{position:static;justify-content:center;margin-top:30px}
+.kw{background:#d9dadd}
+.kw img{position:absolute;left:197px;top:0;width:470px;display:block;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.km{background:#141414}
+.km img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.scan{position:absolute;left:0;top:0;width:864px;height:4px;background:var(--red);box-shadow:0 0 18px 4px rgba(226,35,26,.55)}
+.chip{position:absolute;left:24px;bottom:24px;margin:0;padding:10px 16px;background:var(--ink);color:#fff;font-size:20px;line-height:26px;white-space:nowrap}
+.dash{position:absolute;left:0;top:0;width:864px;height:72px;background:var(--ink)}
+.dash:nth-child(odd){background:var(--red)}
+</style>
+<section class="sc s3" aria-label="El conector">
+  <p class="ab t46" style="left:120px;top:190px">
+    <span class="m a"><span class="i">La persona que convierte</span></span>
+    <span class="m a"><span class="i">los datos que la compañía</span></span>
+    <span class="m a"><span class="i">ya produce</span></span>
+    <span class="m b"><span class="i">en decisiones,</span></span>
+    <span class="m c"><span class="i">y esas decisiones</span></span>
+    <span class="m c"><span class="i">en sistemas que funcionan</span></span>
+    <span class="m c"><span class="i">en tienda.</span></span>
+  </p>
+  <div class="ab bw" style="left:113px;top:790px" aria-hidden="true">
+    <span class="m w1"><span class="i">datos</span></span>
+    <span class="m w2"><span class="i">decisiones</span></span>
+    <span class="m w3"><span class="i">sistemas</span></span>
+  </div>
+  <p class="ab lab sl" style="left:936px;top:152px">Caso 001 · Inteligencia contra la falsificación</p>
+  <p class="ab lab sl" style="left:936px;top:152px">Sistemas · De su Word a los manuales y la plataforma</p>
+  <div class="ab scr" id="scr" style="left:936px;top:196px" aria-hidden="true">
+    <div class="ly ks k-split"><div class="kt"><p class="kl">Caso 001 · 01/06</p><p class="kh">La búsqueda por marca <em>no los ve.</em></p><p class="kd">«Trío Totto tipo réplica», publicado en un grupo de Facebook.</p></div><img class="ki" src="media/caso-post.jpg" alt=""></div>
+    <div class="ly ks k-split"><div class="kt"><p class="kl">Caso 001 · 02/06</p><p class="kh">El producto, <em>a plena vista.</em></p><p class="kd">Morral, lonchera y cartuchera con la marca Totto.</p></div><img class="ki" src="media/caso-trio.jpg" alt=""></div>
+    <div class="ly ks k-split"><div class="kt"><p class="kl">Caso 001 · 03/06</p><p class="kh">El activo que <em>no existe</em> en ningún otro lado.</p><p class="kd">Piezas falsificadas etiquetadas a mano para entrenar el modelo.</p></div><img class="ki" src="media/caso-grid.jpg" alt=""></div>
+    <div class="ly ks k-wide"><div class="kt"><p class="kl">Caso 001 · 04/06</p><p class="kh">Una sola cuenta de la red. <em>Cientos de revendedores detrás.</em></p></div><div class="kst"><p><b class="cn" data-to="39495">39.495</b><span>órdenes</span></p><p><b class="cn" data-to="208">208</b><span>dropshippers</span></p><p><b>7 h</b><span>despacho</span></p></div><img class="ki" src="media/caso-cuenta.jpg" alt="" style="height:227px"></div>
+    <div class="ly ks k-wide"><div class="kt"><p class="kl">Caso 001 · 05/06</p><p class="kh">Miles de unidades <em>por combo.</em></p></div><img class="ki" src="media/caso-catalogo.jpg" alt="" style="height:396px"></div>
+    <div class="ly ks k-num"><div class="kn" id="kn"><p class="kl">Caso 001 · 06/06 · Inventario verificado</p><p class="big214" id="n214">214.025</p><p class="kd">unidades falsificadas de Totto. <em>Contadas, no estimadas.</em></p><div class="kst"><p><b>137.861</b><span>cuenta 1</span></p><p><b>42.858</b><span>cuenta 2</span></p><p><b>33.306</b><span>cuenta 3</span></p></div></div></div>
+    <div class="ly kw"><img src="media/word-p1.jpg" alt="" id="wordimg"></div>
+    <div class="ly km" id="after"><img src="media/man-p4.jpg" alt=""></div>
+    <div class="scan" id="scan"></div>
+    <div class="ly km pg"><img src="media/man-p5.jpg" alt=""></div>
+    <div class="ly km pg"><img src="media/man-p9.jpg" alt=""></div>
+    <div class="ly km pg"><img src="media/man-p12.jpg" alt=""></div>
+    <div class="ly km pg"><img src="media/man-p20.jpg" alt=""></div>
+    <div class="ly km pg"><img src="media/man-p54.jpg" alt=""></div>
+    <div class="ly way"><img src="media/totto-way.jpg" alt="" id="wayimg"></div>
+    <p class="chip">Antes · su manual en Word</p>
+    <p class="chip" style="background:var(--red)">Después · Manuales de Totto por Stoika</p>
+    <p class="chip">Plataforma TOTTO Way</p>
+    <div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div><div class="dash"></div>
+  </div>
+  <div id="sqs" aria-hidden="true"></div>
+</section>
+
+<style>
+.ix{list-style:none;padding:0;width:1680px;font-size:52px;line-height:78px;letter-spacing:-.025em;font-weight:400}
+.ix b{display:inline-block;position:relative;top:-22px;width:143.33px;font-size:22px;letter-spacing:.01em;line-height:1}
+</style>
+<section class="sc s4" aria-label="Lo construido">
+  <p class="ab t46" style="left:120px;top:190px"><span class="m"><span class="i">Es el trabajo que ya hago con ustedes desde Stoika</span></span></p>
+  <ol class="ab ix" style="left:120px;top:310px">
+    <li class="m"><span class="i"><b>01</b>Los manuales de toda la operación</span></li>
+    <li class="m"><span class="i"><b>02</b>La plataforma de formación</span></li>
+    <li class="m"><span class="i"><b>03</b>El asistente que responde al equipo de tienda</span></li>
+    <li class="m"><span class="i"><b>04</b>Camino Totto</span></li>
+    <li class="m"><span class="i"><b>05</b>La inteligencia contra la falsificación</span></li>
+  </ol>
+</section>
+
+<style>
+.st{font-size:66px;line-height:92px;letter-spacing:-.035em}
+.st .pt i{display:block;width:100%;height:100%;background:var(--ink);opacity:0}
+.vid{width:576px;height:324px;overflow:hidden;background:#000}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.vid video.on{opacity:1}
+.vlab{position:absolute;left:16px;bottom:14px;margin:0;color:#fff;font-size:20px;line-height:26px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+</style>
+<section class="sc s5" aria-label="El oficio">
+  <p class="ab t46 ld" style="left:120px;top:190px"><span class="m"><span class="i">Es lo que mejor sé hacer</span></span></p>
+  <div class="ab st" style="left:116px;top:270px">
+    <p class="m"><span class="i">Leer un negocio desde sus números<span class="pt"><i></i></span></span></p>
+    <p class="m"><span class="i">Construir la solución con tecnología<span class="pt"><i></i></span></span></p>
+    <p class="m"><span class="i">Contarla con creatividad<span class="pt"></span></span></p>
+  </div>
+  <div class="ab vid" id="vid" style="left:120px;top:600px">
+    <video class="on" muted playsinline loop preload="metadata" poster="media/tw-equipo.jpg" src="media/tw-equipo.mp4" data-label="Totto Way · el equipo en tienda"></video>
+    <video muted playsinline loop preload="metadata" poster="media/tw-tienda.jpg" src="media/tw-tienda.mp4" data-label="Totto Way · la tienda"></video>
+    <video muted playsinline loop preload="none" poster="/totto/camino/media/final-poster.jpg" src="/totto/camino/media/origen-film.mp4" data-label="Camino Totto · película de apertura"></video>
+    <video muted playsinline loop preload="none" poster="/totto/camino/media/final-poster.jpg" src="/totto/camino/media/final-a.mp4" data-label="Camino Totto · película de cierre"></video>
+    <video muted playsinline loop preload="none" poster="/totto/camino/media/final-poster.jpg" src="/totto/camino/media/retail-planning.mp4" data-label="Retail Planning · caso"></video>
+    <p class="vlab" id="vlab">Totto Way · el equipo en tienda</p>
+  </div>
+</section>
+
+<style>
+.q{font-size:66px;line-height:74px;letter-spacing:-.035em}
+.opts{display:flex;flex-direction:column;gap:12px;font-size:34px;line-height:44px;letter-spacing:-.01em;font-weight:400}
+.opts .m{padding:.14em 8px;margin:-.14em -8px}
+.opt{display:flex;align-items:center;gap:28px;padding:8px 20px 8px 0;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.opt b{flex:none;display:grid;place-items:center;width:48px;height:48px;border:2px solid currentColor;font-size:22px;font-weight:700;line-height:1;letter-spacing:.01em}
+.s6{color:#fff}
+.cm{list-style:none;padding:0;margin:0;width:1680px;font-size:46px;line-height:80px;letter-spacing:-.015em;font-weight:400}
+.cm b{display:inline-block;position:relative;top:-18px;width:143.33px;font-size:22px;font-weight:700;letter-spacing:.01em;line-height:1}
+.opt:hover b{background:#fff;color:var(--red)}
+.opt[aria-pressed="true"] b{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.opt:focus-visible{outline:3px solid #fff;outline-offset:1px}
+</style>
+<section class="sc s6" aria-label="El comienzo">
+  <p class="ab t46 ld" style="left:120px;top:190px"><span class="m"><span class="i">Desde este rol</span></span></p>
+  <h2 class="ab q" style="left:114px;top:262px"><span class="m"><span class="i">Mis compromisos.</span></span></h2>
+  <ol class="ab cm" style="left:120px;top:398px">
+    <li class="m"><span class="i"><b>01</b>Mantener al día los manuales y la plataforma.</span></li>
+    <li class="m"><span class="i"><b>02</b>Acompañar su llegada a cada tienda.</span></li>
+    <li class="m"><span class="i"><b>03</b>Limpiar y leer los datos del punto de venta.</span></li>
+    <li class="m"><span class="i"><b>04</b>Llevar la inteligencia artificial al mercadeo y a cada área.</span></li>
+    <li class="m"><span class="i"><b>05</b>Convertir cada mejora en un estándar con su indicador.</span></li>
+  </ol>
+</section>
+
+<style>
+.s7{position:absolute;inset:0;z-index:2;background:var(--night);color:#fff;clip-path:inset(0 100% 0 0)}
+.see{font-size:132px;line-height:132px;letter-spacing:-.04em}
+.lo{color:var(--dim)}
+.hi{position:absolute;inset:0;clip-path:circle(0px at 0px 0px)}
+</style>
+<section class="s7" aria-label="Lo que disfruto">
+  <p class="ab t46 ld" style="left:120px;top:190px"><span class="m"><span class="i">Lo que más disfruto es</span></span></p>
+  <p class="ab see lo" style="left:112px;top:300px" aria-hidden="true">ver lo que<br>otros no ven</p>
+  <div class="hi"><p class="ab see" style="left:112px;top:300px">ver lo que<br>otros no ven</p></div>
+  <p class="ab see l3" style="left:112px;top:600px"><span class="m"><span class="i">y dejarlo funcionando<span class="pt" id="p7"></span></span></span></p>
+</section>
+
+<style>
+.fin{font-size:66px;line-height:74px;letter-spacing:-.035em}
+#camino{position:absolute;background:var(--red);transform-origin:left center;display:none}
+.js #camino{display:block}
+.end p{font-weight:400}
+.end{left:120px;width:1680px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:40px}
+</style>
+<section class="sc s8" aria-label="El camino">
+  <p class="ab fin" style="left:115px;top:170px">
+    <span class="m"><span class="i">Quiero hacerlo</span></span>
+    <span class="m"><span class="i">junto al gran equipo</span></span>
+    <span class="m"><span class="i">con el que he compartido</span></span>
+    <span class="m"><span class="i">todo este año,</span></span>
+    <span class="m"><span class="i">para que mi camino</span></span>
+    <span class="m"><span class="i">con Totto continúe<span class="pt gh" id="p8"></span></span></span>
+  </p>
+  <div id="camino" aria-hidden="true"></div>
+  <div class="ab t46 end" style="top:740px">
+    <p style="grid-column:span 6"><span class="m"><span class="i">Dirección de Inteligencia Aplicada</span></span><span class="m"><span class="i">Medio tiempo, desde Madrid</span></span></p>
+    <p style="grid-column:span 3"><span class="m"><span class="i">3,500 eur. / m.</span></span></p>
+    <p style="grid-column:span 3"><span class="m"><span class="i">Daniel Seneor</span></span></p>
+  </div>
+</section>
+
+<style>
+.s10{z-index:8;background:var(--night);color:#fff;clip-path:circle(0px at 0px 0px)}
+.lt p{margin:0 0 22px}
+.lt .sig{margin-top:40px}
+.pt10{display:inline-block;width:21px;height:18px;margin-left:.14em}
+#d10{--g:1;position:absolute;display:none;filter:drop-shadow(0 0 calc(4px*var(--g)) rgba(226,35,26,calc(.6*var(--g))))}
+#d10 svg{display:block;width:100%;height:100%;fill:var(--red)}
+.js #d10{display:block}
+.px{position:absolute;left:0;top:0;width:20px;height:20px;background:var(--red);transform-origin:0 0}
+.px i{position:absolute;inset:0;opacity:0}
+</style>
+<section class="sc s10" aria-label="Un abrazo">
+  <div class="ab lt" style="left:120px;top:150px">
+    <p class="t46"><span class="m"><span class="i">El Camino Continúa y me encantaría seguirlos apoyando.</span></span></p>
+    <p class="t46"><span class="m"><span class="i">Desde mi corazón, gracias por la oportunidad.</span></span></p>
+    <p class="t46"><span class="m"><span class="i">De igual forma, y más allá de esta propuesta,</span></span><span class="m"><span class="i">gracias enormes por este tiempo.</span></span></p>
+    <p class="t46"><span class="m"><span class="i">Ha sido un año espectacular y espero haber aportado</span></span><span class="m"><span class="i">al valor de la empresa con el trabajo que hicimos</span></span><span class="m"><span class="i">en varias áreas clave.</span></span></p>
+    <p class="t46"><span class="m"><span class="i">Un abrazo enorme y genuino<span class="pt10 gh" id="p10"></span></span></span></p>
+    <p class="t46 sig"><span class="m"><span class="i">Daniel Seneor</span></span></p>
+  </div>
+  <div id="d10" aria-hidden="true"><svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z"/></svg></div>
+  <div id="pxs" aria-hidden="true"></div>
+  <p class="ab" style="left:-9999px;top:0">TOTTO × STOIKA</p>
+  <div class="rule" style="top:976px"></div>
+  <div class="fr lab" style="top:990px">
+    <span class="ctl" style="grid-column:1 / -1"><button type="button" class="rs" aria-label="Stoika, volver al inicio"><svg viewBox="0 -12 4758.1 753" width="118" height="18.7" fill="currentColor" aria-hidden="true" style="display:block"><path d="M0.0 504C0.0 572 24.0 628 73.0 673C122.0 717 193.0 739 285.0 739C369.0 739 436.0 720 486.0 682C537.0 643 562.0 590 562.0 521C562.0 417 502.0 352 382.0 326L245.0 296C213.0 289 195.0 284 163.0 268C132.0 251 115.0 222 115.0 183C115.0 111 175.0 64 275.0 64C376.0 64 441.0 113 446.0 201H539.0C538.0 135 513.0 83 465.0 46C417.0 9 354.0 -10 275.0 -10C198.0 -10 137.0 8 90.0 44C43.0 80 20.0 129 20.0 192C20.0 248 46.0 294 71.0 318C84.0 330 102.0 341 124.0 352C147.0 362 164.0 369 175.0 372L222.0 383L350.0 412C378.0 419 388.0 422 419.0 439C450.0 455 466.0 486 466.0 530C466.0 614 397.0 665 288.0 665C171.0 665 95.0 609 94.0 504ZM867.8696844993142 0V82H1095.8696844993142V729H1185.8696844993142V82H1411.8696844993142V0ZM1805.8696844993142 641C1865.8696844993142 706 1949.8696844993142 739 2057.869684499314 739C2165.869684499314 739 2249.869684499314 706 2308.869684499314 641C2368.869684499314 575 2398.869684499314 483 2398.869684499314 365C2398.869684499314 247 2368.869684499314 155 2308.869684499314 90C2248.869684499314 24 2164.869684499314 -9 2057.869684499314 -9C1950.8696844993142 -9 1866.8696844993142 24 1806.8696844993142 90C1746.8696844993142 155 1716.8696844993142 247 1716.8696844993142 365C1716.8696844993142 483 1746.8696844993142 575 1805.8696844993142 641ZM1812.8696844993142 313C1812.8696844993142 166 1902.8696844993142 73 2057.869684499314 73C2132.869684499314 73 2191.869684499314 94 2235.869684499314 137C2280.869684499314 179 2302.869684499314 238 2302.869684499314 313V415C2302.869684499314 563 2212.869684499314 657 2057.869684499314 657C1908.8696844993142 657 1812.8696844993142 567 1812.8696844993142 415ZM2851.2290809327847 0H2760.2290809327847V729H2851.2290809327847ZM3805.2290809327847 729 3530.2290809327847 318 3795.2290809327847 0H3688.2290809327847L3330.2290809327847 434V0H3239.2290809327847V729H3330.2290809327847V558L3470.2290809327847 390L3698.2290809327847 729Z"></path><polygon points="4102.1,729.0 4377.1,0.0 4481.1,0.0 4758.1,729.0 4660.1,729.0 4432.1,92.0 4427.1,92.0 4197.1,729.0"></polygon></svg></button></span>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const $ = (s, r = stage) => [...r.querySelectorAll(s)];
+  const id = s => document.getElementById(s);
+
+  // ---------- measure the three full stops the piece is built around (at zoom 1) ----------
+  stage.style.zoom = 1;
+  const sr = stage.getBoundingClientRect();
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, w: r.width, h: r.height, x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2 }; };
+  const P1 = box(id('p1')), P2 = box(id('p2')), P8 = box(id('p8')), P10 = box(id('p10'));
+  const d1 = id('d1'); Object.assign(d1.style, { left: P1.l + 'px', top: P1.t + 'px', width: P1.w + 'px', height: P1.h + 'px' });
+  const camino = id('camino'); const CW = 1920 - P8.l + 40;
+  Object.assign(camino.style, { left: P8.l + 'px', top: P8.t + 'px', width: CW + 'px', height: P8.h + 'px' });
+  const d10 = id('d10'); Object.assign(d10.style, { left: P10.l + 'px', top: P10.t + 'px', width: P10.w + 'px', height: P10.h + 'px' });
+  stage.classList.add('js');
+  const fit = () => { stage.style.zoom = Math.min(document.documentElement.clientWidth / 1920, document.documentElement.clientHeight / 1080); };
+
+  // ---------- a small deterministic timeline: every property is a pure function of t ----------
+  const E = { out: p => 1 - Math.pow(1 - p, 4), io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, in: p => p * p * p, lin: p => p };
+  const tracks = new Map();
+  const pick = x => typeof x === 'string' ? $(x) : (Array.isArray(x) ? x : [x]);
+  function A(target, t, d, props, ease = 'out', stagger = 0) {
+    pick(target).forEach((el, n) => {
+      let tr = tracks.get(el); if (!tr) tracks.set(el, tr = {});
+      for (const k in props) (tr[k] = tr[k] || []).push({ t: t + n * stagger, d, a: props[k][0], b: props[k][1], e: E[ease] });
+    });
+  }
+  const show = (s, t) => A(s, t, 0, { o: [0, 1] }), hide = (s, t) => A(s, t, 0, { o: [1, 0] });
+  const leave = { yp: [0, -130] }, fadeUp = { o: [0, 1], x: [0, 0], y: [30, 0] };
+
+  // Typewriter: each line is measured once (the right edge of every character), then revealed by clipping,
+  // so the text itself is never split and keeps its kerning.
+  const meta = new Map(), rg = document.createRange();
+  function measure(el) {
+    if (meta.has(el)) return meta.get(el);
+    const r0 = el.getBoundingClientRect(), stops = [];
+    for (const node of el.childNodes) {
+      if (node.nodeType === 3) for (let k = 0; k < node.length; k++) { rg.setStart(node, k); rg.setEnd(node, k + 1); stops.push(rg.getBoundingClientRect().right - r0.left); }
+      else if (node.nodeType === 1) stops.push(node.getBoundingClientRect().right - r0.left);
+    }
+    const m = { stops, n: -1, l: r0.left - sr.left, t: r0.top - sr.top, h: r0.height, fs: parseFloat(getComputedStyle(el).fontSize), light: !!el.closest('.s6') };
+    meta.set(el, m); return m;
+  }
+  function type(target, t, gap = .1, cps = 44) {   // lines are typed one after another; returns when the last one ends
+    for (const el of pick(target)) { const d = Math.max(.2, measure(el).stops.length / cps); A(el, t, d, { ch: [0, 1] }, 'lin'); t += d + gap; }
+    return t - gap;
+  }
+
+  // The reader sets the pace: each step plays up to its `hold` and waits; the arrow resumes from `out`.
+  // `loop` is a stretch that keeps repeating while the step waits.
+  const steps = [], outs = [], scenes = [[0, '1/9', 'Nota']], bgs = [[0, 'var(--night)']];
+  let e, L, O, S;
+
+  // frame
+  A('.frame .rule', .1, .9, { sx: [0, 1] }, 'io', .1);
+  A('.frame .fr > *', .5, .6, { o: [0, 1] }, 'out', .05);
+
+  // 1 · Nota: on black, Gracias lights up
+  const big = $('.s1 .big')[0];
+  A(d1, .5, .5, { s: [0, 3], g: [0, 1] });
+  A(d1, 1.3, 1.1, { s: [3, 1], x: [960 - P1.x, 0], y: [420 - P1.y, 0] }, 'io');
+  A('.s1 .l', 1.3, .25, { o: [0, 1] }, 'out', .11);
+  A(big, 2.1, 1.2, { g: [0, 1] }, 'io');
+  type('.s1 .sal .i', .3);
+  e = type('.s1 .n .i', 3.1); e = type('.s1 .sig .i', e + .3);
+  A('#next', e + .2, .6, { o: [0, 1] });
+  L = e + .9;
+  A([big, d1], L, 1.3, { g: [1, .5] }, 'io'); A([big, d1], L + 1.3, 1.3, { g: [.5, 1] }, 'io');
+  const beat = (t, a) => { A(d1, t, .11, { s: [1, 1 + a] }, 'out'); A(d1, t + .11, .17, { s: [1 + a, 1] }, 'io');
+                           A(d1, t + .32, .1, { s: [1, 1 + a * .7] }, 'out'); A(d1, t + .42, .26, { s: [1 + a * .7, 1] }, 'io'); };
+  for (let t = 2.8, n = 0; t < L - .75; t += 1.3, n++) beat(t, Math.min(.18, .04 + n * .035));
+  beat(L + .05, .18); beat(L + 1.35, .18);
+  O = L + 2.7; steps.push({ hold: L + 2.6, loop: L, out: O }); outs.push(O);
+  A('#wipe', O, .8, { cr: [0, 2300], cx: [P1.x, P1.x], cy: [P1.y, P1.y] }, 'io');
+  A('#wipe', O + 1.0, .8, { cr: [2300, 0], cx: [P2.x, P2.x], cy: [P2.y, P2.y] }, 'io');
+  S = O + .8; show('.s1', 0); hide('.s1', S);
+
+  // 2 · El rol
+  show('.s2', S); scenes.push([S, '2/9', 'El rol']); bgs.push([S, 'var(--paper)']);
+  e = type('.s2 p .i', S + 1.2);
+  O = e + .5; steps.push({ hold: e + .1, out: O }); outs.push(O);
+  A('.s2 .i', O, .45, leave, 'in', .05); hide('.s2', O + .75);
+
+  // 3 · El conector. 3a: the data squares build a screen that replays Caso 001 in six beats, then settles and waits.
+  //                  3b: their Word manual turns into ours, our pages flow, then the platform.
+  S = O + .5; show('.s3', S); scenes.push([S, '3/9', 'El conector']);
+  const scr = id('scr'), sl = $('.s3 .sl'), ks = $('#scr .ks'), chips = $('#scr .chip'), dash = $('#scr .dash'), way = id('wayimg');
+  const kw = $('#scr .kw')[0], after = id('after'), scan = id('scan'), pg = $('#scr .pg'), wayL = $('#scr .way')[0];
+  [scr, ...sl, ...ks, kw, after, scan, ...pg, wayL, ...chips].forEach(el => A(el, 0, 0, { o: [0, 0] }));
+  let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const sqs = id('sqs'), T = S + 1.15;
+  for (let k = 0; k < 96; k++) {
+    const el = document.createElement('span'); el.className = 'sq'; sqs.appendChild(el);
+    const c = k % 12, r = Math.floor(k / 12), j = rnd();
+    const sx = 900 + rnd() * 864, sy = 180 + rnd() * 600, rot = (rnd() < .5 ? -1 : 1) * (20 + rnd() * 140);
+    const gx = 936 + c * 72 + 18, gy = 196 + r * 72 + 18;
+    A(el, S + j * .25, 1.0, { x: [P2.x - 18, sx], y: [P2.y - 18, sy], r: [0, rot], s: [0, 1] });
+    A(el, T + j * .35, .8, { x: [sx, gx], y: [sy, gy], r: [rot, 0], s: [1, 2.02] }, 'io');
+    A(el, T + 1.35 + (c + r) * .025, .3, { s: [2.02, 0] }, 'in');
+  }
+  const dashAt = (t, from, to) => {
+    dash.forEach((b, k) => { A(b, t + k * .025, .2, { x: [-864, 0], y: [k * 72, k * 72] }, 'in'); A(b, t + .45 + k * .025, .22, { x: [0, 864], y: [k * 72, k * 72] }, 'out'); });
+    [].concat(from).forEach(el => hide(el, t + .42)); [].concat(to).forEach(el => show(el, t + .42));
+  };
+  show(scr, T + 1.2); show(ks[0], T + 1.2); A(sl[0], T + 1.2, .4, { o: [0, 1] });
+  dashAt(T + 2.55, ks[0], ks[1]); dashAt(T + 3.85, ks[1], ks[2]);
+  type('.s3 .w1 .i', S + .2); e = type('.s3 .a .i', S + .3);
+  const B = Math.max(e, T + 4.75) + .3;
+  A('.s3 .w1 .i', B, .4, leave, 'in'); type('.s3 .w2 .i', B + .35); e = type('.s3 .b .i', B + .3);
+  dashAt(B, ks[2], ks[3]); $('.cn', ks[3]).forEach(n => A(n, B + .55, 1.1, { num: [0, +n.dataset.to] }));
+  dashAt(B + 1.75, ks[3], ks[4]);
+  dashAt(B + 3.0, ks[4], ks[5]);
+  A('#kn', B + 3.42, 1.4, { s: [1.1, 1] }, 'out'); A('#n214', B + 3.42, 2.0, { num: [0, 214025] }, 'out');
+  e = Math.max(e, B + 5.5);
+  let O1 = e + .4; steps.push({ hold: e, out: O1 }); outs.push(O1);           // stops here, eased, until the reader moves on
+
+  const C = O1;
+  const Z = 1.45, ZX = 432 - 432 * Z, ZY = 288 - 336 * Z;   // platform: first on the manuals shelf, then all of it
+  A('.s3 .w2 .i', C, .4, leave, 'in'); type('.s3 .w3 .i', C + .35); e = type('.s3 .c .i', C + .3);
+  hide(sl[0], C + .42); show(sl[1], C + .42);
+  dashAt(C, ks[5], kw); A(chips[0], C + .6, .3, { o: [0, 1] });
+  A('#wordimg', C + .42, 2.1, { x: [0, 0], y: [20, -80] }, 'io');
+  const W = C + 2.2;                                         // the change: a red scan line turns their page into ours
+  show(after, W); A(after, W, 1.1, { it: [0, 0], ib: [100, 0] }, 'io');
+  show(scan, W); A(scan, W, 1.1, { x: [0, 0], y: [-4, 576] }, 'io'); hide(scan, W + 1.12);
+  A(chips[0], W, .2, { o: [1, 0] }); A(chips[1], W + .9, .3, { o: [0, 1] });
+  hide(kw, W + 1.15);
+  let F = W + 1.9;
+  pg.forEach((el, n) => { show(el, F); A(el, F, .45, { x: [864, 0], y: [0, 0] }, 'io'); if (n === 0) hide(after, F + .5); else hide(pg[n - 1], F + .5); F += .8; });
+  F += .1;
+  dashAt(F, pg[pg.length - 1], wayL); A(chips[1], F + .3, .2, { o: [1, 0] }); A(chips[2], F + .7, .3, { o: [0, 1] });
+  A(way, F + .42, 0, { x: [ZX, ZX], y: [ZY, ZY], s: [Z, Z] }); A(way, F + 1.4, 1.4, { x: [ZX, 0], y: [ZY, 0], s: [Z, 1] }, 'io');
+  L = Math.max(e, F + 2.9) + .1;
+  O = L + .6; steps.push({ hold: L + .2, out: O }); outs.push(O);
+  A('.s3 .t46 .i, .s3 .w3 .i', O, .4, leave, 'in', .03); A(scr, O, .45, { it: [0, 0], ib: [0, 100] }, 'io'); hide(sl[1], O + .2); hide('.s3', O + .7);
+  window.__marks = { T, B, C, W, F, L };
+
+  // 4 · Lo construido
+  S = O + .5; show('.s4', S); scenes.push([S, '4/9', 'Lo construido']); bgs.push([S - .15, 'var(--yellow)']);
+  e = type('.s4 p .i', S + .1); e = type('.s4 li .i', e + .25, .15, 60);
+  O = e + .6; steps.push({ hold: e + .1, out: O }); outs.push(O);
+  A('.s4 .i', O, .4, leave, 'in', .04); hide('.s4', O + .7);
+
+  // 5 · El oficio
+  S = O + .55; show('.s5', S); scenes.push([S, '5/9', 'El oficio']); bgs.push([S - .2, 'var(--paper)']);
+  e = type('.s5 .ld .i', S + .1);
+  const ov = $('.s5 .pt i'), vid = id('vid'); let t1 = e + .3, VID_AT = 0;
+  A(vid, 0, 0, { il: [0, 0], ir: [100, 100] });
+  $('.s5 .st .i').forEach((el, n) => { if (n) A(ov[n - 1], t1, .3, { o: [0, 1] }); if (n === 2) { A(vid, t1, .9, { ir: [100, 0], il: [0, 0] }, 'io'); VID_AT = t1; } t1 = type(el, t1) + .4; });
+  e = Math.max(t1 - .4, t1 + .1);
+  O = e + .6; steps.push({ hold: e + .1, out: O, name: 'oficio' }); outs.push(O);
+  A('.s5 .i', O, .4, leave, 'in', .05); A(vid, O, .4, { il: [0, 100], ir: [0, 0] }, 'io'); hide('.s5', O + .7);
+
+  // 6 · El comienzo: the reader chooses where to start
+  S = O + .55; show('.s6', S); scenes.push([S, '6/9', 'El comienzo']); bgs.push([S - .2, 'var(--red)']);
+  e = type('.s6 .ld .i', S + .1); e = type('.s6 .q .i', e + .15);
+  e = type('.s6 .cm .i', e + .3, .12, 70);
+  O = e + .5; steps.push({ hold: e + .1, out: O, name: 'comienzo' }); outs.push(O);
+
+  // 7 · Lo que disfruto: on black, a light finds the words
+  A('.s7', O, .7, { ir: [100, 0], il: [0, 0] }, 'io'); hide('.s6', O + .8);
+  scenes.push([O + .4, '7/9', 'Lo que disfruto']); bgs.push([O + .35, 'var(--night)']);
+  e = type('.s7 .ld .i', O + .55);
+  A('.s7 .hi', e + .2, 1.4, { cx: [-200, 1150], cy: [366, 366], cr: [170, 170] }, 'io');
+  A('.s7 .hi', e + 1.7, 1.4, { cx: [-200, 1150], cy: [498, 498], cr: [170, 170] }, 'io');
+  A('.s7 .hi', e + 3.2, .8, { cx: [1150, 860], cy: [498, 430], cr: [170, 2300] }, 'io');
+  e = type('.s7 .l3 .i', e + 4.1);
+  L = e + .3; A('#p7', L + .2, 0, { o: [1, 0] }); A('#p7', L + .5, 0, { o: [0, 1] });
+  O = L + 1.0; steps.push({ hold: L + .8, loop: L, out: O }); outs.push(O);
+  A('.s7', O, .7, { il: [0, 100], ir: [0, 0] }, 'io'); bgs.push([O + .35, 'var(--paper)']);
+
+  // 8 · El camino: the full stop refuses to stop
+  show('.s8', O - .1); scenes.push([O + .4, '8/9', 'El camino']);
+  e = type('.s8 .fin .i', O + .6);
+  A(camino, e + .1, 0, { o: [0, 1] });
+  A(camino, e + .4, 1.4, { sx: [P8.w / CW, 1] }, 'io');
+  e = type('.s8 .end .i', e + 1.9);
+  O = e + .4; steps.push({ hold: e + .1, out: O }); outs.push(O);
+
+  // 9 · Un abrazo: the letter, ended by a pixel heart; the heart grows into TOTTO × STOIKΛ, the letters dissolve,
+  //      and the pixels come back as a small heart that keeps beating.
+  show('.s10', O); A('.s10', O, .9, { cr: [0, 2300], cx: [1752, 1752], cy: [904, 904] }, 'io'); bgs.push([O + .6, 'var(--night)']);
+  A('#next', O, .2, { o: [1, 0] }); hide('.s8', O + 1.0);
+  const lt = $('.s10 .lt')[0];
+  A(d10, 0, 0, { o: [0, 0] });
+  e = O + 1.0;
+  $('.s10 .lt p:not(.sig)').forEach(par => { e = type($('.i', par), e, .08, 52) + .35; });
+  const H0 = e - .2;
+  show(d10, H0); A(d10, H0, .4, { s: [0, 1.25] }, 'out'); A(d10, H0 + .4, .25, { s: [1.25, 1] }, 'io');
+  const pulse = (t, a) => { A(d10, t, .11, { s: [1, 1 + a] }, 'out'); A(d10, t + .11, .17, { s: [1 + a, 1] }, 'io'); A(d10, t + .32, .1, { s: [1, 1 + a * .7] }, 'out'); A(d10, t + .42, .26, { s: [1 + a * .7, 1] }, 'io'); };
+  pulse(H0 + .9, .2);
+  e = type('.s10 .sig .i', H0 + .5);
+  const G = Math.max(e, H0 + 1.7) + .9;
+  A(lt, G, .5, { o: [1, 0] }); hide(d10, G);
+  // the pixel letters, 5×7 cells of 20 px
+  const glyph = { T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'], O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+    S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'], I: ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+    K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'], L: ['00100', '00100', '01010', '01010', '10001', '10001', '10001'],
+    X: ['00000', '10001', '01010', '00100', '01010', '10001', '00000'], ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'] };
+  const word = 'TOTTO X STOIKL', CELL = 20, X0 = Math.round((1920 - (word.length * 6 - 1) * CELL) / 2), Y0 = 460;
+  const heart = []; ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'].forEach((row, r) => [...row].forEach((v, c) => { if (v === '1') heart.push({ r, c }); }));
+  const targets = []; [...word].forEach((ch, n) => glyph[ch].forEach((row, r) => [...row].forEach((v, c) => { if (v === '1') targets.push({ x: X0 + (n * 6 + c) * CELL, y: Y0 + r * CELL, tone: n < 5 ? 0 : n < 8 ? 1 : 2 }); })));
+  const SM = P10.w / 7, HX = 960 - 70, HY = 400, pxs = id('pxs'), X = G + 4.6, homing = [];
+  targets.forEach((tg, k) => {
+    const el = document.createElement('span'); el.className = 'px'; const ink = document.createElement('i'); el.appendChild(ink); pxs.appendChild(el);
+    if (tg.tone) ink.style.background = tg.tone === 1 ? '#8c8c8c' : '#fff';
+    const hc = heart[k % heart.length], j = rnd();
+    const sx = P10.l + hc.c * SM, sy = P10.t + hc.r * SM, bx = HX + hc.c * CELL, by = HY + hc.r * CELL;
+    A(el, 0, 0, { o: [0, 0] }); show(el, G);
+    A(el, G, .9, { x: [sx, bx], y: [sy, by], s: [SM / CELL, 1] }, 'io');
+    A(el, G + 1.3 + j * .35, .9, { x: [bx, tg.x], y: [by, tg.y], s: [1, 1] }, 'io');
+    if (tg.tone) A(ink, G + 1.5 + j * .35, .6, { o: [0, 1] });
+    if (k < heart.length) {                                   // one pixel per heart cell flies back to the small heart
+      A(el, X + .2 + j * .2, .9, { x: [tg.x, sx], y: [tg.y, sy], s: [1, SM / CELL] }, 'io');
+      if (tg.tone) A(ink, X + .2, .5, { o: [1, 0] });
+      homing.push(el);
+    } else A(el, X + j * .7, .35, { s: [1, 0] }, 'in');      // the rest dissolve
+  });
+  homing.forEach(el => hide(el, X + 1.35));
+  A(lt, X + .7, .7, { o: [0, 1] });
+  show(d10, X + 1.35);
+  L = X + 1.5;
+  pulse(L + .05, .2); pulse(L + 1.35, .2);
+  A(d10, L, 1.3, { g: [1, .5] }, 'io'); A(d10, L + 1.3, 1.3, { g: [.5, 1] }, 'io');
+  steps.push({ hold: L + 2.6, loop: L });
+
+  const NS = outs.length + 1; [.3, ...outs].forEach((t, n) => A('#prog', t, .8, { sx: [n / NS, (n + 1) / NS] }, 'io'));
+  const LAST = steps.length - 1, END = steps[LAST].hold;
+  fit(); addEventListener('resize', fit);
+
+  for (const tr of tracks.values()) for (const p in tr) tr[p].sort((a, b) => a.t - b.t);
+  const val = (list, t) => { let c = null; for (const q of list) { if (q.t <= t) c = q; else break; } if (!c) return list[0].a; const p = c.d ? Math.min(1, (t - c.t) / c.d) : 1; return c.a + (c.b - c.a) * c.e(p); };
+  const f = n => Math.round(n * 100) / 100;
+  const caret = id('caret'); let bgNow = '';
+
+  function render(t) {
+    let typing = null;
+    for (const [el, tr] of tracks) {
+      const v = {}; for (const p in tr) v[p] = val(tr[p], t);
+      if ('o' in v) { el.style.opacity = f(v.o); el.style.visibility = v.o <= 0 ? 'hidden' : ''; }
+      let tf = '';
+      if ('x' in v) tf += `translate(${f(v.x)}px,${f(v.y)}px) `;
+      if ('yp' in v) tf += `translateY(${f(v.yp)}%) `;
+      if ('r' in v) tf += `rotate(${f(v.r)}deg) `;
+      if ('s' in v) tf += `scale(${f(v.s)}) `;
+      if ('sx' in v) tf += `scaleX(${Math.round(v.sx * 1e4) / 1e4}) `;
+      if (tf) el.style.transform = tf;
+      if ('g' in v) el.style.setProperty('--g', f(v.g));
+      if ('cr' in v) el.style.clipPath = `circle(${f(v.cr)}px at ${f(v.cx)}px ${f(v.cy)}px)`;
+      if ('ir' in v || 'il' in v || 'it' in v) el.style.clipPath = `inset(${f(v.it || 0)}% ${f(v.ir || 0)}% ${f(v.ib || 0)}% ${f(v.il || 0)}%)`;
+      if ('num' in v) { const n = Math.round(v.num); if (el._n !== n) { el._n = n; el.textContent = n.toLocaleString('es-CO'); } }
+      if ('ch' in v) {
+        const m = meta.get(el), n = Math.round(v.ch * m.stops.length);
+        if (n !== m.n) { m.n = n; el.style.clipPath = n >= m.stops.length ? '' : `inset(-40% calc(100% - ${f(n ? m.stops[n - 1] : 0)}px) -40% -20px)`; }
+        if (v.ch > 0 && v.ch < 1) typing = m;
+      }
+    }
+    if (typing) { const m = typing, h = m.fs * .74, w = Math.max(3, m.fs * .07), x = m.l + (m.n ? m.stops[m.n - 1] : 0) + m.fs * .05;
+      caret.style.cssText = `display:block;left:${f(x)}px;top:${f(m.t + m.h / 2 - h / 2 - m.fs * .02)}px;width:${f(w)}px;height:${f(h)}px;background:${m.light ? '#fff' : 'var(--red)'}`; }
+    else if (caret.style.display !== 'none') caret.style.display = 'none';
+    let bg = bgs[0][1]; for (const q of bgs) if (q[0] <= t) bg = q[1];
+    if (bg !== bgNow) { bgNow = bg; const r = document.documentElement.style, light = bg === 'var(--paper)' || bg === 'var(--yellow)'; r.setProperty('--bg', bg); r.setProperty('--ui', light ? 'var(--ink)' : '#fff'); r.setProperty('--btn', bg === 'var(--red)' ? 'var(--ink)' : 'var(--red)'); }
+  }
+
+  // ---------- transport: step by step ----------
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const next = id('next');
+  let i = 0, cur = 0, last = 0, playing = false;
+  const vids = $('#vid video'), vlab = id('vlab'); let vi = 0, vt = 0, vs = 0;
+  function showVid(k) { vi = k; vids.forEach((v, n) => { v.classList.toggle('on', n === k); if (n === k) { try { v.currentTime = 0; } catch (_) {} const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause(); }); vlab.textContent = vids[k].dataset.label; }
+  function films(step) {
+    if (steps[step] && steps[step].name === 'oficio' && !still) {   // the films start as their screen opens, first shot first
+      if (!vt && !vs) vs = setTimeout(() => { vs = 0; showVid(0); vt = setInterval(() => showVid((vi + 1) % vids.length), 4200); }, Math.max(0, (VID_AT - cur) * 1000));
+    } else { clearTimeout(vs); vs = 0; if (vt) { clearInterval(vt); vt = 0; } vids.forEach(v => v.pause()); }
+  }
+  function ui() { next.setAttribute('aria-label', i === 0 ? 'Empezar' : 'Continuar'); next.disabled = i === LAST; $('.bk').forEach(b => b.disabled = i === 0); films(i); }
+  function tick(now) {
+    if (!playing) return;
+    cur += Math.min(.1, (now - last) / 1000); last = now;
+    const st = steps[i];
+    if (cur >= st.hold) { if (st.loop !== undefined) cur = st.loop + (cur - st.hold); else { cur = st.hold; playing = false; } }
+    render(cur); if (playing) requestAnimationFrame(tick);
+  }
+  function run() { ui(); if (still) { cur = steps[i].hold; render(cur); return; } if (!playing) { playing = true; last = performance.now(); requestAnimationFrame(tick); } }
+  function forward() { if (i === LAST) return; cur = steps[i].out; i++; run(); }
+  function back() { if (i === 0) return; i--; cur = steps[i].hold; playing = false; render(cur); ui(); if (steps[i].loop !== undefined && !still) { cur = steps[i].loop; run(); } }
+  function restart() { i = 0; cur = 0; run(); }
+  next.addEventListener('click', forward);
+  $('.bk').forEach(b => b.addEventListener('click', back));
+  $('.rs').forEach(b => b.addEventListener('click', restart));
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const onControl = e.target.closest && e.target.closest('button, a');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === 'Enter' && !onControl)) { e.preventDefault(); forward(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); back(); }
+  });
+  window.__END = END; window.__steps = steps;
+  window.__seek = t => { document.documentElement.classList.add('film'); playing = false; cur = t; render(t); };
+
+  run();
+})();
+</script>
+</body>
+</html>
