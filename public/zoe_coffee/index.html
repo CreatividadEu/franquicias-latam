@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta Zoe Coffee</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{ /* 4 pantallas en un scroller horizontal; un solo tema claro, por elección; rojo cereza de café como único acento */
+  --paper:#F2F3EF; --panel:#FBFBF8; --ink:#15130F; --muted:#5E5B54; --line:#D3D5CC; --accent:#B4231A; --gain:#1E6B45;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Archivo","Helvetica Neue",Arial,sans-serif; color-scheme:light }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--body)}
+h1,h2,h3,legend{font-family:var(--display);font-stretch:68%;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+p{margin:0} button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--ink);background:transparent;padding:9px 18px;border-radius:2px;cursor:pointer;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--paper)} .btn:disabled{opacity:.3;cursor:default}
+.deck{flex:1;min-height:0;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:clamp(16px,3vh,44px) clamp(16px,4vw,48px)}
+.sh{display:grid;gap:6px;margin-bottom:clamp(14px,2.4vh,32px)} .sh h2{font-size:clamp(30px,3.6vw,54px)} .sh p{color:var(--muted);max-width:65ch}
+h3{font-size:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:18px} .brand span{font-weight:400;color:var(--muted)}
+.top nav{display:flex;gap:6px clamp(14px,2.4vw,30px);flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.top nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+</style>
+<header class="top">
+  <div class="brand">Zoe Coffee <span>Propuesta</span></div>
+  <nav aria-label="Secciones">
+    <a href="#idea">La idea</a>
+    <a href="#ejercicio">El ejercicio</a>
+    <a href="#canal-propio">El canal propio</a>
+    <a href="#plan">El plan</a>
+  </nav>
+</header>
+
+<main class="deck" id="deck">
+
+<style>
+.s1 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,72px);align-items:center;min-height:100%}
+.s1 h1{font-size:clamp(44px,6vw,100px);line-height:.94;letter-spacing:-.01em}
+.s1 .lead{font-size:clamp(17px,1.5vw,21px);max-width:44ch;margin:clamp(16px,3vh,28px) 0}
+.trio{display:grid}
+.trio div{display:grid;gap:6px;padding:18px 0;border-top:1px solid var(--ink)}
+.trio div:last-child{border-bottom:1px solid var(--ink)}
+.trio p{color:var(--muted);max-width:52ch}
+</style>
+<section class="slide s1" id="idea">
+  <div class="g">
+    <div>
+      <h1>Zoe Coffee puede ganar más con lo que ya vende.</h1>
+      <p class="lead">Primero revisamos cuánto queda de cada peso que entra hoy. Después abrimos un canal propio para que cada venta nueva llegue con margen.</p>
+      <button class="btn solid" id="cta" type="button">Ver el ejercicio con números</button>
+    </div>
+    <div class="trio">
+      <div><h3>El ejercicio financiero</h3><p>Leemos el P&amp;G línea por línea: costo de cada producto, nómina, arriendo y comisiones. Sale una lista corta de ajustes, cada uno con su efecto en la utilidad.</p></div>
+      <div><h3>El canal propio</h3><p>Una tienda en Shopify para vender café, suscripciones y pedidos grandes sin pagar la comisión de las apps de domicilio.</p></div>
+      <div><h3>El acompañamiento</h3><p>Campañas y piezas creativas desde el primer mes. Seguimos hasta que las ventas suban y los números lo confirmen.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(22px,3vw,44px);align-items:start}
+.sim fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+.sim legend{font-size:22px;padding:0;margin-bottom:10px}
+.f{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline}
+.f label{font-size:15px} .f output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+.assume{font-size:13.5px;color:var(--muted);margin-top:4px}
+.res{background:var(--panel);border:1px solid var(--ink);border-radius:2px;padding:16px 20px;display:grid;gap:11px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.k{font-size:14px;color:var(--muted)} .s{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.n{font-family:var(--display);font-stretch:68%;font-weight:800;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:6px} .bars div{height:14px;background:var(--line)} .bars i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.bars div:last-child i{background:var(--gain)} .bars i.neg{background:var(--accent)}
+.year{border-top:1px solid var(--line);padding-top:10px}
+.year b{display:block;font-family:var(--display);font-stretch:68%;font-weight:800;font-size:clamp(36px,3.8vw,52px);line-height:1;color:var(--gain);font-variant-numeric:tabular-nums;white-space:nowrap}
+.year b.neg,.n.neg,td.neg{color:var(--accent)}
+.res table{width:100%;border-collapse:collapse;font-size:14.5px}
+.res caption{text-align:left;font-weight:700;padding-bottom:4px}
+.res th{text-align:left;font-weight:400;padding:4px 0;border-top:1px solid var(--line)}
+.res td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 0;border-top:1px solid var(--line);color:var(--gain)}
+</style>
+<section class="slide s2" id="ejercicio">
+  <header class="sh">
+    <h2>El ejercicio financiero, en vivo</h2>
+    <p>Cifras de ejemplo, en millones de pesos al mes. Muevan los controles con los números de Zoe y el resultado cambia al instante.</p>
+  </header>
+  <div class="sim">
+    <fieldset>
+      <legend>El negocio hoy</legend>
+      <div class="f"><label for="v">Ventas del mes</label><output id="v-o" for="v"></output><input type="range" id="v" min="10" max="300" step="5" value="60"></div>
+      <div class="f"><label for="c">Costo de producto</label><output id="c-o" for="c"></output><input type="range" id="c" min="20" max="60" step="1" value="38"></div>
+      <div class="f"><label for="n">Nómina</label><output id="n-o" for="n"></output><input type="range" id="n" min="5" max="45" step="1" value="24"></div>
+      <div class="f"><label for="o">Arriendo, servicios y otros gastos</label><output id="o-o" for="o"></output><input type="range" id="o" min="5" max="40" step="1" value="18"></div>
+      <div class="f"><label for="a">Ventas que entran por apps de domicilio</label><output id="a-o" for="a"></output><input type="range" id="a" min="0" max="60" step="1" value="20"></div>
+      <div class="f"><label for="k">Comisión que cobran las apps</label><output id="k-o" for="k"></output><input type="range" id="k" min="0" max="40" step="1" value="28"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lo que movemos</legend>
+      <div class="f"><label for="dc">Costeo de recetas y compras: baja el costo de producto</label><output id="dc-o" for="dc"></output><input type="range" id="dc" min="0" max="8" step="0.5" value="2"></div>
+      <div class="f"><label for="t">Carta y combos: sube el ticket promedio</label><output id="t-o" for="t"></output><input type="range" id="t" min="0" max="20" step="1" value="5"></div>
+      <div class="f"><label for="m">Pedidos de apps que pasan a la tienda propia</label><output id="m-o" for="m"></output><input type="range" id="m" min="0" max="100" step="5" value="30"></div>
+      <div class="f"><label for="nv">Venta nueva en línea: café para la casa y pedidos grandes</label><output id="nv-o" for="nv"></output><input type="range" id="nv" min="0" max="40" step="1" value="5"></div>
+      <p class="assume">Supuestos: la nómina y el arriendo no crecen con las ventas nuevas, y la tienda propia cuesta 6 % entre pasarela de pagos y envío. Es un escenario de ejemplo que se valida con el P&amp;G real de Zoe.</p>
+    </fieldset>
+    <div class="res" aria-live="polite">
+      <div class="pair">
+        <div><p class="k">Utilidad mensual hoy</p><p class="n" id="r-base"></p><p class="s" id="r-m0"></p></div>
+        <div><p class="k">Con el ejercicio</p><p class="n" id="r-after"></p><p class="s" id="r-m1"></p></div>
+      </div>
+      <div class="bars" aria-hidden="true"><div><i id="bar-base"></i></div><div><i id="bar-after"></i></div></div>
+      <p class="year"><b id="r-year"></b>de utilidad adicional en un año</p>
+      <table>
+        <caption>De dónde sale, al mes</caption>
+        <tr><th scope="row">Costeo y compras</th><td id="g1"></td></tr>
+        <tr><th scope="row">Ticket promedio</th><td id="g2"></td></tr>
+        <tr><th scope="row">Pedidos por la tienda propia</th><td id="g3"></td></tr>
+        <tr><th scope="row">Venta nueva en línea</th><td id="g4"></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.s3 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,72px);align-items:start}
+.cmp{display:grid;gap:16px}
+.cmp .r{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+.cmp .r b{font-family:var(--display);font-stretch:68%;font-weight:800;font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp .r div{grid-column:1/-1;height:22px;background:var(--line)} .cmp .r i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.cmp .r.own i{background:var(--gain)} .cmp .r.own b{color:var(--gain)}
+.cmp .d{font-size:clamp(18px,1.6vw,22px);font-weight:700;border-top:1px solid var(--ink);padding-top:14px}
+.cmp .note{font-size:13.5px;color:var(--muted)}
+.incl{display:grid;gap:14px} .incl ul{list-style:none;margin:0;padding:0}
+.incl li{padding:13px 0;border-top:1px solid var(--line);color:var(--muted)} .incl li b{color:var(--ink);font-weight:700}
+.incl li:last-child{border-bottom:1px solid var(--line)}
+</style>
+<section class="slide s3" id="canal-propio">
+  <header class="sh">
+    <h2>Un canal propio para vender con margen</h2>
+    <p>La tienda es de Zoe: sus clientes, sus datos y su precio.</p>
+  </header>
+  <div class="g">
+    <div class="cmp">
+      <h3>Lo que queda de cada $ 100.000 vendidos</h3>
+      <div class="r"><span>Por app de domicilio</span><b id="c-app"></b><div><i id="b-app"></i></div></div>
+      <div class="r own"><span>Por la tienda propia</span><b id="c-own"></b><div><i id="b-own"></i></div></div>
+      <p class="d" id="c-diff"></p>
+      <p class="note">La comisión de la app es la que pusieron en el ejercicio. Para la tienda propia usamos el supuesto de 6 % entre pasarela de pagos y envío. Son valores antes de costo de producto.</p>
+    </div>
+    <div class="incl">
+      <h3>Qué construimos</h3>
+      <ul>
+        <li><b>Tienda en Shopify con la marca de Zoe.</b> Diseño propio, pagos en línea y envíos.</li>
+        <li><b>Café para la casa.</b> Grano, molido y suscripción mensual.</li>
+        <li><b>Pedidos grandes.</b> Empresas, eventos y regalos.</li>
+        <li><b>Campañas y piezas creativas.</b> Para traer tráfico desde el primer mes.</li>
+        <li><b>Base de clientes propia.</b> Quién compra, qué compra y cada cuánto.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 clamp(20px,3vw,40px);margin-bottom:clamp(22px,4vh,40px)}
+.steps div{display:grid;gap:8px;align-content:start;padding:16px 0;border-top:3px solid var(--ink)}
+.steps p{color:var(--muted)}
+.s4 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(22px,4vw,56px);align-items:start}
+.pay{background:var(--panel);border:1px solid var(--ink);border-radius:2px;padding:20px;display:grid;gap:12px}
+.pay label{font-size:15px} .pay input{width:100%;max-width:240px;padding:9px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);font-weight:700}
+.pay .inp{display:grid;gap:6px}
+.pay #p-out{font-size:clamp(18px,1.6vw,22px);font-weight:700}
+.next{display:grid;gap:10px} .next p{font-size:clamp(17px,1.5vw,21px);max-width:46ch}
+</style>
+<section class="slide s4" id="plan">
+  <header class="sh">
+    <h2>Cómo arrancamos</h2>
+  </header>
+  <div class="steps">
+    <div><h3>Semana 1</h3><p>Zoe comparte su P&amp;G, los costos de producto y las ventas por canal. Entregamos el ejercicio con sus números reales y la primera versión de la tienda.</p></div>
+    <div><h3>Mes 1</h3><p>Ajustes de costeo y precios en marcha. Tienda publicada, con las primeras campañas y piezas creativas al aire.</p></div>
+    <div><h3>Meses 2 y 3</h3><p>Medimos contra el punto de partida, corregimos y sumamos líneas nuevas donde el margen lo permita.</p></div>
+  </div>
+  <div class="g">
+    <div class="pay">
+      <h3>En cuánto se paga</h3>
+      <p>Utilidad adicional del escenario: <b id="p-gain"></b> al mes.</p>
+      <div class="inp"><label for="inv">Inversión del proyecto, en millones de pesos</label><input type="number" id="inv" min="0" step="0.5" inputmode="decimal" placeholder="Escriban el valor"></div>
+      <p id="p-out"></p>
+    </div>
+    <div class="next">
+      <h3>Siguiente paso</h3>
+      <p>Nos envían el P&amp;G de los últimos tres meses y volvemos en una semana con el ejercicio real de Zoe.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{display:flex;align-items:center;gap:16px;padding:10px clamp(16px,4vw,48px);border-top:1px solid var(--line)}
+.track{flex:1;height:2px;background:var(--line)} .track i{display:block;height:100%;width:25%;background:var(--ink);transition:width .3s}
+</style>
+<footer class="foot">
+  <button class="btn" id="prev" type="button">Anterior</button>
+  <div class="track" aria-hidden="true"><i id="bar"></i></div>
+  <button class="btn solid" id="next" type="button">Siguiente</button>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const D=0.06; // costo de la tienda propia: pasarela de pagos y envío
+function calc(s){
+  const base=s.v*(1-s.c-s.n-s.o)-s.v*s.a*s.k;
+  const c2=s.c-s.dc;
+  const g1=s.v*s.dc;
+  const g2=s.v*s.t*(1-c2)-s.v*s.t*s.a*s.k;
+  const v2=s.v*(1+s.t);
+  const g3=v2*s.a*s.m*(s.k-D);
+  const g4=s.nv*(1-c2-D);
+  const gain=g1+g2+g3+g4, sales2=v2+s.nv;
+  return {base,g1,g2,g3,g4,gain,after:base+gain,sales2,m0:base/s.v,m1:(base+gain)/sales2};
+}
+const nf=(x,d)=>x.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mm=x=>'$ '+nf(Math.abs(x),Math.abs(x)>=100?0:1)+' M';
+const money=x=>(x<0?'− ':'')+mm(x);
+const signed=x=>(x<0?'− ':'+ ')+mm(x);
+const pct=x=>nf(x*100,1)+' %';
+const put=(id,t)=>{$(id).textContent=t};
+const neg=(id,x)=>$(id).classList.toggle('neg',x<0);
+function state(){
+  const g=id=>+$(id).value;
+  return {v:g('v'),c:g('c')/100,n:g('n')/100,o:g('o')/100,a:g('a')/100,k:g('k')/100,dc:g('dc')/100,t:g('t')/100,m:g('m')/100,nv:g('nv')};
+}
+function render(){
+  const s=state(), r=calc(s);
+  put('v-o','$ '+nf(s.v,0)+' M');
+  for(const id of ['c','n','o','a','k','t','m']) put(id+'-o',nf(+$(id).value,0)+' %');
+  const dc=+$('dc').value; put('dc-o',nf(dc,dc%1?1:0)+(dc===1?' punto':' puntos'));
+  put('nv-o','$ '+nf(s.nv,0)+' M');
+  put('r-base',money(r.base)); neg('r-base',r.base);
+  put('r-after',money(r.after)); neg('r-after',r.after);
+  put('r-m0',pct(r.m0)+' de las ventas');
+  put('r-m1',pct(r.m1)+' de las ventas');
+  const mx=Math.max(Math.abs(r.base),Math.abs(r.after),0.001);
+  $('bar-base').style.width=Math.abs(r.base)/mx*100+'%'; neg('bar-base',r.base);
+  $('bar-after').style.width=Math.abs(r.after)/mx*100+'%'; neg('bar-after',r.after);
+  put('r-year',signed(r.gain*12)); neg('r-year',r.gain);
+  for(const g of ['g1','g2','g3','g4']){put(g,signed(r[g])); neg(g,r[g]);}
+  const app=100000*(1-s.k), own=100000*(1-D), diff=own-app;
+  put('c-app','$ '+nf(app,0)); put('c-own','$ '+nf(own,0));
+  $('b-app').style.width=(1-s.k)*100+'%'; $('b-own').style.width=(1-D)*100+'%';
+  put('c-diff',diff>500?'La tienda propia deja $ '+nf(diff,0)+' más por cada $ 100.000.':'Con esa comisión, la app y la tienda propia dejan casi lo mismo.');
+  put('p-gain',signed(r.gain));
+  const inv=parseFloat($('inv').value);
+  let msg='Con el valor de la inversión, aquí aparece el tiempo de recuperación.';
+  if(inv>0){
+    if(r.gain<=0) msg='Con estos supuestos el escenario no genera utilidad adicional.';
+    else{const mo=inv/r.gain; msg=mo<1?'Se paga en menos de un mes con la utilidad adicional del escenario.':'Se paga en '+nf(mo,1)+' meses con la utilidad adicional del escenario.';}
+  }
+  put('p-out',msg);
+}
+document.addEventListener('input',render);
+render();
+
+const deck=$('deck'), slides=[...deck.children].filter(e=>e.tagName==='SECTION'), links=[...document.querySelectorAll('.top nav a')];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0;
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  deck.scrollTo({left:slides[i].offsetLeft-deck.offsetLeft,behavior:smooth&&!calm?'smooth':'auto'});
+}
+function sync(){
+  cur=Math.max(0,Math.min(slides.length-1,Math.round(deck.scrollLeft/deck.clientWidth)));
+  links.forEach((a,j)=>j===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  $('prev').disabled=cur===0; $('next').disabled=cur===slides.length-1;
+  $('bar').style.width=(cur+1)/slides.length*100+'%';
+}
+deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+links.forEach((a,j)=>a.addEventListener('click',e=>{e.preventDefault();go(j)}));
+$('prev').addEventListener('click',()=>go(cur-1));
+$('next').addEventListener('click',()=>go(cur+1));
+$('cta').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight') go(cur+1); else if(e.key==='ArrowLeft') go(cur-1);
+});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id===location.hash); if(i>=0) go(i,false);}
+addEventListener('hashchange',fromHash);
+addEventListener('resize',()=>go(cur,false));
+fromHash(); sync();
+</script>
+</body>
+</html>

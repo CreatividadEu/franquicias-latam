@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
       // Lleva <base href="/totto_stoika/"> para que media/… resuelva sin "/" final;
       // las películas de Camino Totto se toman de /totto/camino/media.
       { source: "/totto_stoika", destination: "/totto_stoika/index.html" },
+      // Propuesta Zoe Coffee (ejercicio financiero interactivo): HTML estático de
+      // public/zoe_coffee, un solo archivo sin media.
+      { source: "/zoe_coffee", destination: "/zoe_coffee/index.html" },
     ];
   },
   // The SAJÚ command center is an internal panel: never index it, whatever the
@@ -95,6 +98,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/totto_stoika",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      // La propuesta Zoe Coffee circula por enlace directo: no se indexa y no
+      // filtra el referrer.
+      {
+        source: "/zoe_coffee/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/zoe_coffee",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },
