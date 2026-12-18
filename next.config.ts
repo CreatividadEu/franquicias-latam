@@ -44,6 +44,11 @@ const nextConfig: NextConfig = {
       // Propuesta Zoe Coffee (ejercicio financiero interactivo): HTML estático de
       // public/zoe_coffee, un solo archivo sin media.
       { source: "/zoe_coffee", destination: "/zoe_coffee/index.html" },
+      // Propuesta Mood × Parque Caracolí (landing gamificada para el centro
+      // comercial): HTML estático de public/mood/caracoli, con app.js, fonts/ e
+      // img/ al lado. Lleva <base href="/mood/caracoli/"> para que esas rutas
+      // resuelvan aunque la URL no termine en "/".
+      { source: "/mood/caracoli", destination: "/mood/caracoli/index.html" },
     ];
   },
   // The SAJÚ command center is an internal panel: never index it, whatever the
@@ -114,6 +119,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/zoe_coffee",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      // La propuesta Mood × Parque Caracolí circula por enlace directo: no se
+      // indexa y no filtra el referrer.
+      {
+        source: "/mood/caracoli/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/mood/caracoli",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },
